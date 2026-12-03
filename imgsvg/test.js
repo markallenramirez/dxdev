@@ -10632,8 +10632,442 @@ const infernoRenderer = exports.infernoRenderer = (0, _dependency_injector.injec
 
 /***/ },
 
-/***/ 93967
+/***/ 22692
 (__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.base64ToBytes = base64ToBytes;
+exports.bigIntFromBytes = bigIntFromBytes;
+exports.bytesToHex = bytesToHex;
+exports.bytesToWords = bytesToWords;
+exports.concatBytes = concatBytes;
+exports.hexToBytes = hexToBytes;
+exports.leftRotate = leftRotate;
+exports.stringToBytes = stringToBytes;
+exports.wordsToBytes = wordsToBytes;
+exports.wordsToHex = wordsToHex;
+/* eslint-disable no-bitwise */
+function base64ToBytes(base64) {
+  return new Uint8Array(atob(base64).split('').map(s => s.charCodeAt(0)));
+}
+function hexToBytes(string) {
+  var _string$match;
+  return new Uint8Array(((_string$match = string.match(/.{1,2}/g)) === null || _string$match === void 0 ? void 0 : _string$match.map(byte => parseInt(byte, 16))) ?? []);
+}
+function stringToBytes(string) {
+  const bytes = new Uint8Array(string.length);
+  for (let k = 0; k < string.length; k += 1) {
+    bytes[k] = string.charCodeAt(k) & 0xFF;
+  }
+  return bytes;
+}
+function wordsToBytes(words) {
+  const bytes = new Uint8Array(words.length * 4);
+  for (let k = 0; k < bytes.length; k += 1) {
+    bytes[k] = words[k >> 2] >>> 8 * (3 - k % 4);
+  }
+  return bytes;
+}
+function bytesToWords(bytes) {
+  const words = new Uint32Array((bytes.length - 1 >> 2) + 1);
+  for (let k = 0; k < bytes.length; k += 1) {
+    words[k >> 2] |= bytes[k] << 8 * (3 - k % 4);
+  }
+  return words;
+}
+function wordsToHex(words) {
+  return [...words].map(w => w.toString(16).padStart(8, '0')).join('');
+}
+function bytesToHex(bytes) {
+  return [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function leftRotate(x, n) {
+  return (x << n | x >>> 32 - n) >>> 0;
+}
+function bigIntFromBytes(bytes) {
+  const eight = BigInt(8);
+  const zero = BigInt(0);
+  return bytes.reduce((acc, cur) => (acc << eight) + BigInt(cur), zero);
+}
+function concatBytes(a, b) {
+  const result = new Uint8Array(a.length + b.length);
+  result.set(a, 0);
+  result.set(b, a.length);
+  return result;
+}
+
+/***/ },
+
+/***/ 32153
+(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.SUBSCRIPTION_NAMES = exports.RTM_MIN_PATCH_VERSION = exports.NBSP = exports.LICENSING_DOC_LINK = exports.LICENSE_KEY_PLACEHOLDER = exports.LIBRARIES = exports.KEY_SPLITTER = exports.FORMAT = exports.BUY_NOW_LINK = void 0;
+const FORMAT = exports.FORMAT = 1;
+const RTM_MIN_PATCH_VERSION = exports.RTM_MIN_PATCH_VERSION = 3;
+const KEY_SPLITTER = exports.KEY_SPLITTER = '.';
+const BUY_NOW_LINK = exports.BUY_NOW_LINK = 'https://go.devexpress.com/Licensing_Installer_Watermark_DevExtremeJQuery.aspx';
+const LICENSING_DOC_LINK = exports.LICENSING_DOC_LINK = 'https://www.devexpress.com/go/Licensing_Documentation_DevExpress_JQuery.aspx';
+const LIBRARIES = exports.LIBRARIES = 'DevExtreme';
+const LICENSE_KEY_PLACEHOLDER = exports.LICENSE_KEY_PLACEHOLDER = '/* ___$$$$$___devextreme___lcp___placeholder____$$$$$ */';
+const NBSP = exports.NBSP = '\u00A0';
+const SUBSCRIPTION_NAMES = exports.SUBSCRIPTION_NAMES = `Universal, DXperience, ASP.NET${NBSP}and${NBSP}Blazor, DevExtreme${NBSP}Complete`;
+
+/***/ },
+
+/***/ 78157
+(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.PUBLIC_KEY = void 0;
+const PUBLIC_KEY = exports.PUBLIC_KEY = {
+  e: 65537,
+  n: new Uint8Array([200, 219, 153, 203, 140, 7, 228, 253, 193, 243, 62, 137, 139, 60, 68, 242, 48, 142, 113, 88, 185, 235, 253, 105, 80, 74, 32, 170, 96, 74, 111, 250, 7, 205, 154, 3, 146, 115, 153, 53, 45, 132, 123, 56, 61, 208, 184, 201, 63, 24, 109, 223, 0, 179, 169, 102, 139, 224, 73, 233, 45, 173, 138, 66, 98, 88, 69, 76, 177, 111, 113, 218, 192, 33, 101, 152, 25, 134, 34, 173, 32, 82, 230, 44, 247, 200, 253, 170, 192, 246, 30, 12, 96, 205, 100, 249, 181, 93, 0, 231])
+};
+
+/***/ },
+
+/***/ 61395
+(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.SIGN_LENGTH = exports.RSA_PUBLIC_KEY_XML = exports.LCP_SIGNATURE = exports.DECODE_MAP = void 0;
+const LCP_SIGNATURE = exports.LCP_SIGNATURE = 'LCPv1';
+const SIGN_LENGTH = exports.SIGN_LENGTH = 68 * 2; // 136 characters
+const DECODE_MAP = exports.DECODE_MAP = '\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\u0008\u0009\u000a\u000b\u000c\u000d\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f\u0020R\u0022f6U`\'aA7Fdp,?#yeYx[KWwQMqk^T+5&r/8ItLDb2C0;H._ElZ@*N>ojOv\u005c$]m)JncBVsi<XGP=93zS%g:h(u-!14{|}~';
+const RSA_PUBLIC_KEY_XML = exports.RSA_PUBLIC_KEY_XML = '<RSAKeyValue><Modulus>94ACmndawR6kB4PEJnXBBrz5Dn8ekEf5IvL7ro5ZvOyLVDiRwZXYR2uF8tFUSYjS5v7kOg74lfpZqfPXof7kcZwV3ENuy3tB7rqPBZaAqTMp5nBsZOc2H7MgDBXzrSdd4hzASQ==</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>';
+
+/***/ },
+
+/***/ 82670
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.isProductOnlyLicense = isProductOnlyLicense;
+exports.parseDevExpressProductKey = parseDevExpressProductKey;
+var _const = __webpack_require__(32153);
+var _types = __webpack_require__(13407);
+var _const2 = __webpack_require__(61395);
+var _license_info = __webpack_require__(61674);
+var _product_info = __webpack_require__(33602);
+var _utils = __webpack_require__(80993);
+function isProductOnlyLicense(license) {
+  return typeof license === 'string' && license.startsWith(_const2.LCP_SIGNATURE);
+}
+function productsFromString(encodedString) {
+  if (!encodedString) {
+    return {
+      products: [],
+      licenseId: '',
+      errorToken: _types.GENERAL_ERROR
+    };
+  }
+  try {
+    const splitInfo = encodedString.split(';');
+    const productTuples = splitInfo.slice(1).filter(entry => entry.length > 0);
+    const products = productTuples.map(tuple => {
+      const parts = tuple.split(',');
+      const version = Number.parseInt(parts[0], 10);
+      const productsValue = BigInt(parts[1]);
+      const expiration = parts.length > 3 ? (0, _utils.dotNetTicksToMs)(parts[3]) : Infinity;
+      return (0, _product_info.createProductInfo)(version, productsValue, expiration);
+    });
+    return {
+      products,
+      licenseId: splitInfo[0]
+    };
+  } catch (error) {
+    return {
+      products: [],
+      licenseId: '',
+      errorToken: _types.DESERIALIZATION_ERROR
+    };
+  }
+}
+function parseDevExpressProductKey(productsLicenseSource) {
+  let acceptAspNetEntitlement = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  let versionCode = arguments.length > 2 ? arguments[2] : undefined;
+  if (!isProductOnlyLicense(productsLicenseSource)) {
+    return _types.GENERAL_ERROR;
+  }
+  try {
+    const productsLicense = atob((0, _utils.shiftDecodeText)(productsLicenseSource.substring(_const2.LCP_SIGNATURE.length)));
+    const signature = productsLicense.substring(0, _const2.SIGN_LENGTH);
+    const productsPayload = productsLicense.substring(_const2.SIGN_LENGTH);
+    if (!(0, _utils.verifyHash)(_const2.RSA_PUBLIC_KEY_XML, productsPayload, signature)) {
+      return _types.VERIFICATION_ERROR;
+    }
+    const {
+      products,
+      licenseId,
+      errorToken
+    } = productsFromString((0, _utils.encodeString)(productsPayload, _utils.shiftDecodeText));
+    if (errorToken) {
+      return errorToken;
+    }
+    const productKinds = (0, _license_info.getDevExtremeProductKinds)(acceptAspNetEntitlement);
+    if (versionCode !== undefined && (0, _license_info.isTrialExpired)({
+      products
+    }, versionCode, productKinds)) {
+      return Object.assign({}, _types.TRIAL_EXPIRED_ERROR, {
+        licenseId
+      });
+    }
+    const maxVersionAllowed = (0, _license_info.findLatestDevExtremeVersion)({
+      products
+    }, acceptAspNetEntitlement);
+    if (!maxVersionAllowed) {
+      return Object.assign({}, _types.PRODUCT_KIND_ERROR, {
+        licenseId
+      });
+    }
+    return {
+      kind: _types.TokenKind.verified,
+      payload: {
+        licenseId,
+        maxVersionAllowed,
+        format: _const.FORMAT
+      }
+    };
+  } catch (error) {
+    return _types.GENERAL_ERROR;
+  }
+}
+
+/***/ },
+
+/***/ 61674
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.findLatestDevExtremeVersion = findLatestDevExtremeVersion;
+exports.getDevExtremeProductKinds = getDevExtremeProductKinds;
+exports.getMaxExpiration = getMaxExpiration;
+exports.isLicenseValid = isLicenseValid;
+exports.isTrialExpired = isTrialExpired;
+var _product_info = __webpack_require__(33602);
+var _types = __webpack_require__(91677);
+function isLicenseValid(info) {
+  return Array.isArray(info.products) && info.products.length > 0;
+}
+function getMaxExpiration(info) {
+  const expirationDates = info.products.map(p => p.expiration).filter(e => e > 0 && e !== Infinity);
+  if (expirationDates.length === 0) return Infinity;
+  return Math.max(...expirationDates);
+}
+function getDevExtremeProductKinds() {
+  let acceptAspNetEntitlement = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+  return acceptAspNetEntitlement ? [_types.ProductKind.DevExtremeHtmlJs, _types.ProductKind.DevExtremeAspNet] : [_types.ProductKind.DevExtremeHtmlJs];
+}
+function findLatestDevExtremeVersion(info) {
+  var _sorted$find;
+  let acceptAspNetEntitlement = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  if (!isLicenseValid(info)) {
+    return undefined;
+  }
+  const productKinds = getDevExtremeProductKinds(acceptAspNetEntitlement);
+  const sorted = [...info.products].sort((a, b) => b.version - a.version);
+  return (_sorted$find = sorted.find(p => (0, _product_info.isProduct)(p, ...productKinds))) === null || _sorted$find === void 0 ? void 0 : _sorted$find.version;
+}
+const TRIAL_EXPIRATION_TOLERANCE_MS = 3 * 24 * 60 * 60 * 1000;
+function findApplicableProducts(info, versionCode) {
+  return info.products.filter(p => p.version >= versionCode);
+}
+function isTrialExpired(info, versionCode, productKinds) {
+  let now = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : Date.now();
+  if (!isLicenseValid(info)) {
+    return false;
+  }
+  const applicable = findApplicableProducts(info, versionCode);
+  if (applicable.some(p => (0, _product_info.isProduct)(p, ...productKinds))) {
+    return false;
+  }
+  const trialEnds = applicable.map(p => p.expiration).filter(e => e > 0);
+  if (!trialEnds.length) {
+    return false;
+  }
+  return Math.max(...trialEnds) < now - TRIAL_EXPIRATION_TOLERANCE_MS;
+}
+
+/***/ },
+
+/***/ 33602
+(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.createProductInfo = createProductInfo;
+exports.isProduct = isProduct;
+function createProductInfo(version, products) {
+  let expiration = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : Infinity;
+  return {
+    version,
+    products: BigInt(products),
+    expiration
+  };
+}
+function isProduct(info) {
+  for (var _len = arguments.length, productIds = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+    productIds[_key - 1] = arguments[_key];
+  }
+  if (productIds.length === 1) {
+    const flag = BigInt(productIds[0]);
+    return (info.products & flag) === flag;
+  }
+  return productIds.some(id => (info.products & BigInt(id)) === BigInt(id));
+}
+
+/***/ },
+
+/***/ 91677
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.ProductKind = void 0;
+var _utils = __webpack_require__(80993);
+/* eslint-disable spellcheck/spell-checker, no-bitwise */
+
+const productKind = {
+  Default: BigInt(0),
+  DXperienceWin: (0, _utils.bit)(0),
+  XtraReports: (0, _utils.bit)(4),
+  XPO: (0, _utils.bit)(15),
+  DevExtremeAspNet: (0, _utils.bit)(17),
+  DXperienceASP: (0, _utils.bit)(25),
+  XAF: (0, _utils.bit)(28),
+  Blazor: (0, _utils.bit)(31),
+  DXperienceWPF: (0, _utils.bit)(38),
+  DocsBasic: (0, _utils.bit)(39),
+  Dashboard: (0, _utils.bit)(47),
+  Snap: (0, _utils.bit)(49),
+  DevExtremeHtmlJs: (0, _utils.bit)(54),
+  Docs: (0, _utils.bit)(55),
+  XtraReportsWpf: (0, _utils.bit)(57),
+  XtraReportsWeb: (0, _utils.bit)(59),
+  XtraReportsWin: (0, _utils.bit)(60),
+  XtraReportsBlazor: (0, _utils.bit)(41),
+  DXperienceEnt: (0, _utils.bit)(0),
+  DXperienceUni: (0, _utils.bit)(0)
+};
+productKind.DXperienceEnt = productKind.Blazor | productKind.DXperienceWin | productKind.XtraReports | productKind.Snap | productKind.XtraReportsWin | productKind.XPO | productKind.DXperienceASP | productKind.DXperienceWPF | productKind.XtraReportsWeb | productKind.XtraReportsWpf | productKind.XtraReportsBlazor | productKind.DevExtremeAspNet | productKind.DevExtremeHtmlJs;
+productKind.DXperienceUni = productKind.DXperienceEnt | productKind.XAF | productKind.DXperienceWPF | productKind.Dashboard | productKind.Docs;
+const ProductKind = exports.ProductKind = Object.freeze(productKind);
+
+/***/ },
+
+/***/ 80993
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.bit = void 0;
+exports.dotNetTicksToMs = dotNetTicksToMs;
+exports.verifyHash = exports.shiftText = exports.shiftDecodeText = exports.parseRsaXml = exports.encodeString = void 0;
+var _byte_utils = __webpack_require__(22692);
+var _pkcs = __webpack_require__(1012);
+var _rsa_bigint = __webpack_require__(42752);
+var _sha = __webpack_require__(94281);
+var _const = __webpack_require__(61395);
+/* eslint-disable spellcheck/spell-checker, no-bitwise */
+
+const bit = shift => BigInt(1) << BigInt(shift);
+exports.bit = bit;
+const parseRsaXml = xml => {
+  const modulusMatch = /<Modulus>([^<]+)<\/Modulus>/.exec(xml);
+  const exponentMatch = /<Exponent>([^<]+)<\/Exponent>/.exec(xml);
+  if (!modulusMatch || !exponentMatch) {
+    throw new Error('Invalid RSA XML key.');
+  }
+  return {
+    modulus: (0, _byte_utils.base64ToBytes)(modulusMatch[1]),
+    exponent: Number((0, _byte_utils.bigIntFromBytes)((0, _byte_utils.base64ToBytes)(exponentMatch[1])))
+  };
+};
+exports.parseRsaXml = parseRsaXml;
+const encodeString = (text, encode) => typeof encode === 'function' ? encode(text) : text;
+exports.encodeString = encodeString;
+const shiftText = (text, map) => {
+  if (!text) {
+    return text || '';
+  }
+  let result = '';
+  for (let i = 0; i < text.length; i += 1) {
+    const charCode = text.charCodeAt(i);
+    if (charCode < map.length) {
+      result += map[charCode];
+    } else {
+      result += text[i];
+    }
+  }
+  return result;
+};
+exports.shiftText = shiftText;
+const shiftDecodeText = text => shiftText(text, _const.DECODE_MAP);
+exports.shiftDecodeText = shiftDecodeText;
+const DOT_NET_TICKS_EPOCH_OFFSET = BigInt('621355968000000000');
+const DOT_NET_TICKS_PER_MS = BigInt(10000);
+const DOT_NET_MAX_VALUE_TICKS = BigInt('3155378975999999999');
+function dotNetTicksToMs(ticksStr) {
+  const ticks = BigInt(ticksStr);
+  if (ticks >= DOT_NET_MAX_VALUE_TICKS) return Infinity;
+  return Number((ticks - DOT_NET_TICKS_EPOCH_OFFSET) / DOT_NET_TICKS_PER_MS);
+}
+const verifyHash = (xmlKey, data, signature) => {
+  const {
+    modulus,
+    exponent
+  } = parseRsaXml(xmlKey);
+  const key = {
+    n: modulus,
+    e: exponent
+  };
+  const sign = (0, _byte_utils.base64ToBytes)(signature);
+  return (0, _rsa_bigint.compareSignatures)({
+    key,
+    signature: sign,
+    actual: (0, _pkcs.pad)((0, _sha.sha1)(data))
+  });
+};
+exports.verifyHash = verifyHash;
+
+/***/ },
+
+/***/ 93391
+(__unused_webpack_module, exports, __webpack_require__) {
 
 
 
@@ -10645,17 +11079,421 @@ exports.parseLicenseKey = parseLicenseKey;
 exports.peekValidationPerformed = peekValidationPerformed;
 exports.setLicenseCheckSkipCondition = setLicenseCheckSkipCondition;
 exports.validateLicense = validateLicense;
-function parseLicenseKey(encodedKey, acceptAspNetEntitlement, versionCode) {
-  return undefined;
+var _config = _interopRequireDefault(__webpack_require__(66636));
+var _errors = _interopRequireDefault(__webpack_require__(87129));
+var _version = __webpack_require__(1956);
+var _version2 = __webpack_require__(20258);
+var _const = __webpack_require__(32153);
+var _lcp_key_validator = __webpack_require__(82670);
+var _license_warnings = __webpack_require__(97865);
+var _trial_panel = __webpack_require__(99671);
+var _types = __webpack_require__(13407);
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+let validationPerformed = false;
+const ASPNET_ASSERTION_PREFIX = 'devextreme.aspnet.';
+function hasAspNetVersionAssertion() {
+  return (0, _version2.getAssertedVersions)().some(_ref => {
+    let {
+      packageName
+    } = _ref;
+    return packageName.toLowerCase().startsWith(ASPNET_ASSERTION_PREFIX);
+  });
 }
-function validateLicense(licenseKey, version) {}
+function parseLicenseKey(encodedKey) {
+  let acceptAspNetEntitlement = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  let versionCode = arguments.length > 2 ? arguments[2] : undefined;
+  if (encodedKey === undefined) {
+    return _types.GENERAL_ERROR;
+  }
+  if ((0, _lcp_key_validator.isProductOnlyLicense)(encodedKey)) {
+    return (0, _lcp_key_validator.parseDevExpressProductKey)(encodedKey, acceptAspNetEntitlement, versionCode);
+  }
+  return _types.GENERAL_ERROR;
+}
+function isPreview(patch) {
+  return isNaN(patch) || patch < _const.RTM_MIN_PATCH_VERSION;
+}
+function hasLicensePrefix(licenseKey, prefix) {
+  return licenseKey.trim().startsWith(prefix);
+}
+function displayTrialPanel(trialExpired) {
+  const buyNowLink = (0, _config.default)().buyNowLink ?? _const.BUY_NOW_LINK;
+  const licensingDocLink = (0, _config.default)().licensingDocLink ?? _const.LICENSING_DOC_LINK;
+  (0, _trial_panel.showTrialPanel)(buyNowLink, licensingDocLink, _version.fullVersion, _const.SUBSCRIPTION_NAMES, undefined, {
+    trialExpired,
+    libraries: _const.LIBRARIES
+  });
+}
+function getLicenseCheckParams(_ref2) {
+  let {
+    licenseKey,
+    version
+  } = _ref2;
+  let preview = false;
+  try {
+    preview = isPreview(version.patch);
+    const {
+      major,
+      minor
+    } = version;
+    if (!licenseKey || licenseKey === _const.LICENSE_KEY_PLACEHOLDER) {
+      return {
+        preview,
+        error: 'W0019',
+        warningType: 'no-key'
+      };
+    }
+    if (hasLicensePrefix(licenseKey, 'LCX')) {
+      return {
+        preview,
+        error: 'W0021',
+        warningType: 'lcx-used'
+      };
+    }
+    if (hasLicensePrefix(licenseKey, 'ewog')) {
+      return {
+        preview,
+        error: 'W0021',
+        warningType: 'old-devextreme-key'
+      };
+    }
+    const acceptAspNetEntitlement = hasAspNetVersionAssertion();
+    const license = parseLicenseKey(licenseKey, acceptAspNetEntitlement, major * 10 + minor);
+    if (license.kind === _types.TokenKind.corrupted) {
+      if (license.error === 'trial-expired') {
+        return {
+          preview,
+          error: 'E0124',
+          warningType: 'trial-expired',
+          licenseId: license.licenseId
+        };
+      }
+      if (license.error === 'product-kind') {
+        return {
+          preview,
+          error: 'W0021',
+          warningType: 'no-devextreme-license',
+          licenseId: license.licenseId
+        };
+      }
+      return {
+        preview,
+        error: 'W0021',
+        warningType: 'invalid-key'
+      };
+    }
+    if (license.kind !== _types.TokenKind.verified) {
+      return {
+        preview,
+        error: 'W0021',
+        warningType: 'invalid-key'
+      };
+    }
+    if (!(major && minor)) {
+      return {
+        preview,
+        error: 'W0021',
+        warningType: 'invalid-key'
+      };
+    }
+    if (major * 10 + minor > license.payload.maxVersionAllowed) {
+      return {
+        preview,
+        error: 'W0020',
+        warningType: 'version-mismatch',
+        maxVersionAllowed: license.payload.maxVersionAllowed,
+        licenseId: license.payload.licenseId
+      };
+    }
+    return {
+      preview,
+      error: undefined
+    };
+  } catch {
+    return {
+      preview,
+      error: 'W0021',
+      warningType: 'invalid-key'
+    };
+  }
+}
+function validateLicense(licenseKey) {
+  let versionStr = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : _version.fullVersion;
+  if (validationPerformed) {
+    return;
+  }
+  validationPerformed = true;
+  const version = (0, _version2.parseVersion)(versionStr);
+  (0, _version2.assertedVersionsCompatible)(version);
+  const {
+    error,
+    warningType,
+    maxVersionAllowed,
+    licenseId
+  } = getLicenseCheckParams({
+    licenseKey,
+    version
+  });
+  if (error) {
+    displayTrialPanel(warningType === 'trial-expired');
+  }
+  if (error) {
+    if (warningType) {
+      const versionInfo = warningType === 'version-mismatch' && maxVersionAllowed !== undefined ? {
+        keyVersion: `${Math.floor(maxVersionAllowed / 10)}.${maxVersionAllowed % 10}`,
+        requiredVersion: `${version.major}.${version.minor}`
+      } : undefined;
+      (0, _license_warnings.logLicenseWarning)(warningType, versionStr, versionInfo, licenseId ? {
+        licenseId
+      } : undefined);
+    } else {
+      _errors.default.log(error);
+    }
+  }
+}
 function peekValidationPerformed() {
-  return false;
+  return validationPerformed;
 }
-function setLicenseCheckSkipCondition() {}
+function setLicenseCheckSkipCondition() {
+  let value = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+}
+// NOTE: We need this default export
+// to allow QUnit mock the validateLicense function
 var _default = exports["default"] = {
   validateLicense
 };
+
+/***/ },
+
+/***/ 97865
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.TEMPLATES = exports.SUBSCRIPTIONS = void 0;
+exports.logLicenseWarning = logLicenseWarning;
+var _errors = _interopRequireDefault(__webpack_require__(87129));
+var _const = __webpack_require__(32153);
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+const SUBSCRIPTIONS = exports.SUBSCRIPTIONS = _const.SUBSCRIPTION_NAMES.split(_const.NBSP).join(' ');
+const BUY_LINK = 'https://devexpress.com/BUY';
+const PUBLIC_KEY_SOURCE = 'Public Key (LCPv1...)';
+const getContinueUseText = docCode => `Please register a valid license (https://devexpress.com/${docCode}) or purchase a new license (${BUY_LINK}) to continue use of the following DevExpress product libraries: ${_const.LIBRARIES} - Included in Subscriptions: ${SUBSCRIPTIONS}.`;
+const TEMPLATES = exports.TEMPLATES = Object.freeze({
+  licenseDetails: details => details ? ` License ID: ${details.licenseId}. License Source: ${PUBLIC_KEY_SOURCE}.` : '',
+  purchaseLicense: version => `For evaluation purposes only (v${version}). Redistribution prohibited. ${getContinueUseText('DX1000')}`,
+  warningPrefix: code => `${code} -`,
+  keyNotFound: 'A devextreme-license generated key has not been specified in the GlobalConfig.',
+  keyVerificationFailed: (type, keyVersion, requiredVersion) => {
+    switch (type) {
+      case 'incompatibleVersion':
+        return `Incompatible DevExpress license key version (v${keyVersion}). Use and Redistribution prohibited. Download and register an updated DevExpress license key (v${requiredVersion}+). Clear npm/IDE/NuGet cache and rebuild your project (https://devexpress.com/DX1002).`;
+      default:
+        return '';
+    }
+  },
+  installationInstructions: version => `License key is missing or uses invalid format (v${version}). Use and Redistribution prohibited. If you own a licensed/registered version or if you are using a 30-day trial version of DevExpress product libraries on a development machine, download your personal license key (https://devexpress.com/DX1001) and verify it with the devextreme-license tool.`,
+  // eslint-disable-next-line spellcheck/spell-checker
+  lcxUsedInsteadOfLcp: 'A DevExpress license key has been specified instead of a key generated using devextreme-license.',
+  oldDevExtremeKey: 'A DevExtreme key (v25.2 or earlier) has been detected in the GlobalConfig. Generate a key with devextreme-license instead.'
+});
+function logLicenseWarning(warningType, version, versionInfo, details) {
+  const T = TEMPLATES;
+  if (warningType === 'trial-expired') {
+    _errors.default.log('E0124', version, _const.LIBRARIES, SUBSCRIPTIONS, T.licenseDetails(details));
+    return;
+  }
+  const purchaseDetails = warningType === 'version-mismatch' ? '' : T.licenseDetails(details);
+  const purchaseLine = `${T.warningPrefix('W0019')} ${T.purchaseLicense(version)}${purchaseDetails}`;
+  const installLine = `${T.warningPrefix('W0021')} ${T.installationInstructions(version)}`;
+  const warnings = [[purchaseLine]];
+  const pushToLastGroup = function () {
+    const lastGroup = warnings[warnings.length - 1];
+    for (var _len = arguments.length, items = new Array(_len), _key = 0; _key < _len; _key++) {
+      items[_key] = arguments[_key];
+    }
+    const notEmptyItems = items.filter(item => !!item);
+    if (lastGroup.length === 1) {
+      lastGroup.push('', ...notEmptyItems);
+    } else {
+      lastGroup.push(...notEmptyItems);
+    }
+  };
+  switch (warningType) {
+    case 'no-key':
+      pushToLastGroup(T.keyNotFound);
+      warnings.push([installLine]);
+      break;
+    case 'invalid-key':
+      pushToLastGroup(T.keyVerificationFailed());
+      warnings.push([installLine]);
+      break;
+    case 'lcx-used':
+      // eslint-disable-next-line spellcheck/spell-checker
+      pushToLastGroup(T.keyVerificationFailed(), T.lcxUsedInsteadOfLcp);
+      warnings.push([installLine]);
+      break;
+    case 'old-devextreme-key':
+      pushToLastGroup(T.keyVerificationFailed(), T.oldDevExtremeKey);
+      warnings.push([installLine]);
+      break;
+    case 'version-mismatch':
+      {
+        const incompatibleLine = `${T.warningPrefix('W0020')} ${T.keyVerificationFailed('incompatibleVersion', versionInfo === null || versionInfo === void 0 ? void 0 : versionInfo.keyVersion, versionInfo === null || versionInfo === void 0 ? void 0 : versionInfo.requiredVersion)}${T.licenseDetails(details)}`;
+        pushToLastGroup(T.keyVerificationFailed());
+        warnings.push([incompatibleLine]);
+        break;
+      }
+    case 'no-devextreme-license':
+      // Only the purchase line, no additional details
+      break;
+    default:
+      break;
+  }
+  warnings.forEach(group => {
+    console.warn(group.join('\n'));
+  });
+}
+
+/***/ },
+
+/***/ 1012
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.pad = pad;
+var _byte_utils = __webpack_require__(22692);
+var _key = __webpack_require__(78157);
+// see https://datatracker.ietf.org/doc/html/rfc8017#page-47
+const ASN1_SHA1 = '3021300906052b0e03021a05000414';
+// PKCS #1 v1.5
+// 0x00 0x01 P 0x00 A H
+// P - padding string (0xff...0xff)
+// A - ASN.1 encoding of the hash algorithm used
+// H - hash value
+function pad(hash) {
+  const dataLength = (_key.PUBLIC_KEY.n.length * 8 + 6) / 8;
+  const data = (0, _byte_utils.concatBytes)((0, _byte_utils.hexToBytes)(ASN1_SHA1), hash);
+  if (data.length + 10 > dataLength) {
+    throw Error('Key is too short for SHA1 signing algorithm');
+  }
+  const padding = new Uint8Array(dataLength - data.length);
+  padding.fill(0xff, 0, padding.length - 1);
+  padding[0] = 0;
+  padding[1] = 1;
+  padding[padding.length - 1] = 0;
+  return (0, _byte_utils.concatBytes)(padding, data);
+}
+
+/***/ },
+
+/***/ 42752
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.compareSignatures = compareSignatures;
+var _byte_utils = __webpack_require__(22692);
+function compareSignatures(args) {
+  try {
+    const one = BigInt(1);
+    const modExp = (base, exponent, modulus) => {
+      let result = one;
+      let b = base;
+      let e = exponent;
+      while (e) {
+        if (e & one) {
+          // eslint-disable-line no-bitwise
+          result = result * b % modulus;
+        }
+        b = b * b % modulus;
+        e >>= one; // eslint-disable-line no-bitwise
+      }
+      return result;
+    };
+    const actual = (0, _byte_utils.bigIntFromBytes)(args.actual);
+    const signature = (0, _byte_utils.bigIntFromBytes)(args.signature);
+    const exponent = BigInt(args.key.e);
+    const modulus = (0, _byte_utils.bigIntFromBytes)(args.key.n);
+    const expected = modExp(signature, exponent, modulus);
+    return expected === actual;
+  } catch {
+    return true;
+  }
+}
+
+/***/ },
+
+/***/ 94281
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.preprocess = preprocess;
+exports.sha1 = sha1;
+var _byte_utils = __webpack_require__(22692);
+/* eslint-disable no-bitwise */
+
+function preprocess(text) {
+  const bytes = new Uint8Array(text.length + 1);
+  bytes.set((0, _byte_utils.stringToBytes)(text));
+  bytes[bytes.length - 1] = 0x80;
+  const words = (0, _byte_utils.bytesToWords)(new Uint8Array(bytes));
+  const result = new Uint32Array(Math.ceil((words.length + 2) / 16) * 16);
+  result.set(words, 0);
+  result[result.length - 1] = (bytes.length - 1) * 8;
+  return result;
+}
+function sha1(text) {
+  const message = preprocess(text);
+  const h = new Uint32Array([0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0]);
+  for (let i = 0; i < message.length; i += 16) {
+    const w = new Uint32Array(80);
+    for (let j = 0; j < 16; j += 1) {
+      w[j] = message[i + j];
+    }
+    for (let j = 16; j < 80; j += 1) {
+      const n = w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16];
+      w[j] = n << 1 | n >>> 31;
+    }
+    let a = h[0];
+    let b = h[1];
+    let c = h[2];
+    let d = h[3];
+    let e = h[4];
+    for (let j = 0; j < 80; j += 1) {
+      const [f, k] = j < 20 ? [b & c | ~b & d, 0x5A827999] // eslint-disable-line no-nested-ternary,@stylistic/max-len
+      : j < 40 ? [b ^ c ^ d, 0x6ED9EBA1] // eslint-disable-line no-nested-ternary, @stylistic/max-len
+      : j < 60 ? [b & c | b & d | c & d, 0x8F1BBCDC] // eslint-disable-line @stylistic/max-len
+      : [b ^ c ^ d, 0xCA62C1D6];
+      const temp = (0, _byte_utils.leftRotate)(a, 5) + f + e + k + w[j];
+      e = d;
+      d = c;
+      c = (0, _byte_utils.leftRotate)(b, 30);
+      b = a;
+      a = temp;
+    }
+    h[0] += a;
+    h[1] += b;
+    h[2] += c;
+    h[3] += d;
+    h[4] += e;
+  }
+  return (0, _byte_utils.wordsToBytes)(h);
+}
 
 /***/ },
 
@@ -11073,6 +11911,55 @@ function registerTrialPanelComponents(customStyles) {
     (0, _trial_panel.registerCustomComponents)(customStyles);
   }
 }
+
+/***/ },
+
+/***/ 13407
+(__unused_webpack_module, exports) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.VERSION_ERROR = exports.VERIFICATION_ERROR = exports.TokenKind = exports.TRIAL_EXPIRED_ERROR = exports.PRODUCT_KIND_ERROR = exports.PAYLOAD_ERROR = exports.GENERAL_ERROR = exports.DESERIALIZATION_ERROR = exports.DECODING_ERROR = void 0;
+var TokenKind;
+(function (TokenKind) {
+  TokenKind["corrupted"] = "corrupted";
+  TokenKind["verified"] = "verified";
+})(TokenKind || (exports.TokenKind = TokenKind = {}));
+const GENERAL_ERROR = exports.GENERAL_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'general'
+};
+const VERIFICATION_ERROR = exports.VERIFICATION_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'verification'
+};
+const DECODING_ERROR = exports.DECODING_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'decoding'
+};
+const DESERIALIZATION_ERROR = exports.DESERIALIZATION_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'deserialization'
+};
+const PAYLOAD_ERROR = exports.PAYLOAD_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'payload'
+};
+const VERSION_ERROR = exports.VERSION_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'version'
+};
+const PRODUCT_KIND_ERROR = exports.PRODUCT_KIND_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'product-kind'
+};
+const TRIAL_EXPIRED_ERROR = exports.TRIAL_EXPIRED_ERROR = {
+  kind: TokenKind.corrupted,
+  error: 'trial-expired'
+};
 
 /***/ },
 
@@ -36173,7 +37060,7 @@ var _resize_callbacks = _interopRequireDefault(__webpack_require__(63283));
 var _shadow_dom = __webpack_require__(93631);
 var _type = __webpack_require__(11528);
 var _window = __webpack_require__(3104);
-var _license_validation = _interopRequireWildcard(__webpack_require__(93967));
+var _license_validation = _interopRequireWildcard(__webpack_require__(93391));
 var _template_manager = _interopRequireDefault(__webpack_require__(1294));
 var _common2 = __webpack_require__(42291);
 var _component = __webpack_require__(65020);
@@ -39055,6 +39942,162 @@ function getDataSourceOptions(dataSource) {
 
 /***/ },
 
+/***/ 5576
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = exports.DataHelperMixin = void 0;
+var _data_source = __webpack_require__(68216);
+var _utils = __webpack_require__(97169);
+var _extend = __webpack_require__(52576);
+var _data_controller = _interopRequireDefault(__webpack_require__(35749));
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+const DATA_SOURCE_OPTIONS_METHOD = '_dataSourceOptions';
+const DATA_SOURCE_CHANGED_METHOD = '_dataSourceChangedHandler';
+const DATA_SOURCE_LOAD_ERROR_METHOD = '_dataSourceLoadErrorHandler';
+const DATA_SOURCE_LOADING_CHANGED_METHOD = '_dataSourceLoadingChangedHandler';
+const DATA_SOURCE_FROM_URL_LOAD_MODE_METHOD = '_dataSourceFromUrlLoadMode';
+const SPECIFIC_DATA_SOURCE_OPTION = '_getSpecificDataSourceOption';
+const NORMALIZE_DATA_SOURCE = '_normalizeDataSource';
+const hasHook = (host, name) => name in host;
+const DataHelperMixin = exports.DataHelperMixin = {
+  postCtor() {
+    this.on('disposing', () => {
+      this._disposeDataSource();
+    });
+  },
+  _refreshDataSource() {
+    this._initDataSource();
+    this._loadDataSource();
+  },
+  _initDataSource() {
+    let dataSourceOptions = SPECIFIC_DATA_SOURCE_OPTION in this ? this[SPECIFIC_DATA_SOURCE_OPTION]() : this.option('dataSource');
+    this._disposeDataSource();
+    if (dataSourceOptions) {
+      if (dataSourceOptions instanceof _data_source.DataSource) {
+        this._isSharedDataSource = true;
+        this._dataSource = dataSourceOptions;
+      } else {
+        const widgetDataSourceOptions = hasHook(this, DATA_SOURCE_OPTIONS_METHOD) ? this[DATA_SOURCE_OPTIONS_METHOD]() : {};
+        const dataSourceType = this._dataSourceType ? this._dataSourceType() : _data_source.DataSource;
+        dataSourceOptions = (0, _utils.normalizeDataSourceOptions)(dataSourceOptions, {
+          fromUrlLoadMode: hasHook(this, DATA_SOURCE_FROM_URL_LOAD_MODE_METHOD) && this[DATA_SOURCE_FROM_URL_LOAD_MODE_METHOD]()
+        });
+        // eslint-disable-next-line new-cap
+        this._dataSource = new dataSourceType((0, _extend.extend)(true, {}, widgetDataSourceOptions, dataSourceOptions));
+      }
+      if (hasHook(this, NORMALIZE_DATA_SOURCE)) {
+        this._dataSource = this[NORMALIZE_DATA_SOURCE](this._dataSource);
+      }
+      this._addDataSourceHandlers();
+      this._initDataController();
+    }
+  },
+  _initDataController() {
+    var _this$option;
+    const dataController = (_this$option = this.option) === null || _this$option === void 0 ? void 0 : _this$option.call(this, '_dataController');
+    const dataSource = this._dataSource;
+    if (dataController) {
+      this._dataController = dataController;
+    } else {
+      this._dataController = new _data_controller.default(dataSource);
+    }
+  },
+  _addDataSourceHandlers() {
+    if (DATA_SOURCE_CHANGED_METHOD in this) {
+      this._addDataSourceChangeHandler();
+    }
+    if (DATA_SOURCE_LOAD_ERROR_METHOD in this) {
+      this._addDataSourceLoadErrorHandler();
+    }
+    if (DATA_SOURCE_LOADING_CHANGED_METHOD in this) {
+      this._addDataSourceLoadingChangedHandler();
+    }
+    this._addReadyWatcher();
+  },
+  _addReadyWatcher() {
+    this.readyWatcher = isLoading => {
+      if (this._ready) {
+        this._ready(!isLoading);
+      }
+    };
+    this._dataSource.on('loadingChanged', this.readyWatcher);
+  },
+  _addDataSourceChangeHandler() {
+    const dataSource = this._dataSource;
+    this._proxiedDataSourceChangedHandler = e => {
+      this[DATA_SOURCE_CHANGED_METHOD](dataSource.items(), e);
+    };
+    dataSource.on('changed', this._proxiedDataSourceChangedHandler);
+  },
+  _addDataSourceLoadErrorHandler() {
+    this._proxiedDataSourceLoadErrorHandler = this[DATA_SOURCE_LOAD_ERROR_METHOD].bind(this);
+    this._dataSource.on('loadError', this._proxiedDataSourceLoadErrorHandler);
+  },
+  _addDataSourceLoadingChangedHandler() {
+    this._proxiedDataSourceLoadingChangedHandler = this[DATA_SOURCE_LOADING_CHANGED_METHOD].bind(this);
+    this._dataSource.on('loadingChanged', this._proxiedDataSourceLoadingChangedHandler);
+  },
+  _loadDataSource() {
+    const dataSource = this._dataSource;
+    if (dataSource) {
+      if (dataSource.isLoaded()) {
+        if (this._proxiedDataSourceChangedHandler) {
+          this._proxiedDataSourceChangedHandler();
+        }
+      } else {
+        dataSource.load();
+      }
+    }
+  },
+  _loadSingle(key, value) {
+    const loadKey = key === 'this' ? this._dataSource.key() || 'this' : key;
+    return this._dataSource.loadSingle(loadKey, value);
+  },
+  _isLastPage() {
+    return !this._dataSource || this._dataSource.isLastPage() || !this._dataSource._pageSize;
+  },
+  _isDataSourceLoading() {
+    var _this$_dataSource;
+    return (_this$_dataSource = this._dataSource) === null || _this$_dataSource === void 0 ? void 0 : _this$_dataSource.isLoading();
+  },
+  _disposeDataSource() {
+    if (this._dataSource) {
+      if (this._isSharedDataSource) {
+        delete this._isSharedDataSource;
+        if (this._proxiedDataSourceChangedHandler) {
+          this._dataSource.off('changed', this._proxiedDataSourceChangedHandler);
+        }
+        if (this._proxiedDataSourceLoadErrorHandler) {
+          this._dataSource.off('loadError', this._proxiedDataSourceLoadErrorHandler);
+        }
+        if (this._proxiedDataSourceLoadingChangedHandler) {
+          this._dataSource.off('loadingChanged', this._proxiedDataSourceLoadingChangedHandler);
+        }
+        if (this._dataSource._eventsStrategy) {
+          this._dataSource._eventsStrategy.off('loadingChanged', this.readyWatcher);
+        }
+      } else {
+        this._dataSource.dispose();
+      }
+      delete this._dataSource;
+      delete this._proxiedDataSourceChangedHandler;
+      delete this._proxiedDataSourceLoadErrorHandler;
+      delete this._proxiedDataSourceLoadingChangedHandler;
+    }
+  },
+  getDataSource() {
+    return this._dataSource ?? null;
+  }
+};
+var _default = exports["default"] = DataHelperMixin;
+
+/***/ },
+
 /***/ 22942
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -40013,162 +41056,6 @@ class LocalStore extends _array_store.default {
 // Preserve alias registration used by Store.create('local', ...)
 _abstract_store.default.registerClass(LocalStore, 'local');
 var _default = exports["default"] = LocalStore;
-
-/***/ },
-
-/***/ 16780
-(__unused_webpack_module, exports, __webpack_require__) {
-
-
-
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports["default"] = exports.DataHelperMixin = void 0;
-var _data_source = __webpack_require__(68216);
-var _utils = __webpack_require__(97169);
-var _extend = __webpack_require__(52576);
-var _data_controller = _interopRequireDefault(__webpack_require__(35749));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-const DATA_SOURCE_OPTIONS_METHOD = '_dataSourceOptions';
-const DATA_SOURCE_CHANGED_METHOD = '_dataSourceChangedHandler';
-const DATA_SOURCE_LOAD_ERROR_METHOD = '_dataSourceLoadErrorHandler';
-const DATA_SOURCE_LOADING_CHANGED_METHOD = '_dataSourceLoadingChangedHandler';
-const DATA_SOURCE_FROM_URL_LOAD_MODE_METHOD = '_dataSourceFromUrlLoadMode';
-const SPECIFIC_DATA_SOURCE_OPTION = '_getSpecificDataSourceOption';
-const NORMALIZE_DATA_SOURCE = '_normalizeDataSource';
-const hasHook = (host, name) => name in host;
-const DataHelperMixin = exports.DataHelperMixin = {
-  postCtor() {
-    this.on('disposing', () => {
-      this._disposeDataSource();
-    });
-  },
-  _refreshDataSource() {
-    this._initDataSource();
-    this._loadDataSource();
-  },
-  _initDataSource() {
-    let dataSourceOptions = SPECIFIC_DATA_SOURCE_OPTION in this ? this[SPECIFIC_DATA_SOURCE_OPTION]() : this.option('dataSource');
-    this._disposeDataSource();
-    if (dataSourceOptions) {
-      if (dataSourceOptions instanceof _data_source.DataSource) {
-        this._isSharedDataSource = true;
-        this._dataSource = dataSourceOptions;
-      } else {
-        const widgetDataSourceOptions = hasHook(this, DATA_SOURCE_OPTIONS_METHOD) ? this[DATA_SOURCE_OPTIONS_METHOD]() : {};
-        const dataSourceType = this._dataSourceType ? this._dataSourceType() : _data_source.DataSource;
-        dataSourceOptions = (0, _utils.normalizeDataSourceOptions)(dataSourceOptions, {
-          fromUrlLoadMode: hasHook(this, DATA_SOURCE_FROM_URL_LOAD_MODE_METHOD) && this[DATA_SOURCE_FROM_URL_LOAD_MODE_METHOD]()
-        });
-        // eslint-disable-next-line new-cap
-        this._dataSource = new dataSourceType((0, _extend.extend)(true, {}, widgetDataSourceOptions, dataSourceOptions));
-      }
-      if (hasHook(this, NORMALIZE_DATA_SOURCE)) {
-        this._dataSource = this[NORMALIZE_DATA_SOURCE](this._dataSource);
-      }
-      this._addDataSourceHandlers();
-      this._initDataController();
-    }
-  },
-  _initDataController() {
-    var _this$option;
-    const dataController = (_this$option = this.option) === null || _this$option === void 0 ? void 0 : _this$option.call(this, '_dataController');
-    const dataSource = this._dataSource;
-    if (dataController) {
-      this._dataController = dataController;
-    } else {
-      this._dataController = new _data_controller.default(dataSource);
-    }
-  },
-  _addDataSourceHandlers() {
-    if (DATA_SOURCE_CHANGED_METHOD in this) {
-      this._addDataSourceChangeHandler();
-    }
-    if (DATA_SOURCE_LOAD_ERROR_METHOD in this) {
-      this._addDataSourceLoadErrorHandler();
-    }
-    if (DATA_SOURCE_LOADING_CHANGED_METHOD in this) {
-      this._addDataSourceLoadingChangedHandler();
-    }
-    this._addReadyWatcher();
-  },
-  _addReadyWatcher() {
-    this.readyWatcher = isLoading => {
-      if (this._ready) {
-        this._ready(!isLoading);
-      }
-    };
-    this._dataSource.on('loadingChanged', this.readyWatcher);
-  },
-  _addDataSourceChangeHandler() {
-    const dataSource = this._dataSource;
-    this._proxiedDataSourceChangedHandler = e => {
-      this[DATA_SOURCE_CHANGED_METHOD](dataSource.items(), e);
-    };
-    dataSource.on('changed', this._proxiedDataSourceChangedHandler);
-  },
-  _addDataSourceLoadErrorHandler() {
-    this._proxiedDataSourceLoadErrorHandler = this[DATA_SOURCE_LOAD_ERROR_METHOD].bind(this);
-    this._dataSource.on('loadError', this._proxiedDataSourceLoadErrorHandler);
-  },
-  _addDataSourceLoadingChangedHandler() {
-    this._proxiedDataSourceLoadingChangedHandler = this[DATA_SOURCE_LOADING_CHANGED_METHOD].bind(this);
-    this._dataSource.on('loadingChanged', this._proxiedDataSourceLoadingChangedHandler);
-  },
-  _loadDataSource() {
-    const dataSource = this._dataSource;
-    if (dataSource) {
-      if (dataSource.isLoaded()) {
-        if (this._proxiedDataSourceChangedHandler) {
-          this._proxiedDataSourceChangedHandler();
-        }
-      } else {
-        dataSource.load();
-      }
-    }
-  },
-  _loadSingle(key, value) {
-    const loadKey = key === 'this' ? this._dataSource.key() || 'this' : key;
-    return this._dataSource.loadSingle(loadKey, value);
-  },
-  _isLastPage() {
-    return !this._dataSource || this._dataSource.isLastPage() || !this._dataSource._pageSize;
-  },
-  _isDataSourceLoading() {
-    var _this$_dataSource;
-    return (_this$_dataSource = this._dataSource) === null || _this$_dataSource === void 0 ? void 0 : _this$_dataSource.isLoading();
-  },
-  _disposeDataSource() {
-    if (this._dataSource) {
-      if (this._isSharedDataSource) {
-        delete this._isSharedDataSource;
-        if (this._proxiedDataSourceChangedHandler) {
-          this._dataSource.off('changed', this._proxiedDataSourceChangedHandler);
-        }
-        if (this._proxiedDataSourceLoadErrorHandler) {
-          this._dataSource.off('loadError', this._proxiedDataSourceLoadErrorHandler);
-        }
-        if (this._proxiedDataSourceLoadingChangedHandler) {
-          this._dataSource.off('loadingChanged', this._proxiedDataSourceLoadingChangedHandler);
-        }
-        if (this._dataSource._eventsStrategy) {
-          this._dataSource._eventsStrategy.off('loadingChanged', this.readyWatcher);
-        }
-      } else {
-        this._dataSource.dispose();
-      }
-      delete this._dataSource;
-      delete this._proxiedDataSourceChangedHandler;
-      delete this._proxiedDataSourceLoadErrorHandler;
-      delete this._proxiedDataSourceLoadingChangedHandler;
-    }
-  },
-  getDataSource() {
-    return this._dataSource ?? null;
-  }
-};
-var _default = exports["default"] = DataHelperMixin;
 
 /***/ },
 
@@ -72200,6 +73087,19 @@ class DataController extends _modules.default.Controller {
     return (0, _deferred.when)();
   }
   /**
+   * @extended: editing
+   */
+  mergeChanges(changes) {
+    if (changes.length === 1) {
+      return changes[0];
+    }
+    const repaintChangesOnly = changes.every(change => change.repaintChangesOnly);
+    return {
+      changeType: 'refresh',
+      repaintChangesOnly
+    };
+  }
+  /**
    * @extended: selection
    * @protected
    */
@@ -72209,12 +73109,7 @@ class DataController extends _modules.default.Controller {
     } = this;
     if (changes.length) {
       this.changes = [];
-      const repaintChangesOnly = changes.every(change => change.repaintChangesOnly);
-      const change = changes.length === 1 ? changes[0] : {
-        changeType: 'refresh',
-        repaintChangesOnly
-      };
-      this.updateItems(change);
+      this.updateItems(this.mergeChanges(changes));
     }
     if (this._readyDeferred) {
       this._readyDeferred.resolve();
@@ -72536,6 +73431,9 @@ class DataController extends _modules.default.Controller {
       }
     }
   }
+  /**
+   * @extended: editing
+   */
   applyChangeFull(change) {
     this._items = (change.items ?? []).slice();
   }
@@ -72715,6 +73613,9 @@ class DataController extends _modules.default.Controller {
     if (oldItems.length) {
       change.isLiveUpdate = true;
     }
+    this.fireRowIndicesChanged(oldItems, newIndexByKey);
+  }
+  fireRowIndicesChanged(oldItems, newIndexByKey) {
     this.rowIndicesChanged.fire(rowIndex => this.getRowIndexCorrection(rowIndex, oldItems, newIndexByKey));
   }
   /**
@@ -76594,12 +77495,19 @@ class EditingController extends _modules.default.ViewController {
     if (!isFullRefresh) {
       this.dataSourceController.push(dataChanges);
     }
+    this.refreshingSavedRowKeys = changes.map(_ref3 => {
+      let {
+        key
+      } = _ref3;
+      return key;
+    });
     (0, _deferred.when)(dataController.refresh({
       selection: isFullRefresh,
       reload: isFullRefresh,
       load: refreshMode === 'reshape',
       changesOnly: this.option('repaintChangesOnly')
     })).always(() => {
+      this.refreshingSavedRowKeys = undefined;
       this._fireSaveEditDataEvents(changes);
     }).done(() => {
       this._resolveAfterSave(saveDeferred);
@@ -76611,6 +77519,9 @@ class EditingController extends _modules.default.ViewController {
   }
   isSaving() {
     return this._saving;
+  }
+  getRefreshingSavedRowKeys() {
+    return this.refreshingSavedRowKeys;
   }
   _updateEditColumn() {
     const isEditColumnVisible = this._isEditColumnVisible();
@@ -76987,20 +77898,20 @@ class EditingController extends _modules.default.ViewController {
         icon = button.icon || icon;
         const iconType = (0, _icon.getImageSourceType)(icon);
         if (iconType === 'image' || iconType === 'svg') {
-          // @ts-expect-error an image/svg has a container; addClass() is typed without undefined
-          $button = (0, _icon.getImageContainer)(icon).addClass(button.cssClass);
+          const $icon = (0, _icon.getImageContainer)(icon);
+          $icon === null || $icon === void 0 || $icon.addClass(button.cssClass ?? '').attr('aria-hidden', 'true');
+          $icon === null || $icon === void 0 || $icon.filter('img').attr('alt', '');
+          $icon === null || $icon === void 0 || $icon.appendTo($button);
         } else {
           // @ts-expect-error attr() is typed without undefined
           $button.addClass(`dx-icon${iconType === 'dxIcon' ? '-' : ' '}${icon}`).attr('title', button.text);
         }
         $button.addClass(_const6.CLASSES.linkIcon);
         $container.addClass(_const6.CLASSES.commandEditWithIcons);
-        if ($button.is('a')) {
-          const iconLabel = icon ? (0, _icon.getImageAriaLabel)(icon) : undefined;
-          // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- '' falls back
-          const ariaLabel = button.hint || button.text || iconLabel;
-          this.setAria('label', ariaLabel, $button);
-        }
+        const iconLabel = icon ? (0, _icon.getImageAriaLabel)(icon) : undefined;
+        // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- '' falls back
+        const ariaLabel = button.hint || button.text || iconLabel;
+        this.setAria('label', ariaLabel, $button);
       } else {
         // @ts-expect-error text() is typed without undefined
         $button.text(button.text);
@@ -78842,6 +79753,7 @@ var _common = __webpack_require__(17781);
 var _utils = _interopRequireDefault(__webpack_require__(63842));
 var _const = __webpack_require__(69699);
 var _editing_utils = __webpack_require__(61862);
+var _moved_rows = __webpack_require__(13557);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const editingDataControllerExtender = Base => class EditingDataControllerExtender extends Base {
   init() {
@@ -78885,6 +79797,63 @@ const editingDataControllerExtender = Base => class EditingDataControllerExtende
   applyChangesOnly(change) {
     this._updateEditRow(change.items);
     super.applyChangesOnly(change);
+  }
+  updateItems() {
+    let change = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {
+      changeType: 'refresh'
+    };
+    let isDataChanged = arguments.length > 1 ? arguments[1] : undefined;
+    const savedRowKeys = this._editingController.getRefreshingSavedRowKeys();
+    if (savedRowKeys) {
+      change.savedRowKeys ?? (change.savedRowKeys = savedRowKeys);
+    }
+    super.updateItems(change, isDataChanged);
+  }
+  mergeChanges(changes) {
+    const change = super.mergeChanges(changes);
+    const savedRowKeys = changes.flatMap(queuedChange => queuedChange.savedRowKeys ?? []);
+    if (savedRowKeys.length) {
+      change.savedRowKeys ?? (change.savedRowKeys = savedRowKeys);
+    }
+    return change;
+  }
+  applyChangeFull(change) {
+    const oldItems = this._items;
+    super.applyChangeFull(change);
+    if (change.savedRowKeys && oldItems.length) {
+      this.correctRowIndicesAfterSave(oldItems, change.savedRowKeys);
+    }
+  }
+  correctRowIndicesAfterSave(oldItems, savedRowKeys) {
+    const newIndexByKey = this.indexRowsByKeyAfterSave(oldItems, savedRowKeys);
+    if (newIndexByKey) {
+      this.fireRowIndicesChanged(oldItems, newIndexByKey);
+    }
+  }
+  // A row the save moved keeps its index:
+  // following a moved record is focusedRowEnabled's navigation
+  indexRowsByKeyAfterSave(oldItems, savedRowKeys) {
+    const oldRowKeys = (0, _moved_rows.getDistinctRowKeys)(oldItems);
+    const newRowKeys = (0, _moved_rows.getDistinctRowKeys)(this._items);
+    if (!oldRowKeys || !newRowKeys) {
+      return undefined;
+    }
+    const isSavedKey = (0, _moved_rows.createIsSavedKey)(savedRowKeys);
+    const affectedRowKeys = new Set([...oldRowKeys.filter((_, index) => this.isRowAffectedBySave(oldItems[index], isSavedKey)), ...newRowKeys.filter((_, index) => this.isRowAffectedBySave(this._items[index], isSavedKey))]);
+    const movedRowKeys = (0, _moved_rows.findMovedRowKeys)(oldRowKeys, newRowKeys, affectedRowKeys);
+    const indexByKey = {};
+    newRowKeys.forEach((rowKey, index) => {
+      if (!movedRowKeys.has(rowKey)) {
+        indexByKey[rowKey] = index;
+      }
+    });
+    return indexByKey;
+  }
+  /**
+   * @extended: TreeList's editing
+   */
+  isRowAffectedBySave(item, isSavedKey) {
+    return isSavedKey(item.key);
   }
   _processItems(items, change) {
     const editingItems = this._editingController.processItems(items, change);
@@ -79020,6 +79989,75 @@ const editingRowBasedDataControllerExtender = Base => class EditingRowBasedDataC
   }
 };
 exports.editingRowBasedDataControllerExtender = editingRowBasedDataControllerExtender;
+
+/***/ },
+
+/***/ 13557
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports.getDistinctRowKeys = exports.findMovedRowKeys = exports.createIsSavedKey = void 0;
+var _row_changes = __webpack_require__(12637);
+// Rows whose keys JSON can't serialize (e.g. BigInt) or repeat can't be told apart
+const getDistinctRowKeys = items => {
+  try {
+    const rowKeys = items.map(_row_changes.getRowKey);
+    return new Set(rowKeys).size === rowKeys.length ? rowKeys : undefined;
+  } catch {
+    return undefined;
+  }
+};
+exports.getDistinctRowKeys = getDistinctRowKeys;
+const serializeKey = key => {
+  try {
+    return JSON.stringify(key);
+  } catch {
+    return undefined;
+  }
+};
+// A key JSON can't serialize matches no saved key
+const createIsSavedKey = savedRowKeys => {
+  const savedKeys = new Set(savedRowKeys.map(serializeKey));
+  savedKeys.delete(undefined);
+  return key => savedKeys.has(serializeKey(key));
+};
+exports.createIsSavedKey = createIsSavedKey;
+const countAnchorRowsBefore = (rowKeys, affectedRowKeys, isAnchorRow) => {
+  const counts = new Map();
+  let anchorRowCount = 0;
+  rowKeys.forEach(rowKey => {
+    if (affectedRowKeys.has(rowKey)) {
+      counts.set(rowKey, anchorRowCount);
+    } else if (isAnchorRow(rowKey)) {
+      anchorRowCount += 1;
+    }
+  });
+  return counts;
+};
+const findMovedRowKeys = (oldRowKeys, newRowKeys, affectedRowKeys) => {
+  const oldRowKeySet = new Set(oldRowKeys);
+  const newRowKeySet = new Set(newRowKeys);
+  // Saved rows may move themselves; inserted and removed rows only shift the others
+  const isAnchorRow = rowKey => !affectedRowKeys.has(rowKey) && oldRowKeySet.has(rowKey) && newRowKeySet.has(rowKey);
+  const oldAnchorCounts = countAnchorRowsBefore(oldRowKeys, affectedRowKeys, isAnchorRow);
+  const newAnchorCounts = countAnchorRowsBefore(newRowKeys, affectedRowKeys, isAnchorRow);
+  const staysBetweenSameAnchors = rowKey => oldAnchorCounts.has(rowKey) && oldAnchorCounts.get(rowKey) === newAnchorCounts.get(rowKey);
+  const movedRowKeys = new Set([...newAnchorCounts.keys()].filter(rowKey => !staysBetweenSameAnchors(rowKey)));
+  // Rows that swap pass no anchor row
+  const oldOrder = oldRowKeys.filter(staysBetweenSameAnchors);
+  const newOrder = newRowKeys.filter(staysBetweenSameAnchors);
+  newOrder.forEach((rowKey, index) => {
+    if (oldOrder[index] !== rowKey) {
+      movedRowKeys.add(rowKey);
+    }
+  });
+  return movedRowKeys;
+};
+exports.findMovedRowKeys = findMovedRowKeys;
 
 /***/ },
 
@@ -87176,6 +88214,12 @@ class KeyboardNavigationController extends _keyboard_navigation_core.KeyboardNav
   silentUpdateFocusedCellPosition(newFocusedCellPosition) {
     this._focusedCellPosition = Object.assign({}, this._focusedCellPosition ?? {}, newFocusedCellPosition);
   }
+  syncFocusedCellWithEditCell(visibleRowIndex, visibleColumnIndex) {
+    this.silentUpdateFocusedCellPosition({
+      rowIndex: visibleRowIndex + this._dataController.getRowIndexOffset(),
+      columnIndex: visibleColumnIndex + this.getColumnIndexOffset(visibleColumnIndex)
+    });
+  }
   _getNewPositionByCode(cellPosition, elementType, code) {
     const {
       columnIndex,
@@ -88112,6 +89156,16 @@ const editing = Base => class EditingControllerKeyboardExtender extends Base {
       this._keyboardNavigationController.setCellFocusType();
     }
     return isCellEditing;
+  }
+  _prepareEditCell(parameters) {
+    const isPrepared = super._prepareEditCell(parameters);
+    const editRowIndex = this._getVisibleEditRowIndex();
+    const isEditCellInDataRow = this._getEditRowIndexCorrection() === 0;
+    // A save before editing starts can move the edit cell away from the focused one (T1338844)
+    if (isPrepared && isEditCellInDataRow && editRowIndex >= 0) {
+      this._keyboardNavigationController.syncFocusedCellWithEditCell(editRowIndex, parameters.columnIndex);
+    }
+    return isPrepared;
   }
   editRow(rowIndex) {
     const visibleColumnIndex = this._keyboardNavigationController.getVisibleColumnIndex();
@@ -112070,7 +113124,7 @@ Object.defineProperty(exports, "defaultOptions", ({
 }));
 var _controller = __webpack_require__(37868);
 var _options = __webpack_require__(63684);
-var _public_methods = __webpack_require__(42752);
+var _public_methods = __webpack_require__(20371);
 
 /***/ },
 
@@ -112095,7 +113149,7 @@ const defaultOptions = exports.defaultOptions = {
 
 /***/ },
 
-/***/ 42752
+/***/ 20371
 (__unused_webpack_module, exports) {
 
 
@@ -124913,6 +125967,19 @@ const data = Base => class TreeListEditingDataControllerExtender extends (0, _ed
   changeRowExpand(key) {
     this._editingController.refresh();
     return super.changeRowExpand(key);
+  }
+  // A saved node moves with its subtree
+  isRowAffectedBySave(item, isSavedKey) {
+    let {
+      node
+    } = item;
+    while (node) {
+      if (isSavedKey(node.key)) {
+        return true;
+      }
+      node = node.parent;
+    }
+    return super.isRowAffectedBySave(item, isSavedKey);
   }
 };
 _core.default.registerModule('editing', {
@@ -166808,7 +167875,7 @@ var _type = __webpack_require__(11528);
 var _element = __webpack_require__(37610);
 var _selectors = __webpack_require__(45694);
 var _widget = _interopRequireDefault(__webpack_require__(89275));
-var _m_data_helper = _interopRequireDefault(__webpack_require__(16780));
+var _data_helper = _interopRequireDefault(__webpack_require__(5576));
 var _events_engine = _interopRequireDefault(__webpack_require__(40974));
 var _item = _interopRequireDefault(__webpack_require__(30845));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
@@ -167912,7 +168979,7 @@ class CollectionWidget extends _widget.default {
 }
 // @ts-expect-error ts-error
 CollectionWidget.ItemClass = _item.default;
-CollectionWidget.include(_m_data_helper.default);
+CollectionWidget.include(_data_helper.default);
 var _default = exports["default"] = CollectionWidget;
 
 /***/ },
@@ -178945,12 +180012,12 @@ Object.defineProperty(exports, "__esModule", ({
 exports["default"] = void 0;
 var _extend = __webpack_require__(52576);
 var _component = __webpack_require__(65020);
-var _m_data_helper = __webpack_require__(16780);
+var _data_helper = __webpack_require__(5576);
 /* eslint-disable max-classes-per-file */
 
 // eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging
 class ItemsOptionBase extends _component.Component {}
-ItemsOptionBase.include(_m_data_helper.DataHelperMixin);
+ItemsOptionBase.include(_data_helper.DataHelperMixin);
 class ItemsOption extends ItemsOptionBase {
   constructor(diagramWidget) {
     super();
@@ -185856,7 +186923,7 @@ var _common = __webpack_require__(42291);
 var _selectors = __webpack_require__(45694);
 var _events_engine = _interopRequireDefault(__webpack_require__(40974));
 var _drop_down_editor = _interopRequireDefault(__webpack_require__(57574));
-var _m_data_expression = _interopRequireDefault(__webpack_require__(42006));
+var _data_expression = _interopRequireDefault(__webpack_require__(47210));
 var _utils = __webpack_require__(37185);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const {
@@ -186135,7 +187202,7 @@ class DropDownBox extends _drop_down_editor.default {
     }
   }
 }
-DropDownBox.include(_m_data_expression.default);
+DropDownBox.include(_data_expression.default);
 (0, _component_registrator.default)('dxDropDownBox', DropDownBox);
 var _default = exports["default"] = DropDownBox;
 
@@ -188228,7 +189295,7 @@ var _ui = _interopRequireDefault(__webpack_require__(35185));
 var _grouped = __webpack_require__(40375);
 var _events_engine = _interopRequireDefault(__webpack_require__(40974));
 var _drop_down_editor = _interopRequireDefault(__webpack_require__(57574));
-var _m_data_expression = _interopRequireDefault(__webpack_require__(42006));
+var _data_expression = _interopRequireDefault(__webpack_require__(47210));
 var _constants = __webpack_require__(2349);
 var _listEdit = _interopRequireDefault(__webpack_require__(51802));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
@@ -188278,7 +189345,7 @@ class DropDownList extends _drop_down_editor.default {
     this.option('value', value);
   }
   _getDefaultOptions() {
-    return Object.assign({}, super._getDefaultOptions(), _m_data_expression.default._dataExpressionDefaultOptions(), {
+    return Object.assign({}, super._getDefaultOptions(), _data_expression.default._dataExpressionDefaultOptions(), {
       displayValue: undefined,
       searchEnabled: false,
       searchMode: 'contains',
@@ -189108,7 +190175,7 @@ class DropDownList extends _drop_down_editor.default {
     }
   }
 }
-DropDownList.include(_m_data_expression.default);
+DropDownList.include(_data_expression.default);
 (0, _component_registrator.default)('dxDropDownList', DropDownList);
 var _default = exports["default"] = DropDownList;
 
@@ -189140,6 +190207,186 @@ const getSizeValue = size => {
   return normalized;
 };
 exports.getSizeValue = getSizeValue;
+
+/***/ },
+
+/***/ 47210
+(__unused_webpack_module, exports, __webpack_require__) {
+
+
+
+Object.defineProperty(exports, "__esModule", ({
+  value: true
+}));
+exports["default"] = void 0;
+var _array_store = _interopRequireDefault(__webpack_require__(80556));
+var _data_source = _interopRequireDefault(__webpack_require__(14479));
+var _common = __webpack_require__(17781);
+var _deferred = __webpack_require__(87739);
+var _extend = __webpack_require__(52576);
+var _type = __webpack_require__(11528);
+var _variable_wrapper = _interopRequireDefault(__webpack_require__(40216));
+var _data = __webpack_require__(55990);
+var _data_helper = _interopRequireDefault(__webpack_require__(5576));
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+const DataExpressionMixin = (0, _extend.extend)({}, _data_helper.default, {
+  _dataExpressionDefaultOptions() {
+    return {
+      items: [],
+      dataSource: null,
+      itemTemplate: 'item',
+      value: null,
+      valueExpr: 'this',
+      displayExpr: undefined
+    };
+  },
+  _initDataExpressions() {
+    this._compileValueGetter();
+    this._compileDisplayGetter();
+    this._initDynamicTemplates();
+    this._initDataSource();
+    this._itemsToDataSource();
+  },
+  _itemsToDataSource() {
+    if (!this.option('dataSource')) {
+      // TODO: try this.option("dataSource", new ...)
+      this._dataSource = new _data_source.default({
+        store: new _array_store.default(this.option('items')),
+        pageSize: 0
+      });
+      this._initDataController();
+    }
+  },
+  _compileDisplayGetter() {
+    this._displayGetter = (0, _data.compileGetter)(this._displayGetterExpr());
+  },
+  _displayGetterExpr() {
+    return this.option('displayExpr');
+  },
+  _compileValueGetter() {
+    this._valueGetter = (0, _data.compileGetter)(this._valueGetterExpr());
+  },
+  _valueGetterExpr() {
+    return this.option('valueExpr') || 'this';
+  },
+  _loadValue(value) {
+    const deferred = (0, _deferred.Deferred)();
+    const unwrappedValue = this._unwrappedValue(value);
+    if (!(0, _type.isDefined)(unwrappedValue)) {
+      return deferred.reject().promise();
+    }
+    this._loadSingle(this._valueGetterExpr(), unwrappedValue).done(item => {
+      if (this._isValueEquals(this._valueGetter(item), unwrappedValue)) {
+        deferred.resolve(item);
+      } else {
+        deferred.reject();
+      }
+    }).fail(() => {
+      deferred.reject();
+    });
+    this._loadValueDeferred = deferred;
+    return deferred.promise();
+  },
+  _rejectValueLoading() {
+    var _this$_loadValueDefer;
+    (_this$_loadValueDefer = this._loadValueDeferred) === null || _this$_loadValueDefer === void 0 || _this$_loadValueDefer.reject({
+      shouldSkipCallback: true
+    });
+  },
+  _getCurrentValue() {
+    return this.option('value');
+  },
+  _unwrappedValue(value) {
+    let currentValue = value ?? this._getCurrentValue();
+    if (currentValue && this._dataSource && this._valueGetterExpr() === 'this') {
+      currentValue = this._getItemKey(currentValue);
+    }
+    return _variable_wrapper.default.unwrap(currentValue);
+  },
+  _getItemKey(value) {
+    const key = this._dataSource.key();
+    if (Array.isArray(key)) {
+      const result = {};
+      for (let i = 0, n = key.length; i < n; i += 1) {
+        result[key[i]] = value[key[i]];
+      }
+      return result;
+    }
+    let itemKey = value;
+    if (key && typeof value === 'object') {
+      itemKey = value[key];
+    }
+    return itemKey;
+  },
+  _isValueEquals(value1, value2) {
+    var _this$_dataSource;
+    const dataSourceKey = (_this$_dataSource = this._dataSource) === null || _this$_dataSource === void 0 ? void 0 : _this$_dataSource.key();
+    let result = this._compareValues(value1, value2);
+    if (!result && dataSourceKey && (0, _type.isDefined)(value1) && (0, _type.isDefined)(value2)) {
+      if (Array.isArray(dataSourceKey)) {
+        result = this._compareByCompositeKey(value1, value2, dataSourceKey);
+      } else {
+        result = this._compareByKey(value1, value2, dataSourceKey);
+      }
+    }
+    return result;
+  },
+  _compareByCompositeKey(value1, value2, key) {
+    const isObject = _type.isObject;
+    if (!isObject(value1) || !isObject(value2)) {
+      return false;
+    }
+    for (let i = 0, n = key.length; i < n; i += 1) {
+      if (value1[key[i]] !== value2[key[i]]) {
+        return false;
+      }
+    }
+    return true;
+  },
+  _compareByKey(value1, value2, key) {
+    const unwrapObservable = _variable_wrapper.default.unwrap;
+    const valueKey1 = (0, _common.ensureDefined)(unwrapObservable(value1[key]), value1);
+    const valueKey2 = (0, _common.ensureDefined)(unwrapObservable(value2[key]), value2);
+    return this._compareValues(valueKey1, valueKey2);
+  },
+  _compareValues(value1, value2) {
+    return (0, _data.toComparable)(value1, true) === (0, _data.toComparable)(value2, true);
+  },
+  _initDynamicTemplates: _common.noop,
+  _setCollectionWidgetItemTemplate() {
+    this._initDynamicTemplates();
+    this._setCollectionWidgetOption('itemTemplate', this.option('itemTemplate'));
+  },
+  _getCollectionKeyExpr() {
+    const valueExpr = this.option('valueExpr');
+    const isValueExprField = (0, _type.isString)(valueExpr) && valueExpr !== 'this' || (0, _type.isFunction)(valueExpr);
+    return isValueExprField ? valueExpr : null;
+  },
+  _dataExpressionOptionChanged(args) {
+    // eslint-disable-next-line default-case
+    switch (args.name) {
+      case 'items':
+        this._itemsToDataSource();
+        this._setCollectionWidgetOption('items');
+        break;
+      case 'dataSource':
+        this._initDataSource();
+        break;
+      case 'itemTemplate':
+        this._setCollectionWidgetItemTemplate();
+        break;
+      case 'valueExpr':
+        this._compileValueGetter();
+        break;
+      case 'displayExpr':
+        this._compileDisplayGetter();
+        this._initDynamicTemplates();
+        this._setCollectionWidgetOption('displayExpr');
+        break;
+    }
+  }
+});
+var _default = exports["default"] = DataExpressionMixin;
 
 /***/ },
 
@@ -189570,186 +190817,6 @@ class Editor extends _widget.default {
   }
 }
 var _default = exports["default"] = Editor;
-
-/***/ },
-
-/***/ 42006
-(__unused_webpack_module, exports, __webpack_require__) {
-
-
-
-Object.defineProperty(exports, "__esModule", ({
-  value: true
-}));
-exports["default"] = void 0;
-var _array_store = _interopRequireDefault(__webpack_require__(80556));
-var _data_source = _interopRequireDefault(__webpack_require__(14479));
-var _common = __webpack_require__(17781);
-var _deferred = __webpack_require__(87739);
-var _extend = __webpack_require__(52576);
-var _type = __webpack_require__(11528);
-var _variable_wrapper = _interopRequireDefault(__webpack_require__(40216));
-var _data = __webpack_require__(55990);
-var _m_data_helper = _interopRequireDefault(__webpack_require__(16780));
-function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-const DataExpressionMixin = (0, _extend.extend)({}, _m_data_helper.default, {
-  _dataExpressionDefaultOptions() {
-    return {
-      items: [],
-      dataSource: null,
-      itemTemplate: 'item',
-      value: null,
-      valueExpr: 'this',
-      displayExpr: undefined
-    };
-  },
-  _initDataExpressions() {
-    this._compileValueGetter();
-    this._compileDisplayGetter();
-    this._initDynamicTemplates();
-    this._initDataSource();
-    this._itemsToDataSource();
-  },
-  _itemsToDataSource() {
-    if (!this.option('dataSource')) {
-      // TODO: try this.option("dataSource", new ...)
-      this._dataSource = new _data_source.default({
-        store: new _array_store.default(this.option('items')),
-        pageSize: 0
-      });
-      this._initDataController();
-    }
-  },
-  _compileDisplayGetter() {
-    this._displayGetter = (0, _data.compileGetter)(this._displayGetterExpr());
-  },
-  _displayGetterExpr() {
-    return this.option('displayExpr');
-  },
-  _compileValueGetter() {
-    this._valueGetter = (0, _data.compileGetter)(this._valueGetterExpr());
-  },
-  _valueGetterExpr() {
-    return this.option('valueExpr') || 'this';
-  },
-  _loadValue(value) {
-    const deferred = (0, _deferred.Deferred)();
-    const unwrappedValue = this._unwrappedValue(value);
-    if (!(0, _type.isDefined)(unwrappedValue)) {
-      return deferred.reject().promise();
-    }
-    this._loadSingle(this._valueGetterExpr(), unwrappedValue).done(item => {
-      if (this._isValueEquals(this._valueGetter(item), unwrappedValue)) {
-        deferred.resolve(item);
-      } else {
-        deferred.reject();
-      }
-    }).fail(() => {
-      deferred.reject();
-    });
-    this._loadValueDeferred = deferred;
-    return deferred.promise();
-  },
-  _rejectValueLoading() {
-    var _this$_loadValueDefer;
-    (_this$_loadValueDefer = this._loadValueDeferred) === null || _this$_loadValueDefer === void 0 || _this$_loadValueDefer.reject({
-      shouldSkipCallback: true
-    });
-  },
-  _getCurrentValue() {
-    return this.option('value');
-  },
-  _unwrappedValue(value) {
-    let currentValue = value ?? this._getCurrentValue();
-    if (currentValue && this._dataSource && this._valueGetterExpr() === 'this') {
-      currentValue = this._getItemKey(currentValue);
-    }
-    return _variable_wrapper.default.unwrap(currentValue);
-  },
-  _getItemKey(value) {
-    const key = this._dataSource.key();
-    if (Array.isArray(key)) {
-      const result = {};
-      for (let i = 0, n = key.length; i < n; i += 1) {
-        result[key[i]] = value[key[i]];
-      }
-      return result;
-    }
-    let itemKey = value;
-    if (key && typeof value === 'object') {
-      itemKey = value[key];
-    }
-    return itemKey;
-  },
-  _isValueEquals(value1, value2) {
-    var _this$_dataSource;
-    const dataSourceKey = (_this$_dataSource = this._dataSource) === null || _this$_dataSource === void 0 ? void 0 : _this$_dataSource.key();
-    let result = this._compareValues(value1, value2);
-    if (!result && dataSourceKey && (0, _type.isDefined)(value1) && (0, _type.isDefined)(value2)) {
-      if (Array.isArray(dataSourceKey)) {
-        result = this._compareByCompositeKey(value1, value2, dataSourceKey);
-      } else {
-        result = this._compareByKey(value1, value2, dataSourceKey);
-      }
-    }
-    return result;
-  },
-  _compareByCompositeKey(value1, value2, key) {
-    const isObject = _type.isObject;
-    if (!isObject(value1) || !isObject(value2)) {
-      return false;
-    }
-    for (let i = 0, n = key.length; i < n; i += 1) {
-      if (value1[key[i]] !== value2[key[i]]) {
-        return false;
-      }
-    }
-    return true;
-  },
-  _compareByKey(value1, value2, key) {
-    const unwrapObservable = _variable_wrapper.default.unwrap;
-    const valueKey1 = (0, _common.ensureDefined)(unwrapObservable(value1[key]), value1);
-    const valueKey2 = (0, _common.ensureDefined)(unwrapObservable(value2[key]), value2);
-    return this._compareValues(valueKey1, valueKey2);
-  },
-  _compareValues(value1, value2) {
-    return (0, _data.toComparable)(value1, true) === (0, _data.toComparable)(value2, true);
-  },
-  _initDynamicTemplates: _common.noop,
-  _setCollectionWidgetItemTemplate() {
-    this._initDynamicTemplates();
-    this._setCollectionWidgetOption('itemTemplate', this.option('itemTemplate'));
-  },
-  _getCollectionKeyExpr() {
-    const valueExpr = this.option('valueExpr');
-    const isValueExprField = (0, _type.isString)(valueExpr) && valueExpr !== 'this' || (0, _type.isFunction)(valueExpr);
-    return isValueExprField ? valueExpr : null;
-  },
-  _dataExpressionOptionChanged(args) {
-    // eslint-disable-next-line default-case
-    switch (args.name) {
-      case 'items':
-        this._itemsToDataSource();
-        this._setCollectionWidgetOption('items');
-        break;
-      case 'dataSource':
-        this._initDataSource();
-        break;
-      case 'itemTemplate':
-        this._setCollectionWidgetItemTemplate();
-        break;
-      case 'valueExpr':
-        this._compileValueGetter();
-        break;
-      case 'displayExpr':
-        this._compileDisplayGetter();
-        this._initDynamicTemplates();
-        this._setCollectionWidgetOption('displayExpr');
-        break;
-    }
-  }
-});
-var _default = exports["default"] = DataExpressionMixin;
 
 /***/ },
 
@@ -206657,7 +207724,7 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports["default"] = void 0;
-var _m_data_helper = __webpack_require__(16780);
+var _data_helper = __webpack_require__(5576);
 var _component = __webpack_require__(65020);
 /* eslint-disable @typescript-eslint/explicit-module-boundary-types */
 
@@ -206770,7 +207837,7 @@ class DataOption extends _component.Component {
     }
   }
 }
-DataOption.include(_m_data_helper.DataHelperMixin);
+DataOption.include(_data_helper.DataHelperMixin);
 var _default = exports["default"] = DataOption;
 
 /***/ },
@@ -236613,7 +237680,7 @@ var _guid = _interopRequireDefault(__webpack_require__(19427));
 var _renderer = _interopRequireDefault(__webpack_require__(64553));
 var _common = __webpack_require__(17781);
 var _collection_widget = _interopRequireDefault(__webpack_require__(79839));
-var _m_data_expression = _interopRequireDefault(__webpack_require__(42006));
+var _data_expression = _interopRequireDefault(__webpack_require__(47210));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const RADIO_BUTTON_CHECKED_CLASS = 'dx-radiobutton-checked';
 const RADIO_BUTTON_ICON_CHECKED_CLASS = 'dx-radiobutton-icon-checked';
@@ -236630,7 +237697,7 @@ class RadioCollection extends _collection_widget.default {
     return true;
   }
   _getDefaultOptions() {
-    return Object.assign({}, super._getDefaultOptions(), _m_data_expression.default._dataExpressionDefaultOptions());
+    return Object.assign({}, super._getDefaultOptions(), _data_expression.default._dataExpressionDefaultOptions());
   }
   _initMarkup() {
     super._initMarkup();
@@ -236729,8 +237796,8 @@ var _devices = _interopRequireDefault(__webpack_require__(65951));
 var _renderer = _interopRequireDefault(__webpack_require__(64553));
 var _deferred = __webpack_require__(87739);
 var _type = __webpack_require__(11528);
+var _data_expression = _interopRequireDefault(__webpack_require__(47210));
 var _editor = _interopRequireDefault(__webpack_require__(24768));
-var _m_data_expression = _interopRequireDefault(__webpack_require__(42006));
 var _radio_collection = _interopRequireDefault(__webpack_require__(94447));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 const RADIO_BUTTON_CLASS = 'dx-radiobutton';
@@ -236781,7 +237848,7 @@ class RadioGroup extends _editor.default {
     return this.$element();
   }
   _getDefaultOptions() {
-    return Object.assign({}, super._getDefaultOptions(), _m_data_expression.default._dataExpressionDefaultOptions(), {
+    return Object.assign({}, super._getDefaultOptions(), _data_expression.default._dataExpressionDefaultOptions(), {
       hoverStateEnabled: true,
       activeStateEnabled: true,
       layout: 'vertical'
@@ -236982,7 +238049,7 @@ class RadioGroup extends _editor.default {
     return (_this$_radios2 = this._radios) === null || _this$_radios2 === void 0 ? void 0 : _this$_radios2._itemElements();
   }
 }
-RadioGroup.include(_m_data_expression.default);
+RadioGroup.include(_data_expression.default);
 (0, _component_registrator.default)('dxRadioGroup', RadioGroup);
 var _default = exports["default"] = RadioGroup;
 
@@ -264989,17 +266056,9 @@ function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable max-depth */
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const {
@@ -265093,6 +266152,13 @@ function updateTicksPosition(ticks, options, animate) {
 function updateGridsPosition(ticks, animate) {
   callAction(ticks, 'updateGridPosition', animate);
 }
+function removeInvalidTick(ticks, i) {
+  if (ticks[i].coords.x === null || ticks[i].coords.y === null) {
+    ticks.splice(i, 1);
+    return true;
+  }
+  return false;
+}
 function cleanUpInvalidTicks(ticks) {
   let i = ticks.length - 1;
   for (i; i >= 0; i -= 1) {
@@ -265107,13 +266173,6 @@ function cleanUpInvalidTicks(ticks) {
       break;
     }
   }
-}
-function removeInvalidTick(ticks, i) {
-  if (ticks[i].coords.x === null || ticks[i].coords.y === null) {
-    ticks.splice(i, 1);
-    return true;
-  }
-  return false;
 }
 function validateAxisOptions(options) {
   const labelOptions = options.label;
@@ -265151,9 +266210,15 @@ function validateAxisOptions(options) {
   labelOptions.position = labelPosition;
   options.hoverMode = options.hoverMode ? options.hoverMode.toLowerCase() : 'none';
   labelOptions.minSpacing = labelOptions.minSpacing ?? DEFAULT_AXIS_LABEL_SPACING;
-  options.type && (options.type = options.type.toLowerCase());
-  options.argumentType && (options.argumentType = options.argumentType.toLowerCase());
-  options.valueType && (options.valueType = options.valueType.toLowerCase());
+  if (options.type) {
+    options.type = options.type.toLowerCase();
+  }
+  if (options.argumentType) {
+    options.argumentType = options.argumentType.toLowerCase();
+  }
+  if (options.valueType) {
+    options.valueType = options.valueType.toLowerCase();
+  }
 }
 function getOptimalAngle(boxes, labelOpt) {
   const angle = _math.asin((boxes[0].height + labelOpt.minSpacing) / (boxes[1].x - boxes[0].x)) * 180 / _math.PI;
@@ -265262,14 +266327,16 @@ let Axis = exports.Axis = class Axis {
   getSharpDirectionByCoords(coords) {
     const canvas = this._getCanvasStartEnd();
     const maxCoord = Math.max(canvas.start, canvas.end);
-    return this.getRadius ? 0 : maxCoord !== coords[this._isHorizontal ? 'x' : 'y'] ? 1 : -1;
+    if (this.getRadius) {
+      return 0;
+    }
+    return maxCoord !== coords[this._isHorizontal ? 'x' : 'y'] ? 1 : -1;
   }
   _getGridLineDrawer() {
-    const that = this;
-    return function (tick, gridStyle) {
-      const grid = that._getGridPoints(tick.coords);
+    return (tick, gridStyle) => {
+      const grid = this._getGridPoints(tick.coords);
       if (grid.points) {
-        return that._createPathElement(grid.points, gridStyle, that.getSharpDirectionByCoords(tick.coords));
+        return this._createPathElement(grid.points, gridStyle, this.getSharpDirectionByCoords(tick.coords));
       }
       return null;
     };
@@ -265301,8 +266368,13 @@ let Axis = exports.Axis = class Axis {
         points: null
       };
     }
+    if (coords[tickPositionField] === null) {
+      return {
+        points: null
+      };
+    }
     return {
-      points: isHorizontal ? coords[tickPositionField] !== null ? [coords[tickPositionField], positionFrom, coords[tickPositionField], positionTo] : null : coords[tickPositionField] !== null ? [positionFrom, coords[tickPositionField], positionTo, coords[tickPositionField]] : null
+      points: isHorizontal ? [coords[tickPositionField], positionFrom, coords[tickPositionField], positionTo] : [positionFrom, coords[tickPositionField], positionTo, coords[tickPositionField]]
     };
   }
   _getConstantLinePos(parsedValue, canvasStart, canvasEnd) {
@@ -265344,6 +266416,8 @@ let Axis = exports.Axis = class Axis {
     return this._drawConstantLineLabelText(text, coords.x, coords.y, lineLabelOptions, group);
   }
   _getStripPos(startValue, endValue, canvasStart, canvasEnd, range) {
+    let stripStart = startValue;
+    let stripEnd = endValue;
     const isContinuous = !!(range.minVisible || range.maxVisible);
     const categories = (range.categories || []).reduce((result, cat) => {
       result.push(cat.valueOf());
@@ -265355,9 +266429,9 @@ let Axis = exports.Axis = class Axis {
     let startCategoryIndex;
     let endCategoryIndex;
     if (!isContinuous) {
-      if ((0, _type.isDefined)(startValue) && (0, _type.isDefined)(endValue)) {
-        const parsedStartValue = this.parser(startValue);
-        const parsedEndValue = this.parser(endValue);
+      if ((0, _type.isDefined)(stripStart) && (0, _type.isDefined)(stripEnd)) {
+        const parsedStartValue = this.parser(stripStart);
+        const parsedEndValue = this.parser(stripEnd);
         startCategoryIndex = categories.indexOf((parsedStartValue === null || parsedStartValue === void 0 ? void 0 : parsedStartValue.valueOf()) ?? undefined);
         endCategoryIndex = categories.indexOf((parsedEndValue === null || parsedEndValue === void 0 ? void 0 : parsedEndValue.valueOf()) ?? undefined);
         if (startCategoryIndex === -1 || endCategoryIndex === -1) {
@@ -265368,21 +266442,21 @@ let Axis = exports.Axis = class Axis {
           };
         }
         if (startCategoryIndex > endCategoryIndex) {
-          swap = endValue;
-          endValue = startValue;
-          startValue = swap;
+          swap = stripEnd;
+          stripEnd = stripStart;
+          stripStart = swap;
         }
       }
     }
-    if ((0, _type.isDefined)(startValue)) {
-      startValue = this.validateUnit(startValue, 'E2105', 'strip');
-      start = this._getTranslatedCoord(startValue, -1);
+    if ((0, _type.isDefined)(stripStart)) {
+      stripStart = this.validateUnit(stripStart, 'E2105', 'strip');
+      start = this._getTranslatedCoord(stripStart, -1);
     } else {
       start = canvasStart;
     }
-    if ((0, _type.isDefined)(endValue)) {
-      endValue = this.validateUnit(endValue, 'E2105', 'strip');
-      end = this._getTranslatedCoord(endValue, 1);
+    if ((0, _type.isDefined)(stripEnd)) {
+      stripEnd = this.validateUnit(stripEnd, 'E2105', 'strip');
+      end = this._getTranslatedCoord(stripEnd, 1);
     } else {
       end = canvasEnd;
     }
@@ -265441,8 +266515,8 @@ let Axis = exports.Axis = class Axis {
       if (tick.label) {
         tick.updateMultilineTextAlignment();
         tick.label.attr(getContainerAttrs(tick));
-      } else {
-        tick.templateContainer && tick.templateContainer.attr(getContainerAttrs(tick));
+      } else if (tick.templateContainer) {
+        tick.templateContainer.attr(getContainerAttrs(tick));
       }
     });
   }
@@ -265458,12 +266532,15 @@ let Axis = exports.Axis = class Axis {
         offset: _max(size.offset || 0, tick.labelOffset || 0)
       };
     }, {});
-    const additionalOffset = positionsAreConsistent ? this._isHorizontal ? maxSize.height : maxSize.width : 0;
+    let additionalOffset = 0;
+    if (positionsAreConsistent) {
+      additionalOffset = this._isHorizontal ? maxSize.height : maxSize.width;
+    }
     this._adjustLabelsCoord(offset, maxSize.width);
     return offset + additionalOffset + (additionalOffset && this._options.label.indentFromAxis) + (positionsAreConsistent ? maxSize.offset : 0);
   }
   _getLabelAdjustedCoord(tick, offset, maxWidth) {
-    offset = offset || 0;
+    const labelOffset = offset || 0;
     const options = this._options;
     const templateBox = tick.templateContainer && tick.templateContainer.getBBox();
     const box = templateBox || (0, _utils.rotateBBox)(tick.labelBBox, [tick.labelCoords.x, tick.labelCoords.y], -tick.labelRotationAngle || 0);
@@ -265483,9 +266560,9 @@ let Axis = exports.Axis = class Axis {
     let translateY;
     if (this._isHorizontal) {
       if (labelPosition === BOTTOM) {
-        translateY = axisPosition + indentFromAxis - box.y + offset;
+        translateY = axisPosition + indentFromAxis - box.y + labelOffset;
       } else {
-        translateY = axisPosition - indentFromAxis - (box.y + box.height) - offset;
+        translateY = axisPosition - indentFromAxis - (box.y + box.height) - labelOffset;
       }
       if (textAlign === RIGHT) {
         translateX = isDiscrete && isFlatLabel ? tick.coords.x - (box.x + box.width) : labelX - box.x - box.width;
@@ -265504,7 +266581,7 @@ let Axis = exports.Axis = class Axis {
         } else {
           translateX = axisPosition - indentFromAxis - box.x - box.width;
         }
-        translateX -= offset;
+        translateX -= labelOffset;
       } else {
         if (textAlign === RIGHT) {
           translateX = axisPosition + indentFromAxis + maxWidth - box.x - box.width;
@@ -265513,7 +266590,7 @@ let Axis = exports.Axis = class Axis {
         } else {
           translateX = axisPosition + indentFromAxis - box.x;
         }
-        translateX += offset;
+        translateX += labelOffset;
       }
     }
     return {
@@ -265596,15 +266673,23 @@ let Axis = exports.Axis = class Axis {
       this._axisElementsGroup.remove();
       this._axisElementsGroup.clear();
     }
-    this._axisLineGroup && this._axisLineGroup.clear();
-    this._axisStripGroup && this._axisStripGroup.clear();
-    this._axisGridGroup && this._axisGridGroup.clear();
+    if (this._axisLineGroup) {
+      this._axisLineGroup.clear();
+    }
+    if (this._axisStripGroup) {
+      this._axisStripGroup.clear();
+    }
+    if (this._axisGridGroup) {
+      this._axisGridGroup.clear();
+    }
     this._axisConstantLineGroups.above.clear();
     this._axisConstantLineGroups.under.clear();
-    this._axisStripLabelGroup && this._axisStripLabelGroup.clear();
+    if (this._axisStripLabelGroup) {
+      this._axisStripLabelGroup.clear();
+    }
   }
   _getLabelFormatObject(value, labelOptions, range, point, tickInterval, ticks) {
-    range = range || this._getViewportRange();
+    const rangeToFormat = range || this._getViewportRange();
     const formatObject = {
       value,
       valueText: (0, _smart_formatter.smartFormatter)(value, {
@@ -265618,8 +266703,8 @@ let Axis = exports.Axis = class Axis {
         point
       }) || '',
       // B252346
-      min: range.minVisible,
-      max: range.maxVisible
+      min: rangeToFormat.minVisible,
+      max: rangeToFormat.maxVisible
     };
     // for crosshair's customizeText
     if (point) {
@@ -265665,7 +266750,6 @@ let Axis = exports.Axis = class Axis {
     return this._firstDrawing;
   }
   getMargins() {
-    const that = this;
     const {
       position,
       offset,
@@ -265674,23 +266758,23 @@ let Axis = exports.Axis = class Axis {
       grid,
       tick,
       crosshairMargin
-    } = that._options;
+    } = this._options;
     const isDefinedCustomPositionOption = (0, _type.isDefined)(customPosition);
-    const boundaryPosition = that.getResolvedBoundaryPosition();
-    const canvas = that.getCanvas();
+    const boundaryPosition = this.getResolvedBoundaryPosition();
+    const canvas = this.getCanvas();
     const cLeft = canvas.left;
     const cTop = canvas.top;
     const cRight = canvas.width - canvas.right;
     const cBottom = canvas.height - canvas.bottom;
     const edgeMarginCorrection = _max(grid.visible && grid.width || 0, tick.visible && tick.width || 0);
-    const constantLineAboveSeries = that._axisConstantLineGroups.above;
-    const constantLineUnderSeries = that._axisConstantLineGroups.under;
-    const boxes = [that._axisElementsGroup, constantLineAboveSeries.outside1, constantLineAboveSeries.outside2, constantLineUnderSeries.outside1, constantLineUnderSeries.outside2, that._axisLineGroup].map(group => group && group.getBBox()).concat(function (group) {
+    const constantLineAboveSeries = this._axisConstantLineGroups.above;
+    const constantLineUnderSeries = this._axisConstantLineGroups.under;
+    const boxes = [this._axisElementsGroup, constantLineAboveSeries.outside1, constantLineAboveSeries.outside2, constantLineUnderSeries.outside1, constantLineUnderSeries.outside2, this._axisLineGroup].map(group => group && group.getBBox()).concat((group => {
       const box = group && group.getBBox();
       if (!box || box.isEmpty) {
         return box;
       }
-      if (that._isHorizontal) {
+      if (this._isHorizontal) {
         box.x = cLeft;
         box.width = cRight - cLeft;
       } else {
@@ -265698,35 +266782,35 @@ let Axis = exports.Axis = class Axis {
         box.height = cBottom - cTop;
       }
       return box;
-    }(that._axisTitleGroup));
+    })(this._axisTitleGroup));
     const margins = (0, _axes_utils.calculateCanvasMargins)(boxes, canvas);
     margins[position] += crosshairMargin;
-    if (that.hasNonBoundaryPosition() && isDefinedCustomPositionOption) {
+    if (this.hasNonBoundaryPosition() && isDefinedCustomPositionOption) {
       margins[boundaryPosition] = 0;
     }
     if (placeholderSize) {
       margins[position] = placeholderSize;
     }
     if (edgeMarginCorrection) {
-      if (that._isHorizontal && canvas.right < edgeMarginCorrection && margins.right < edgeMarginCorrection) {
+      if (this._isHorizontal && canvas.right < edgeMarginCorrection && margins.right < edgeMarginCorrection) {
         margins.right = edgeMarginCorrection;
       }
-      if (!that._isHorizontal && canvas.bottom < edgeMarginCorrection && margins.bottom < edgeMarginCorrection) {
+      if (!this._isHorizontal && canvas.bottom < edgeMarginCorrection && margins.bottom < edgeMarginCorrection) {
         margins.bottom = edgeMarginCorrection;
       }
     }
     if (!isDefinedCustomPositionOption && (0, _type.isDefined)(offset)) {
-      const moveByOffset = that.customPositionIsBoundary() && (offset > 0 && (boundaryPosition === LEFT || boundaryPosition === TOP) || offset < 0 && (boundaryPosition === RIGHT || boundaryPosition === BOTTOM));
+      const moveByOffset = this.customPositionIsBoundary() && (offset > 0 && (boundaryPosition === LEFT || boundaryPosition === TOP) || offset < 0 && (boundaryPosition === RIGHT || boundaryPosition === BOTTOM));
       margins[boundaryPosition] -= moveByOffset ? offset : 0;
     }
     return margins;
   }
   validateUnit(unit, idError, parameters) {
-    unit = this.parser(unit);
-    if (unit === undefined && idError) {
+    const parsedUnit = this.parser(unit);
+    if (parsedUnit === undefined && idError) {
       this._incidentOccurred(idError, [parameters]);
     }
-    return unit;
+    return parsedUnit;
   }
   _setType(axisType, drawingType) {
     let axisTypeMethods;
@@ -265751,25 +266835,48 @@ let Axis = exports.Axis = class Axis {
       g.dispose();
     });
     // @ts-expect-error the disposed axis drops its strips
-    this._strips = this._title = null;
+    this._strips = null;
+    this._title = null;
     // @ts-expect-error the disposed axis drops its groups
-    this._axisStripGroup = this._axisConstantLineGroups = null;
+    this._axisStripGroup = null;
     // @ts-expect-error the disposed axis drops its groups
-    this._axisStripLabelGroup = this._axisBreaksGroup = null;
+    this._axisConstantLineGroups = null;
     // @ts-expect-error the disposed axis drops its groups
-    this._axisLineGroup = this._axisElementsGroup = this._axisGridGroup = null;
+    this._axisStripLabelGroup = null;
     // @ts-expect-error the disposed axis drops its groups
-    this._axisGroup = this._axisTitleGroup = null;
-    this._axesContainerGroup = this._stripsGroup = null;
-    this._constantLinesGroup = this._labelsAxesGroup = null;
+    this._axisBreaksGroup = null;
+    // @ts-expect-error the disposed axis drops its groups
+    this._axisLineGroup = null;
+    // @ts-expect-error the disposed axis drops its groups
+    this._axisElementsGroup = null;
+    // @ts-expect-error the disposed axis drops its groups
+    this._axisGridGroup = null;
+    // @ts-expect-error the disposed axis drops its groups
+    this._axisGroup = null;
+    // @ts-expect-error the disposed axis drops its groups
+    this._axisTitleGroup = null;
+    this._axesContainerGroup = null;
+    this._stripsGroup = null;
+    this._constantLinesGroup = null;
+    this._labelsAxesGroup = null;
     // @ts-expect-error the disposed axis drops its renderer
-    this._renderer = this._options = this._textOptions = this._textFontStyles = null;
+    this._renderer = null;
+    // @ts-expect-error the disposed axis drops its renderer
+    this._options = null;
+    // @ts-expect-error the disposed axis drops its renderer
+    this._textOptions = null;
+    // @ts-expect-error the disposed axis drops its renderer
+    this._textFontStyles = null;
     // @ts-expect-error the disposed axis drops its translator
     this._translator = null;
     // @ts-expect-error the disposed axis drops its ticks
-    this._majorTicks = this._minorTicks = null;
+    this._majorTicks = null;
+    // @ts-expect-error the disposed axis drops its ticks
+    this._minorTicks = null;
     this._disposeBreaksGroup();
-    this._templatesRendered && this._templatesRendered.reject();
+    if (this._templatesRendered) {
+      this._templatesRendered.reject();
+    }
   }
   getOptions() {
     return this._options;
@@ -265827,7 +266934,9 @@ let Axis = exports.Axis = class Axis {
     this._createConstantLines();
     this._strips = (options.strips || []).map(o => (0, _strip.default)(this, o));
     // @ts-expect-error the ticks are dropped until the next createTicks()
-    this._majorTicks = this._minorTicks = null;
+    this._majorTicks = null;
+    // @ts-expect-error the ticks are dropped until the next createTicks()
+    this._minorTicks = null;
     this._firstDrawing = true;
   }
   calculateInterval(value, prevValue) {
@@ -265853,10 +266962,11 @@ let Axis = exports.Axis = class Axis {
   }
   updateCanvas(canvas, canvasRedesign) {
     if (!canvasRedesign) {
-      const positions = this._orthogonalPositions = {
+      const positions = {
         start: !this._isHorizontal ? canvas.left : canvas.top,
         end: !this._isHorizontal ? canvas.width - canvas.right : canvas.height - canvas.bottom
       };
+      this._orthogonalPositions = positions;
       positions.center = positions.start + (positions.end - positions.start) / 2;
     } else {
       this._orthogonalPositions = null;
@@ -265942,27 +267052,31 @@ let Axis = exports.Axis = class Axis {
     });
     result.minVisible = adjustedVisualRange.startValue;
     result.maxVisible = adjustedVisualRange.endValue;
-    !(0, _type.isDefined)(result.min) && (result.min = result.minVisible);
-    !(0, _type.isDefined)(result.max) && (result.max = result.maxVisible);
+    if (!(0, _type.isDefined)(result.min)) {
+      result.min = result.minVisible;
+    }
+    if (!(0, _type.isDefined)(result.max)) {
+      result.max = result.maxVisible;
+    }
     result.addRange({}); // controlValuesByVisibleBounds
     this._resolveLogarithmicOptionsForRange(result);
     return result;
   }
   adjustRange(range) {
-    range = range || {};
+    const adjustedRange = range || {};
     const isDiscrete = this._options.type === _axes_constants.default.discrete;
     const isLogarithmic = this._options.type === _axes_constants.default.logarithmic;
     const disabledNegatives = this._options.allowNegatives === false;
     if (isLogarithmic) {
-      range.startValue = disabledNegatives && range.startValue <= 0 ? null : range.startValue;
-      range.endValue = disabledNegatives && range.endValue <= 0 ? null : range.endValue;
+      adjustedRange.startValue = disabledNegatives && adjustedRange.startValue <= 0 ? null : adjustedRange.startValue;
+      adjustedRange.endValue = disabledNegatives && adjustedRange.endValue <= 0 ? null : adjustedRange.endValue;
     }
-    if (!isDiscrete && (0, _type.isDefined)(range.startValue) && (0, _type.isDefined)(range.endValue) && range.startValue > range.endValue) {
-      const tmp = range.endValue;
-      range.endValue = range.startValue;
-      range.startValue = tmp;
+    if (!isDiscrete && (0, _type.isDefined)(adjustedRange.startValue) && (0, _type.isDefined)(adjustedRange.endValue) && adjustedRange.startValue > adjustedRange.endValue) {
+      const tmp = adjustedRange.endValue;
+      adjustedRange.endValue = adjustedRange.startValue;
+      adjustedRange.startValue = tmp;
     }
-    return range;
+    return adjustedRange;
   }
   _getVisualRangeUpdateMode(viewport, newRange, oppositeValue) {
     let value = this._options.visualRangeUpdateMode;
@@ -265973,8 +267087,8 @@ let Axis = exports.Axis = class Axis {
       return KEEP;
     }
     if (!this.isArgumentAxis) {
-      const viewport = this.getViewport();
-      const isViewportNotDefined = !(0, _type.isDefined)(viewport.startValue) && !(0, _type.isDefined)(viewport.endValue) && !(0, _type.isDefined)(viewport.length);
+      const currentViewport = this.getViewport();
+      const isViewportNotDefined = !(0, _type.isDefined)(currentViewport.startValue) && !(0, _type.isDefined)(currentViewport.endValue) && !(0, _type.isDefined)(currentViewport.length);
       if (isViewportNotDefined) {
         const visualRange = this.visualRange();
         const isVisualRangeNotDefined = !(0, _type.isDefined)(visualRange.startValue) && !(0, _type.isDefined)(visualRange.endValue);
@@ -266027,7 +267141,8 @@ let Axis = exports.Axis = class Axis {
     if (axisReinitialized || this._translator.getBusinessRange().isEmpty()) {
       return;
     }
-    const visualRangeUpdateMode = this._lastVisualRangeUpdateMode = this._getVisualRangeUpdateMode(visualRange, newRange, oppositeVisualRangeUpdateMode);
+    const visualRangeUpdateMode = this._getVisualRangeUpdateMode(visualRange, newRange, oppositeVisualRangeUpdateMode);
+    this._lastVisualRangeUpdateMode = visualRangeUpdateMode;
     if (visualRangeUpdateMode === KEEP) {
       this._setVisualRange([visualRange.startValue, visualRange.endValue]);
     } else if (visualRangeUpdateMode === RESET) {
@@ -266190,7 +267305,7 @@ let Axis = exports.Axis = class Axis {
     } = this._options;
     let center;
     if (!(0, _type.isDefined)(currentBusinessRange.minVisible) || !(0, _type.isDefined)(currentBusinessRange.maxVisible)) {
-      return;
+      return undefined;
     }
     if (type === _axes_constants.default.logarithmic) {
       const {
@@ -266233,10 +267348,12 @@ let Axis = exports.Axis = class Axis {
     if (!isDiscrete) {
       if (!(0, _type.isDefined)(this._seriesData.min) && !(0, _type.isDefined)(this._seriesData.max)) {
         const visualRange = this.getViewport();
-        visualRange && this._seriesData.addRange({
-          min: visualRange.startValue,
-          max: visualRange.endValue
-        });
+        if (visualRange) {
+          this._seriesData.addRange({
+            min: visualRange.startValue,
+            max: visualRange.endValue
+          });
+        }
       }
       const {
         synchronizedValue
@@ -266464,9 +267581,11 @@ let Axis = exports.Axis = class Axis {
     this._isSynchronized = false;
     this.updateCanvas(canvas);
     const range = this._getViewportRange();
-    this._initialBreaks = range.breaks = this._seriesData.breaks = this._filterBreaks(
+    this._seriesData.breaks = this._filterBreaks(
     // @ts-expect-error setBusinessRange() sets userBreaks before the ticks are created
     this._seriesData.userBreaks, range, options.breakStyle);
+    this._initialBreaks = this._seriesData.breaks;
+    range.breaks = this._seriesData.breaks;
     this._estimatedTickInterval = this._getTicks(this.adjustViewport(this._seriesData), _common.noop, true).tickInterval; // tickInterval calculation
     const margins = this._calculateValueMargins();
     range.addRange({
@@ -266544,27 +267663,32 @@ let Axis = exports.Axis = class Axis {
     const isDateTime = this._options.dataType === 'datetime';
     const minArgs = [];
     const addToArgs = function (value) {
-      (0, _type.isDefined)(value) && minArgs.push(isDateTime ? _date.dateUtils.dateToMilliseconds(value) : value);
+      if ((0, _type.isDefined)(value)) {
+        minArgs.push(isDateTime ? _date.dateUtils.dateToMilliseconds(value) : value);
+      }
     };
     addToArgs(this._tickInterval);
     addToArgs(this._estimatedTickInterval);
-    (0, _type.isDefined)(interval) && minArgs.push(interval);
+    if ((0, _type.isDefined)(interval)) {
+      minArgs.push(interval);
+    }
     addToArgs(this._aggregationInterval);
     return this._calculateWorkWeekInterval(_min.apply(this, minArgs));
   }
   _calculateWorkWeekInterval(businessInterval) {
+    let workWeekInterval = businessInterval;
     const options = this._options;
-    if (options.dataType === 'datetime' && options.workdaysOnly && businessInterval) {
+    if (options.dataType === 'datetime' && options.workdaysOnly && workWeekInterval) {
       const workWeek = options.workWeek.length * dateIntervals.day;
       const weekend = dateIntervals.week - workWeek;
-      if (workWeek !== businessInterval && weekend < businessInterval) {
-        const weekendsCount = Math.ceil(businessInterval / dateIntervals.week);
-        businessInterval -= weekend * weekendsCount;
-      } else if (weekend >= businessInterval && businessInterval > dateIntervals.day) {
-        businessInterval = dateIntervals.day;
+      if (workWeek !== workWeekInterval && weekend < workWeekInterval) {
+        const weekendsCount = Math.ceil(workWeekInterval / dateIntervals.week);
+        workWeekInterval -= weekend * weekendsCount;
+      } else if (weekend >= workWeekInterval && workWeekInterval > dateIntervals.day) {
+        workWeekInterval = dateIntervals.day;
       }
     }
-    return businessInterval;
+    return workWeekInterval;
   }
   _getConvertIntervalCoefficient(intervalInPx, screenDelta) {
     const ratioOfCanvasRange = this._translator.ratioOfCanvasRange();
@@ -266794,7 +267918,9 @@ let Axis = exports.Axis = class Axis {
     drawGrids(this._majorTicks, drawGridLine);
     drawGrids(this._minorTicks, drawGridLine);
     callAction(this._majorTicks, 'drawLabel', this._getViewportRange(), this._getTemplate(options.label.template));
-    this._templatesRendered && this._templatesRendered.reject();
+    if (this._templatesRendered) {
+      this._templatesRendered.reject();
+    }
     this._templatesRendered = (0, _deferred.Deferred)();
     this._majorTicks.forEach(tick => {
       tick.labelRotationAngle = 0;
@@ -266804,10 +267930,18 @@ let Axis = exports.Axis = class Axis {
     callAction(this._outsideConstantLines.concat(this._insideConstantLines), 'draw');
     callAction(this._strips, 'draw');
     this._dateMarkers = this._drawDateMarkers() || [];
-    this._stripLabelAxesGroup && this._axisStripLabelGroup.append(this._stripLabelAxesGroup);
-    this._gridContainerGroup && this._axisGridGroup.append(this._gridContainerGroup);
-    this._stripsGroup && this._axisStripGroup.append(this._stripsGroup);
-    this._labelsAxesGroup && this._axisElementsGroup.append(this._labelsAxesGroup);
+    if (this._stripLabelAxesGroup) {
+      this._axisStripLabelGroup.append(this._stripLabelAxesGroup);
+    }
+    if (this._gridContainerGroup) {
+      this._axisGridGroup.append(this._gridContainerGroup);
+    }
+    if (this._stripsGroup) {
+      this._axisStripGroup.append(this._stripsGroup);
+    }
+    if (this._labelsAxesGroup) {
+      this._axisElementsGroup.append(this._labelsAxesGroup);
+    }
     if (this._constantLinesGroup) {
       this._axisConstantLineGroups.above.inside.append(this._constantLinesGroup.above);
       this._axisConstantLineGroups.above.outside1.append(this._constantLinesGroup.above);
@@ -266818,14 +267952,17 @@ let Axis = exports.Axis = class Axis {
     }
     this._measureTitle();
     (0, _axes_utils.measureLabels)(this._majorTicks);
-    !options.label.template && this._applyWordWrap();
+    if (!options.label.template) {
+      this._applyWordWrap();
+    }
     (0, _axes_utils.measureLabels)(this._outsideConstantLines);
     (0, _axes_utils.measureLabels)(this._insideConstantLines);
     (0, _axes_utils.measureLabels)(this._strips);
     (0, _axes_utils.measureLabels)(this._dateMarkers);
     this._adjustConstantLineLabels(this._insideConstantLines);
     this._adjustStripLabels();
-    let offset = this._constantLabelOffset = this._adjustConstantLineLabels(this._outsideConstantLines);
+    let offset = this._adjustConstantLineLabels(this._outsideConstantLines);
+    this._constantLabelOffset = offset;
     if (!this._translator.getBusinessRange().isEmpty()) {
       this._setLabelsPlacement();
       offset = this._adjustLabels(offset);
@@ -266881,7 +268018,9 @@ let Axis = exports.Axis = class Axis {
       }
       if (correctByWidth || correctByHeight) {
         this._majorTicks.forEach(tick => {
-          tick.label && tick.label.setMaxSize(textWidth, textHeight, options.label);
+          if (tick.label) {
+            tick.label.setMaxSize(textWidth, textHeight, options.label);
+          }
         });
         (0, _axes_utils.measureLabels)(this._majorTicks);
       }
@@ -266972,7 +268111,8 @@ let Axis = exports.Axis = class Axis {
   }
   _validateOptions(options) {
     options.wholeRange = this._validateVisualRange(options.wholeRange);
-    options.visualRange = options._customVisualRange = this._validateVisualRange(options._customVisualRange);
+    options._customVisualRange = this._validateVisualRange(options._customVisualRange);
+    options.visualRange = options._customVisualRange;
     this._setVisualRange(options._customVisualRange);
   }
   validate() {
@@ -266996,8 +268136,12 @@ let Axis = exports.Axis = class Axis {
   _setVisualRange(visualRange, allowPartialUpdate) {
     const range = this.adjustRange((0, _utils.getVizRangeObject)(visualRange));
     if (allowPartialUpdate) {
-      (0, _type.isDefined)(range.startValue) && (this._viewport.startValue = range.startValue);
-      (0, _type.isDefined)(range.endValue) && (this._viewport.endValue = range.endValue);
+      if ((0, _type.isDefined)(range.startValue)) {
+        this._viewport.startValue = range.startValue;
+      }
+      if ((0, _type.isDefined)(range.endValue)) {
+        this._viewport.endValue = range.endValue;
+      }
     } else {
       this._viewport = range;
     }
@@ -267104,23 +268248,29 @@ let Axis = exports.Axis = class Axis {
     if (!zoomResults.isPrevented) {
       this._visualRange(this, zoomResults);
     }
+    return undefined;
   }
   handleZooming(visualRange, preventEvents, domEvent, action) {
-    preventEvents = preventEvents || {};
-    if ((0, _type.isDefined)(visualRange)) {
-      visualRange = this._validateVisualRange(visualRange);
-      visualRange.action = action;
+    let zoomRange = visualRange;
+    const preventedEvents = preventEvents || {};
+    if ((0, _type.isDefined)(zoomRange)) {
+      zoomRange = this._validateVisualRange(zoomRange);
+      zoomRange.action = action;
     }
     const zoomStartEvent = this.getZoomStartEventArg(domEvent, action);
     const previousRange = zoomStartEvent.range;
-    !preventEvents.start && this._eventTrigger('zoomStart', zoomStartEvent);
+    if (!preventedEvents.start) {
+      this._eventTrigger('zoomStart', zoomStartEvent);
+    }
     const zoomResults = {
       isPrevented: zoomStartEvent.cancel,
-      skipEventRising: preventEvents.skipEventRising,
-      range: visualRange || zoomStartEvent.range
+      skipEventRising: preventedEvents.skipEventRising,
+      range: zoomRange || zoomStartEvent.range
     };
     if (!zoomStartEvent.cancel) {
-      (0, _type.isDefined)(visualRange) && this._applyZooming(visualRange, preventEvents.allowPartialUpdate);
+      if ((0, _type.isDefined)(zoomRange)) {
+        this._applyZooming(zoomRange, preventedEvents.allowPartialUpdate);
+      }
       if (!(0, _type.isDefined)(this._storedZoomEndParams)) {
         this._storedZoomEndParams = {
           startRange: previousRange,
@@ -267129,7 +268279,7 @@ let Axis = exports.Axis = class Axis {
       }
       this._storedZoomEndParams.event = domEvent;
       this._storedZoomEndParams.action = action;
-      this._storedZoomEndParams.prevent = !!preventEvents.end;
+      this._storedZoomEndParams.prevent = !!preventedEvents.end;
     }
     return zoomResults;
   }
@@ -267330,6 +268480,7 @@ let Axis = exports.Axis = class Axis {
     this._checkShiftedLabels(majorTicks, boxes, labelOpt.minSpacing, labelOpt.alignment);
   }
   _applyLabelMode(mode, step, boxes, behavior, notRecastStep) {
+    let labelStep = step;
     const majorTicks = this._majorTicks;
     const labelOpt = this._options.label;
     const angle = behavior.rotationAngle;
@@ -267344,7 +268495,7 @@ let Axis = exports.Axis = class Axis {
             alignment = CENTER;
           }
         }
-        step = notRecastStep ? step : this._getStep(boxes, angle);
+        labelStep = notRecastStep ? labelStep : this._getStep(boxes, angle);
         func = function (tick) {
           const contentContainer = tick.getContentContainer();
           if (!contentContainer) {
@@ -267352,31 +268503,33 @@ let Axis = exports.Axis = class Axis {
           }
           contentContainer.rotate(angle);
           tick.labelRotationAngle = angle;
-          alignment && (tick.labelAlignment = alignment);
+          if (alignment) {
+            tick.labelAlignment = alignment;
+          }
         };
-        updateLabels(majorTicks, step, func);
+        updateLabels(majorTicks, labelStep, func);
         break;
       case 'stagger':
         labelHeight = this._getMaxLabelHeight(boxes, behavior.staggeringSpacing);
         func = function (tick, index) {
-          if (index / (step - 1) % 2 !== 0) {
+          if (index / (labelStep - 1) % 2 !== 0) {
             tick.labelOffset = labelHeight;
           }
         };
-        updateLabels(majorTicks, step - 1, func);
+        updateLabels(majorTicks, labelStep - 1, func);
         break;
       case 'auto':
       case '_auto':
-        if (step === 2) {
-          this._applyLabelMode('stagger', step, boxes, behavior);
+        if (labelStep === 2) {
+          this._applyLabelMode('stagger', labelStep, boxes, behavior);
         } else {
-          this._applyLabelMode(ROTATE, step, boxes, {
+          this._applyLabelMode(ROTATE, labelStep, boxes, {
             rotationAngle: getOptimalAngle(boxes, labelOpt)
           });
         }
         break;
       default:
-        updateLabels(majorTicks, step);
+        updateLabels(majorTicks, labelStep);
         break;
     }
   }
@@ -267410,7 +268563,9 @@ let Axis = exports.Axis = class Axis {
       invert
     } = this._translator.getBusinessRange();
     const coords = isHorizontal ? [canvas.left, canvas.width - canvas.right] : [canvas.height - canvas.bottom, canvas.top];
-    invert && coords.reverse();
+    if (invert) {
+      coords.reverse();
+    }
     return {
       start: coords[0],
       end: coords[1]
@@ -267490,10 +268645,7 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports["default"] = createConstantLine;
 var _type = __webpack_require__(71374);
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-shadow */
 
 function createConstantLine(axis, options) {
   const labelOptions = options.label || {};
@@ -267522,8 +268674,8 @@ function createConstantLine(axis, options) {
         return this;
       }
       const canvas = axis._getCanvasStartEnd();
-      const parsedValue = this.getParsedValue();
-      this.coord = axis._getConstantLinePos(parsedValue, canvas.start, canvas.end);
+      const lineValue = this.getParsedValue();
+      this.coord = axis._getConstantLinePos(lineValue, canvas.start, canvas.end);
       const rootGroup = options.displayBehindSeries ? axis._axisConstantLineGroups.under : axis._axisConstantLineGroups.above;
       let group = rootGroup[labelPosition];
       if (!group) {
@@ -267539,7 +268691,7 @@ function createConstantLine(axis, options) {
         dashStyle: options.dashStyle
       });
       this.line = path.append(rootGroup.inside);
-      this.label = labelOptions.visible ? axis._drawConstantLineLabels(parsedValue, labelOptions, this.coord, group) : null;
+      this.label = labelOptions.visible ? axis._drawConstantLineLabels(lineValue, labelOptions, this.coord, group) : null;
       this.updatePosition();
       return this;
     },
@@ -267547,7 +268699,9 @@ function createConstantLine(axis, options) {
       return this.label;
     },
     removeLabel() {
-      this.label && this.label.remove();
+      if (this.label) {
+        this.label.remove();
+      }
     },
     updatePosition(animate) {
       const canvas = axis._getCanvasStartEnd();
@@ -267557,13 +268711,25 @@ function createConstantLine(axis, options) {
       }
       this.coord = coord;
       if (animate && storedCoord) {
-        this.label && this.label.attr(axis._getConstantLineLabelsCoords(storedCoord, this.labelOptions));
-        this.line && this.line.attr(axis._getConstantLineGraphicAttributes(storedCoord));
-        this.label && this.label.animate(axis._getConstantLineLabelsCoords(this.coord, this.labelOptions));
-        this.line && this.line.animate(axis._getConstantLineGraphicAttributes(this.coord));
+        if (this.label) {
+          this.label.attr(axis._getConstantLineLabelsCoords(storedCoord, this.labelOptions));
+        }
+        if (this.line) {
+          this.line.attr(axis._getConstantLineGraphicAttributes(storedCoord));
+        }
+        if (this.label) {
+          this.label.animate(axis._getConstantLineLabelsCoords(this.coord, this.labelOptions));
+        }
+        if (this.line) {
+          this.line.animate(axis._getConstantLineGraphicAttributes(this.coord));
+        }
       } else {
-        this.label && this.label.attr(axis._getConstantLineLabelsCoords(this.coord, this.labelOptions));
-        this.line && this.line.attr(axis._getConstantLineGraphicAttributes(this.coord));
+        if (this.label) {
+          this.label.attr(axis._getConstantLineLabelsCoords(this.coord, this.labelOptions));
+        }
+        if (this.line) {
+          this.line.attr(axis._getConstantLineGraphicAttributes(this.coord));
+        }
         axis._rotateConstantLine(this.line, this.coord);
       }
     },
@@ -267592,8 +268758,6 @@ var _date = __webpack_require__(55594);
 /* eslint-disable prefer-spread */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
 
 const days = [0, 1, 2, 3, 4, 5, 6];
 function getWeekendDays(workdays) {
@@ -267618,9 +268782,10 @@ function dayBetweenWeekend(weekend, day) {
   return false;
 }
 function getDaysDistance(day, end) {
+  let dayIndex = day;
   let length = 0;
-  while (day !== end) {
-    day = getNextDayIndex(day);
+  while (dayIndex !== end) {
+    dayIndex = getNextDayIndex(dayIndex);
     length += 1;
   }
   return length;
@@ -267655,23 +268820,23 @@ function getWeekEndDayIndices(workDays) {
 function generateDateBreaksForWeekend(min, max, weekendDayIndices) {
   let day = min.getDate();
   const breaks = [];
-  const weekends = weekendDayIndices.reduce((obj, day) => {
+  const weekends = weekendDayIndices.reduce((obj, weekDay) => {
     let currentWeekEnd = obj[1];
     if (currentWeekEnd.start === undefined) {
       currentWeekEnd = {
-        start: day,
-        end: getNextDayIndex(day)
+        start: weekDay,
+        end: getNextDayIndex(weekDay)
       };
       obj[0].push(currentWeekEnd);
       return [obj[0], currentWeekEnd];
     }
-    if (currentWeekEnd.end === day) {
-      currentWeekEnd.end = getNextDayIndex(day);
+    if (currentWeekEnd.end === weekDay) {
+      currentWeekEnd.end = getNextDayIndex(weekDay);
       return obj;
     }
     currentWeekEnd = {
-      start: day,
-      end: getNextDayIndex(day)
+      start: weekDay,
+      end: getNextDayIndex(weekDay)
     };
     obj[0].push(currentWeekEnd);
     return [obj[0], currentWeekEnd];
@@ -267700,9 +268865,9 @@ function excludeWorkDaysFromWeekEndBreaks(breaks, exactWorkDays) {
   const result = breaks.slice();
   let i;
   const processWorkDay = function (workday) {
-    workday = _date.dateUtils.trimTime(new Date(workday));
-    if (result[i].from <= workday && result[i].to > workday) {
-      const separatedBreak = separateBreak(result[i], workday);
+    const workdayDate = _date.dateUtils.trimTime(new Date(workday));
+    if (result[i].from <= workdayDate && result[i].to > workdayDate) {
+      const separatedBreak = separateBreak(result[i], workdayDate);
       if (separatedBreak.length === 2) {
         result.splice(i, 1, separatedBreak[0], separatedBreak[1]);
       } else if (separatedBreak.length === 1) {
@@ -267728,10 +268893,10 @@ function generateBreaksForHolidays(min, max, holidays, weekendDayIndices) {
   return holidays.reduce((breaks, holiday) => {
     let holidayStart;
     let holidayEnd;
-    holiday = new Date(holiday);
-    day = holiday.getDay();
-    if (!weekendDayIndices.some(dayInWeekend) && holiday >= adjustedMin && holiday <= adjustedMax) {
-      holidayStart = _date.dateUtils.trimTime(holiday);
+    const holidayDate = new Date(holiday);
+    day = holidayDate.getDay();
+    if (!weekendDayIndices.some(dayInWeekend) && holidayDate >= adjustedMin && holidayDate <= adjustedMax) {
+      holidayStart = _date.dateUtils.trimTime(holidayDate);
       holidayEnd = new Date(holidayStart);
       holidayEnd.setDate(holidayStart.getDate() + 1);
       breaks.push({
@@ -267776,15 +268941,9 @@ var _tick = __webpack_require__(33565);
 var _xy_axes = _interopRequireDefault(__webpack_require__(38231));
 var _utils = __webpack_require__(98013);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable no-return-assign */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const {
@@ -267799,14 +268958,14 @@ const xyAxesLinear = _xy_axes.default.linear;
 const HALF_PI_ANGLE = 90;
 function getPolarQuarter(angle) {
   let quarter;
-  angle = (0, _utils.normalizeAngle)(angle);
-  if (angle >= 315 && angle <= 360 || angle < 45 && angle >= 0) {
+  const normalizedAngle = (0, _utils.normalizeAngle)(angle);
+  if (normalizedAngle >= 315 && normalizedAngle <= 360 || normalizedAngle < 45 && normalizedAngle >= 0) {
     quarter = 1;
-  } else if (angle >= 45 && angle < 135) {
+  } else if (normalizedAngle >= 45 && normalizedAngle < 135) {
     quarter = 2;
-  } else if (angle >= 135 && angle < 225) {
+  } else if (normalizedAngle >= 135 && normalizedAngle < 225) {
     quarter = 3;
-  } else if (angle >= 225 && angle < 315) {
+  } else if (normalizedAngle >= 225 && normalizedAngle < 315) {
     quarter = 4;
   }
   return quarter;
@@ -267891,21 +269050,21 @@ const circularAxes = {
     return this._options.firstPointOnStartAngle;
   },
   _validateOptions(options) {
-    const that = this;
     let {
       originValue
     } = options;
-    const wholeRange = options.wholeRange = {};
+    const wholeRange = {};
+    options.wholeRange = wholeRange;
     const {
       period
     } = options;
     if ((0, _type.isDefined)(originValue)) {
-      originValue = that.validateUnit(originValue);
+      originValue = this.validateUnit(originValue);
     }
     if (period > 0 && options.argumentType === _axes_constants.default.numeric) {
       originValue = originValue || 0;
       wholeRange.endValue = originValue + period;
-      that._viewport = (0, _utils.getVizRangeObject)([originValue, wholeRange.endValue]);
+      this._viewport = (0, _utils.getVizRangeObject)([originValue, wholeRange.endValue]);
     }
     if ((0, _type.isDefined)(originValue)) {
       wholeRange.startValue = originValue;
@@ -267927,14 +269086,15 @@ const circularAxes = {
       bottom: this._canvas.height - (y + radius)
     });
     const margins = (0, _axes_utils.calculateCanvasMargins)(labelBoxes, canvas);
-    Object.keys(margins).forEach(k => margins[k] = margins[k] < tickOuterLength ? tickOuterLength : margins[k]);
+    Object.keys(margins).forEach(k => {
+      margins[k] = margins[k] < tickOuterLength ? tickOuterLength : margins[k];
+    });
     return margins;
   },
   _updateLabelsPosition() {
-    const that = this;
-    (0, _axes_utils.measureLabels)(that._majorTicks);
-    that._adjustLabelsCoord(0, 0, true);
-    that._checkBoundedLabelsOverlapping(this._majorTicks, this._majorTicks.map(t => t.labelBBox));
+    (0, _axes_utils.measureLabels)(this._majorTicks);
+    this._adjustLabelsCoord(0, 0, true);
+    this._checkBoundedLabelsOverlapping(this._majorTicks, this._majorTicks.map(t => t.labelBBox));
   },
   _setVisualRange: _common.noop,
   applyVisualRangeSetter: _common.noop,
@@ -267967,12 +269127,11 @@ const circularAxes = {
     return this._renderer.arc(coords.x, coords.y, coords.innerRadius, coords.outerRadius, coords.startAngle, coords.endAngle);
   },
   _getStripLabelCoords(from, to) {
-    const that = this;
-    const coords = that._getStripGraphicAttributes(from, to);
+    const coords = this._getStripGraphicAttributes(from, to);
     const angle = coords.startAngle + (coords.endAngle - coords.startAngle) / 2;
     const cosSin = (0, _utils.getCosAndSin)(angle);
-    const halfRad = that.getRadius() / 2;
-    const center = that.getCenter();
+    const halfRad = this.getRadius() / 2;
+    const center = this.getCenter();
     const x = round(center.x + halfRad * cosSin.cos);
     const y = round(center.y - halfRad * cosSin.sin);
     return {
@@ -267999,10 +269158,9 @@ const circularAxes = {
     line.rotate(value + this.getAngles()[0], x, y);
   },
   _getConstantLineLabelsCoords(value) {
-    const that = this;
-    const cosSin = (0, _utils.getCosAndSin)(-value - that.getAngles()[0]);
-    const halfRad = that.getRadius() / 2;
-    const center = that.getCenter();
+    const cosSin = (0, _utils.getCosAndSin)(-value - this.getAngles()[0]);
+    const halfRad = this.getRadius() / 2;
+    const center = this.getCenter();
     const x = round(center.x + halfRad * cosSin.cos);
     const y = round(center.y - halfRad * cosSin.sin);
     return {
@@ -268032,7 +269190,6 @@ const circularAxes = {
     return [center.x + radiusWithTicks + shift, center.y, center.x + radiusWithTicks + length + shift, center.y];
   },
   _getLabelAdjustedCoord(tick, _offset, _maxWidth, checkCanvas) {
-    const that = this;
     const {
       labelCoords
     } = tick;
@@ -268046,7 +269203,7 @@ const circularAxes = {
     const box = tick.labelBBox;
     const halfWidth = box.width / 2;
     const halfHeight = box.height / 2;
-    const indentFromAxis = that._options.label.indentFromAxis || 0;
+    const indentFromAxis = this._options.label.indentFromAxis || 0;
     const x = labelCoords.x + indentFromAxis * cos;
     const y = labelY + (labelY - box.y - halfHeight) + indentFromAxis * sin;
     let shiftX = 0;
@@ -268072,7 +269229,7 @@ const circularAxes = {
         break;
     }
     if (checkCanvas) {
-      const canvas = that._canvas;
+      const canvas = this._canvas;
       const boxShiftX = x - labelCoords.x + shiftX;
       const boxShiftY = y - labelCoords.y + shiftY;
       if (box.x + boxShiftX < canvas.originalLeft) {
@@ -268094,10 +269251,9 @@ const circularAxes = {
     };
   },
   _getGridLineDrawer() {
-    const that = this;
-    return function (tick, gridStyle) {
-      const center = that.getCenter();
-      return that._createPathElement(that._getGridPoints().points, gridStyle).rotate(tick.coords.angle, center.x, center.y);
+    return (tick, gridStyle) => {
+      const center = this.getCenter();
+      return this._createPathElement(this._getGridPoints().points, gridStyle).rotate(tick.coords.angle, center.x, center.y);
     };
   },
   _getGridPoints() {
@@ -268137,8 +269293,7 @@ const circularAxes = {
     return 'standard';
   },
   _getStep(boxes) {
-    const that = this;
-    const radius = that.getRadius() + (that._options.label.indentFromAxis || 0);
+    const radius = this.getRadius() + (this._options.label.indentFromAxis || 0);
     const maxLabelBox = boxes.reduce((prevValue, box) => {
       const curValue = prevValue;
       if (prevValue.width < box.width) {
@@ -268154,20 +269309,24 @@ const circularAxes = {
     });
     const angle1 = abs(2 * atan(maxLabelBox.height / (2 * radius - maxLabelBox.width)) * 180 / PI);
     const angle2 = abs(2 * atan(maxLabelBox.width / (2 * radius - maxLabelBox.height)) * 180 / PI);
-    return _axes_constants.default.getTicksCountInRange(that._majorTicks, 'angle', _max(angle1, angle2));
+    return _axes_constants.default.getTicksCountInRange(this._majorTicks, 'angle', _max(angle1, angle2));
   },
   _checkBoundedLabelsOverlapping(majorTicks, boxes, mode) {
     const labelOpt = this._options.label;
-    mode = mode || this._validateOverlappingMode(labelOpt.overlappingBehavior);
-    if (mode !== 'hide') {
+    const overlappingMode = mode || this._validateOverlappingMode(labelOpt.overlappingBehavior);
+    if (overlappingMode !== 'hide') {
       return;
     }
-    const lastVisibleLabelIndex = majorTicks.reduce((lastVisibleLabelIndex, tick, index) => tick.label ? index : lastVisibleLabelIndex, null);
+    const lastVisibleLabelIndex = majorTicks.reduce((lastIndex, tick, index) => tick.label ? index : lastIndex, null);
     if (!lastVisibleLabelIndex) {
       return;
     }
     if (_axes_constants.default.areLabelsOverlap(boxes[0], boxes[lastVisibleLabelIndex], labelOpt.minSpacing, _axes_constants.default.center)) {
-      labelOpt.hideFirstOrLast === 'first' ? majorTicks[0].removeLabel() : majorTicks[lastVisibleLabelIndex].removeLabel();
+      if (labelOpt.hideFirstOrLast === 'first') {
+        majorTicks[0].removeLabel();
+      } else {
+        majorTicks[lastVisibleLabelIndex].removeLabel();
+      }
     }
   },
   shift(margins) {
@@ -268205,13 +269364,12 @@ const circularSpider = exports.circularSpider = (0, _extend.extend)({}, circular
     return true;
   },
   getSpiderTicks() {
-    const that = this;
-    const ticks = that.getFullTicks();
-    that._spiderTicks = ticks.map((0, _tick.tick)(that, that.renderer, {}, {}, that._getSkippedCategory(ticks), true));
-    that._spiderTicks.forEach(tick => {
+    const ticks = this.getFullTicks();
+    this._spiderTicks = ticks.map((0, _tick.tick)(this, this.renderer, {}, {}, this._getSkippedCategory(ticks), true));
+    this._spiderTicks.forEach(tick => {
       tick.initCoords();
     });
-    return that._spiderTicks;
+    return this._spiderTicks;
   },
   _getStripGraphicAttributes(fromAngle, toAngle) {
     const center = this.getCenter();
@@ -268219,22 +269377,22 @@ const circularSpider = exports.circularSpider = (0, _extend.extend)({}, circular
     let firstTick;
     let lastTick;
     let nextTick;
-    let tick;
+    let currentTick;
     const points = [];
     let i = 0;
     const len = spiderTicks.length;
     while (i < len) {
-      tick = spiderTicks[i].coords;
-      if (tick.angle >= fromAngle && tick.angle <= toAngle) {
+      currentTick = spiderTicks[i].coords;
+      if (currentTick.angle >= fromAngle && currentTick.angle <= toAngle) {
         if (!firstTick) {
           firstTick = (spiderTicks[i - 1] || spiderTicks[spiderTicks.length - 1]).coords;
-          points.push((tick.x + firstTick.x) / 2, (tick.y + firstTick.y) / 2);
+          points.push((currentTick.x + firstTick.x) / 2, (currentTick.y + firstTick.y) / 2);
         }
-        points.push(tick.x, tick.y);
+        points.push(currentTick.x, currentTick.y);
         nextTick = (spiderTicks[i + 1] || spiderTicks[0]).coords;
         lastTick = {
-          x: (tick.x + nextTick.x) / 2,
-          y: (tick.y + nextTick.y) / 2
+          x: (currentTick.x + nextTick.x) / 2,
+          y: (currentTick.y + nextTick.y) / 2
         };
       }
       i += 1;
@@ -268300,13 +269458,12 @@ const linear = exports.linear = {
     return [coords.x - length / 2, coords.y, coords.x + length / 2, coords.y];
   },
   _getLabelAdjustedCoord(tick) {
-    const that = this;
     const {
       labelCoords
     } = tick;
     const labelY = labelCoords.y;
     const cosSin = (0, _utils.getCosAndSin)(labelCoords.angle);
-    const indentFromAxis = that._options.label.indentFromAxis || 0;
+    const indentFromAxis = this._options.label.indentFromAxis || 0;
     const box = tick.labelBBox;
     const x = labelCoords.x - abs(indentFromAxis * cosSin.sin) + abs(box.width / 2 * cosSin.cos) - box.width / 2;
     const y = labelY + (labelY - box.y) - abs(box.height / 2 * cosSin.sin) + abs(indentFromAxis * cosSin.cos);
@@ -268316,10 +269473,9 @@ const linear = exports.linear = {
     };
   },
   _getGridLineDrawer() {
-    const that = this;
-    return function (tick, gridStyle) {
-      const grid = that._getGridPoints(tick.coords);
-      return that._renderer.circle(grid.cx, grid.cy, grid.r).attr(gridStyle).sharp();
+    return (tick, gridStyle) => {
+      const grid = this._getGridPoints(tick.coords);
+      return this._renderer.circle(grid.cx, grid.cy, grid.r).attr(gridStyle).sharp();
     };
   },
   _getGridPoints(coords) {
@@ -268355,7 +269511,9 @@ const linear = exports.linear = {
       invert
     } = this.getTranslator().getBusinessRange();
     const coords = [0, this.getRadius()];
-    invert && coords.reverse();
+    if (invert) {
+      coords.reverse();
+    }
     return {
       start: coords[0],
       end: coords[1]
@@ -268375,9 +269533,8 @@ const linear = exports.linear = {
   },
   _getAdjustedStripLabelCoords: circularAxes._getAdjustedStripLabelCoords,
   _getStripLabelCoords(from, to) {
-    const that = this;
     const labelPos = from + (to - from) / 2;
-    const center = that.getCenter();
+    const center = this.getCenter();
     const y = round(center.y - labelPos);
     return {
       x: center.x,
@@ -268398,8 +269555,7 @@ const linear = exports.linear = {
     return this._renderer.circle(attrs.cx, attrs.cy, attrs.r).attr(attr).sharp();
   },
   _getConstantLineLabelsCoords(value) {
-    const that = this;
-    const center = that.getCenter();
+    const center = this.getCenter();
     const y = round(center.y - value);
     return {
       x: center.x,
@@ -268408,7 +269564,9 @@ const linear = exports.linear = {
   },
   _checkAlignmentConstantLineLabels: _common.noop,
   _rotateTick(element, coords, isGridLine) {
-    !isGridLine && element.rotate(coords.angle + HALF_PI_ANGLE, coords.x, coords.y);
+    if (!isGridLine) {
+      element.rotate(coords.angle + HALF_PI_ANGLE, coords.x, coords.y);
+    }
   },
   _validateOverlappingMode: circularAxes._validateOverlappingMode,
   _validateDisplayMode: circularAxes._validateDisplayMode,
@@ -268432,9 +269590,11 @@ const linearSpider = exports.linearSpider = (0, _extend.extend)({}, linear, {
     this._spiderTicks = ticks;
   },
   _getGridLineDrawer() {
-    const that = this;
-    return function (tick, gridStyle) {
-      return that._createPathElement(that._getGridPoints(tick.coords).points, gridStyle);
+    return (tick, gridStyle) => {
+      const {
+        points
+      } = this._getGridPoints(tick.coords);
+      return this._createPathElement(points, gridStyle);
     };
   },
   _getGridPoints(coords) {
@@ -268498,10 +269658,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const _format = _format_helper.default.format;
 const {
@@ -268518,6 +269674,20 @@ const INTERVALS_MAP = {
   shorttime: 'hour',
   longtime: 'second'
 };
+function resetDateUnitInterval(differences, intervalIndex) {
+  const dateUnitInterval = dateUnitIntervals[intervalIndex];
+  if (differences[dateUnitInterval]) {
+    differences[dateUnitInterval] = false;
+    differences.count -= 1;
+  }
+}
+function setDateUnitInterval(differences, intervalIndex) {
+  const dateUnitInterval = dateUnitIntervals[intervalIndex];
+  if (differences[dateUnitInterval] === false) {
+    differences[dateUnitInterval] = true;
+    differences.count += 1;
+  }
+}
 function patchFirstTickDiff(differences, tickFormatIndex) {
   for (let i = tickFormatIndex; i < dateUnitIntervals.length - 1; i += 1) {
     const dateUnitInterval = dateUnitIntervals[i];
@@ -268547,11 +269717,11 @@ function patchTickDiff(differences, tickFormatIndex) {
   return patched;
 }
 function getDatesDifferences(prevDate, curDate, nextDate, tickIntervalFormat) {
-  tickIntervalFormat = INTERVALS_MAP[tickIntervalFormat] || tickIntervalFormat;
-  const tickFormatIndex = dateUnitIntervals.indexOf(tickIntervalFormat);
+  const intervalFormat = INTERVALS_MAP[tickIntervalFormat] || tickIntervalFormat;
+  const tickFormatIndex = dateUnitIntervals.indexOf(intervalFormat);
   if (nextDate) {
     const nextDifferences = _date.dateUtils.getDatesDifferences(curDate, nextDate);
-    if (nextDifferences[tickIntervalFormat]) {
+    if (nextDifferences[intervalFormat]) {
       patchFirstTickDiff(nextDifferences, tickFormatIndex);
     }
     return nextDifferences;
@@ -268562,20 +269732,6 @@ function getDatesDifferences(prevDate, curDate, nextDate, tickIntervalFormat) {
     setDateUnitInterval(prevDifferences, tickFormatIndex);
   }
   return prevDifferences;
-}
-function resetDateUnitInterval(differences, intervalIndex) {
-  const dateUnitInterval = dateUnitIntervals[intervalIndex];
-  if (differences[dateUnitInterval]) {
-    differences[dateUnitInterval] = false;
-    differences.count -= 1;
-  }
-}
-function setDateUnitInterval(differences, intervalIndex) {
-  const dateUnitInterval = dateUnitIntervals[intervalIndex];
-  if (differences[dateUnitInterval] === false) {
-    differences[dateUnitInterval] = true;
-    differences.count += 1;
-  }
 }
 function getNoZeroIndex(str) {
   return str.length - parseInt(str, 10).toString().length;
@@ -268599,13 +269755,14 @@ function splitDecimalNumber(value) {
   return value.toString().split('.');
 }
 function createFormat(type) {
+  let formatType = type;
   let formatter;
-  if ((0, _type.isFunction)(type)) {
-    formatter = type;
-    type = null;
+  if ((0, _type.isFunction)(formatType)) {
+    formatter = formatType;
+    formatType = null;
   }
   return {
-    type,
+    type: formatType,
     formatter
   };
 }
@@ -268659,9 +269816,9 @@ function getFormatExponential(tick, tickInterval) {
 }
 function getFormatWithModifier(tick, tickInterval) {
   const tickIntervalIndex = floor((0, _utils.getAdjustedLog10)(tickInterval));
-  let tickIndex;
   let precision = 0;
-  let actualIndex = tickIndex = floor((0, _utils.getAdjustedLog10)(abs(tick)));
+  const tickIndex = floor((0, _utils.getAdjustedLog10)(abs(tick)));
+  let actualIndex = tickIndex;
   if (tickIndex - tickIntervalIndex >= 2) {
     actualIndex = tickIntervalIndex;
   }
@@ -268733,7 +269890,7 @@ function processDateInterval(interval) {
   if ((0, _type.isObject)(interval)) {
     const units = interval;
     const dateUnits = Object.keys(units);
-    const sum = dateUnits.reduce((sum, k) => units[k] + sum, 0);
+    const sum = dateUnits.reduce((partialSum, k) => units[k] + partialSum, 0);
     if (sum === 1) {
       const dateUnit = dateUnits.filter(k => units[k] === 1)[0];
       return dateUnit.slice(0, dateUnit.length - 1);
@@ -268743,10 +269900,11 @@ function processDateInterval(interval) {
 }
 function smartFormatter(tick, options) {
   var _localeOnlyFormat;
+  let tickValue = tick;
   let {
     tickInterval
   } = options;
-  const stringTick = abs(tick).toString();
+  const stringTick = abs(tickValue).toString();
   let {
     format
   } = options.labelOptions;
@@ -268756,11 +269914,11 @@ function smartFormatter(tick, options) {
   } = options;
   const isLogarithmic = options.type === 'logarithmic';
   const globalFormatDataType = options.dataType === 'datetime' ? 'datetime' : 'number';
-  if (ticks.length === 1 && ticks.indexOf(tick) === 0 && !(0, _type.isDefined)(tickInterval)) {
-    tickInterval = abs(tick) >= 1 ? 1 : (0, _math.adjust)(1 - abs(tick), tick);
+  if (ticks.length === 1 && ticks.indexOf(tickValue) === 0 && !(0, _type.isDefined)(tickInterval)) {
+    tickInterval = abs(tickValue) >= 1 ? 1 : (0, _math.adjust)(1 - abs(tickValue), tickValue);
   }
-  if (Object.is(tick, -0)) {
-    tick = 0;
+  if (Object.is(tickValue, -0)) {
+    tickValue = 0;
   }
   if (!(0, _type.isDefined)(format)) {
     format = (0, _global_format_config.getRawGlobalFormatByDataType)(globalFormatDataType);
@@ -268769,38 +269927,38 @@ function smartFormatter(tick, options) {
     localeOnlyFormat = format;
     format = undefined;
   }
-  if (!(0, _type.isDefined)(format) && options.type !== 'discrete' && tick && (options.logarithmBase === 10 || !isLogarithmic)) {
+  if (!(0, _type.isDefined)(format) && options.type !== 'discrete' && tickValue && (options.logarithmBase === 10 || !isLogarithmic)) {
     if (options.dataType !== 'datetime' && (0, _type.isDefined)(tickInterval)) {
-      if (ticks.length && !ticks.includes(tick)) {
-        const indexOfTick = getTransitionTickIndex(ticks, tick);
-        tickInterval = (0, _math.adjust)(abs(tick - ticks[indexOfTick]), tick);
+      if (ticks.length && !ticks.includes(tickValue)) {
+        const indexOfTick = getTransitionTickIndex(ticks, tickValue);
+        tickInterval = (0, _math.adjust)(abs(tickValue - ticks[indexOfTick]), tickValue);
       }
       if (isLogarithmic) {
-        return formatLogarithmicNumber(tick, localeOnlyFormat);
+        return formatLogarithmicNumber(tickValue, localeOnlyFormat);
       }
       let separatedTickInterval = splitDecimalNumber(tickInterval);
       if (Number(separatedTickInterval) < 2) {
-        separatedTickInterval = splitDecimalNumber(tick);
+        separatedTickInterval = splitDecimalNumber(tickValue);
       }
       if (separatedTickInterval.length > 1 && !(0, _type.isExponential)(tickInterval)) {
         format = {
           type: formats[0],
           precision: separatedTickInterval[1].length
         };
-      } else if ((0, _type.isExponential)(tickInterval) && (stringTick.includes('.') || (0, _type.isExponential)(tick))) {
+      } else if ((0, _type.isExponential)(tickInterval) && (stringTick.includes('.') || (0, _type.isExponential)(tickValue))) {
         format = {
           type: EXPONENTIAL,
-          precision: getFormatExponential(tick, tickInterval)
+          precision: getFormatExponential(tickValue, tickInterval)
         };
       } else {
-        format = getFormatWithModifier(tick, tickInterval);
+        format = getFormatWithModifier(tickValue, tickInterval);
       }
     } else if (options.dataType === 'datetime') {
-      format = getDateTimeFormat(tick, options);
+      format = getDateTimeFormat(tickValue, options);
     }
   }
   format = (0, _type.isDefined)(format) ? (0, _global_format_config.withFormatLocale)(format, (_localeOnlyFormat = localeOnlyFormat) === null || _localeOnlyFormat === void 0 ? void 0 : _localeOnlyFormat.locale) : (0, _global_format_config.applyDataTypePreset)(localeOnlyFormat, globalFormatDataType);
-  return _format(tick, format);
+  return _format(tickValue, format);
 }
 function formatRange(_ref2) {
   let {
@@ -268847,8 +270005,6 @@ exports["default"] = createStrip;
 var _extend = __webpack_require__(35306);
 var _type = __webpack_require__(71374);
 var _utils = __webpack_require__(98013);
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable @typescript-eslint/init-declarations */
 
 function createStrip(axis, options) {
@@ -268893,13 +270049,25 @@ function createStrip(axis, options) {
     updatePosition(animate) {
       const stripPos = this._getCoord();
       if (animate && storedCoord) {
-        this.label && this.label.attr(axis._getStripLabelCoords(storedCoord.from, storedCoord.to, options.label));
-        this.rect && this.rect.attr(axis._getStripGraphicAttributes(storedCoord.from, storedCoord.to));
-        this.label && this.label.animate(axis._getStripLabelCoords(stripPos.from, stripPos.to, options.label));
-        this.rect && this.rect.animate(axis._getStripGraphicAttributes(stripPos.from, stripPos.to));
+        if (this.label) {
+          this.label.attr(axis._getStripLabelCoords(storedCoord.from, storedCoord.to, options.label));
+        }
+        if (this.rect) {
+          this.rect.attr(axis._getStripGraphicAttributes(storedCoord.from, storedCoord.to));
+        }
+        if (this.label) {
+          this.label.animate(axis._getStripLabelCoords(stripPos.from, stripPos.to, options.label));
+        }
+        if (this.rect) {
+          this.rect.animate(axis._getStripGraphicAttributes(stripPos.from, stripPos.to));
+        }
       } else {
-        this.label && this.label.attr(axis._getStripLabelCoords(stripPos.from, stripPos.to, options.label));
-        this.rect && this.rect.attr(axis._getStripGraphicAttributes(stripPos.from, stripPos.to));
+        if (this.label) {
+          this.label.attr(axis._getStripLabelCoords(stripPos.from, stripPos.to, options.label));
+        }
+        if (this.rect) {
+          this.rect.attr(axis._getStripGraphicAttributes(stripPos.from, stripPos.to));
+        }
       }
     },
     saveCoords() {
@@ -268927,9 +270095,6 @@ var _deferred = __webpack_require__(64893);
 var _extend = __webpack_require__(35306);
 var _type = __webpack_require__(71374);
 /* eslint-disable func-names */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 function getPathStyle(options) {
@@ -268941,6 +270106,7 @@ function getPathStyle(options) {
   };
 }
 function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, skipLabels, offset) {
+  let currentSkippedCategory = skippedCategory;
   const tickOffset = offset || axis._tickOffset;
   const lineGroup = axis._axisLineGroup;
   const elementsGroup = axis._axisElementsGroup;
@@ -268969,14 +270135,16 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
     }
   }
   return function (value) {
+    let currentValue = value;
     const tick = {
-      value,
+      value: currentValue,
       updateValue(newValue) {
-        this.value = value = newValue;
+        this.value = newValue;
+        currentValue = newValue;
       },
       initCoords() {
-        this.coords = axis._getTranslatedValue(value, tickOffset);
-        this.labelCoords = axis._getTranslatedValue(value);
+        this.coords = axis._getTranslatedValue(currentValue, tickOffset);
+        this.labelCoords = axis._getTranslatedValue(currentValue);
       },
       saveCoords() {
         (0, _deferred.when)(this._templateDef).done(() => {
@@ -268995,7 +270163,7 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
         }
       },
       drawMark(options) {
-        if (!tickOptions.visible || skippedCategory === value) {
+        if (!tickOptions.visible || currentSkippedCategory === currentValue) {
           return;
         }
         if (axis.areCoordsOutsideAxis(this.coords)) {
@@ -269011,7 +270179,7 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
         }
       },
       setSkippedCategory(category) {
-        skippedCategory = category;
+        currentSkippedCategory = category;
       },
       _updateLine(lineElement, settings, storedSettings, animate, isGridLine) {
         if (!lineElement) {
@@ -269028,14 +270196,18 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
         } else {
           settings.opacity = animate ? 0 : 1;
           lineElement.attr(settings);
-          animate && lineElement.animate({
-            opacity: 1
-          }, {
-            delay: 0.5,
-            partitionDuration: 0.5
-          });
+          if (animate) {
+            lineElement.animate({
+              opacity: 1
+            }, {
+              delay: 0.5,
+              partitionDuration: 0.5
+            });
+          }
         }
-        this.coords.angle && axis._rotateTick(lineElement, this.coords, isGridLine);
+        if (this.coords.angle) {
+          axis._rotateTick(lineElement, this.coords, isGridLine);
+        }
       },
       updateTickPosition(options, animate) {
         this._updateLine(this.mark, {
@@ -269057,7 +270229,7 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
           return;
         }
         const templateOption = labelOptions.template;
-        const text = axis.formatLabel(value, labelOptions, range);
+        const text = axis.formatLabel(currentValue, labelOptions, range);
         if (this.label) {
           this.label.attr({
             text,
@@ -269069,7 +270241,9 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
         }
         if (templateOption) {
           this.templateContainer = renderer.g().append(elementsGroup);
-          this._templateDef && this._templateDef.reject();
+          if (this._templateDef) {
+            this._templateDef.reject();
+          }
           this._templateDef = (0, _deferred.Deferred)();
           template.render({
             model: {
@@ -269081,7 +270255,9 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
             container: this.templateContainer.element,
             onRendered: () => {
               this.updateLabelPosition();
-              this._templateDef && this._templateDef.resolve();
+              if (this._templateDef) {
+                this._templateDef.resolve();
+              }
             }
           });
         } else if ((0, _type.isDefined)(text) && text !== '' && !emptyStrRegExp.test(text)) {
@@ -269090,8 +270266,12 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
           createLabelHint(this, range);
         }
         const containerForData = this.getContentContainer();
-        containerForData && containerForData.data('chart-data-argument', this.value);
-        this.templateContainer && createLabelHint(this, range);
+        if (containerForData) {
+          containerForData.data('chart-data-argument', this.value);
+        }
+        if (this.templateContainer) {
+          createLabelHint(this, range);
+        }
       },
       getTemplateDeferred() {
         return this._templateDef;
@@ -269189,14 +270369,16 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
         });
       },
       drawGrid(drawLine) {
-        if (gridOptions.visible && skippedCategory !== this.value) {
+        if (gridOptions.visible && currentSkippedCategory !== this.value) {
           if (this.grid) {
             this.grid.append(axis._axisGridGroup);
             axis.sharp(this.grid, axis.getSharpDirectionByCoords(this.coords));
             this.updateGridPosition();
           } else {
             this.grid = drawLine(this, gridStyle);
-            this.grid && this.grid.append(axis._axisGridGroup);
+            if (this.grid) {
+              this.grid.append(axis._axisGridGroup);
+            }
           }
         }
       },
@@ -269205,9 +270387,15 @@ function createTick(axis, renderer, tickOptions, gridOptions, skippedCategory, s
       },
       removeLabel() {
         const contentContainer = this.getContentContainer();
-        contentContainer && contentContainer.remove();
-        this._templateDef && this._templateDef.reject();
-        this._templateDef = this.templateContainer = this.label = null;
+        if (contentContainer) {
+          contentContainer.remove();
+        }
+        if (this._templateDef) {
+          this._templateDef.reject();
+        }
+        this._templateDef = null;
+        this.templateContainer = null;
+        this.label = null;
       }
     };
     return tick;
@@ -269235,10 +270423,6 @@ var _utils = __webpack_require__(98013);
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable guard-for-in */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const {
   convertDateUnitToMilliseconds,
@@ -269300,14 +270484,14 @@ const getLogValue = (base, allowNegatives, linearThreshold) => value => (0, _uti
 const raiseTo = (base, allowNegatives, linearThreshold) => value => (0, _utils.raiseToExt)(value, base, allowNegatives, linearThreshold);
 const mathRaiseTo = base => value => (0, _utils.raiseTo)(value, base);
 const logAbsValue = base => value => value === 0 ? 0 : (0, _utils.getLog)(mathAbs(value), base);
-const correctValueByInterval = (post, round, getValue) => (value, interval) => (0, _math.adjust)(post(round((0, _math.adjust)(getValue(value) / interval)) * interval));
-function correctMinValueByEndOnTick(floorFunc, ceilFunc, resolveEndOnTick, endOnTick) {
+const correctValueByInterval = (post, round, valueGetter) => (value, interval) => (0, _math.adjust)(post(round((0, _math.adjust)(valueGetter(value) / interval)) * interval));
+function correctMinValueByEndOnTick(floorFunc, ceilFunc, endOnTickResolver, endOnTick) {
   if ((0, _type.isDefined)(endOnTick)) {
     return endOnTick ? floorFunc : ceilFunc;
   }
   return function (value, interval, businessViewInfo, forceEndOnTick) {
     const floorTickValue = floorFunc(value, interval);
-    if (Number(value) - Number(floorTickValue) === 0 || !(0, _type.isDefined)(businessViewInfo) || resolveEndOnTick(value, floorTickValue, interval, businessViewInfo) || forceEndOnTick) {
+    if (Number(value) - Number(floorTickValue) === 0 || !(0, _type.isDefined)(businessViewInfo) || endOnTickResolver(value, floorTickValue, interval, businessViewInfo) || forceEndOnTick) {
       return floorTickValue;
     }
     return ceilFunc(value, interval);
@@ -269339,13 +270523,13 @@ function getBusinessDelta(data, breaks) {
   return mathAbs(Number(data.max) - Number(data.min) - spacing);
 }
 function getBusinessDeltaLog(base, allowNegatives, linearThreshold) {
-  const getLog = getLogValue(base, allowNegatives, linearThreshold);
+  const getValueLog = getLogValue(base, allowNegatives, linearThreshold);
   return function (data, breaks) {
     let spacing = 0;
     if (breaks) {
-      spacing = breaks.reduce((prev, item) => prev + mathAbs(getLog(item.to / item.from)), 0);
+      spacing = breaks.reduce((prev, item) => prev + mathAbs(getValueLog(item.to / item.from)), 0);
     }
-    return mathCeil(mathAbs(getLog(data.max) - getLog(data.min)) - spacing);
+    return mathCeil(mathAbs(getValueLog(data.max) - getValueLog(data.min)) - spacing);
   };
 }
 function getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor, addTickCount) {
@@ -269356,41 +270540,44 @@ function getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor, add
 function getMultiplierFactor(interval, factorDelta) {
   return 10 ** (mathFloor((0, _utils.getLogExt)(interval, 10)) + (factorDelta || 0));
 }
-function calculateTickInterval(businessDelta, screenDelta, tickInterval, forceTickInterval, axisDivisionFactor, multipliers, allowDecimals, addTickCount, _, minTickInterval) {
-  const interval = getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor, addTickCount);
-  let result = 1;
-  const onlyIntegers = allowDecimals === false;
-  if (!forceTickInterval || !tickInterval) {
-    if (interval >= 1 || !onlyIntegers && interval > 0) {
-      result = adjustInterval(interval, multipliers, onlyIntegers);
-    }
-    if (!tickInterval || !forceTickInterval && tickInterval < result) {
-      tickInterval = result;
-    }
-  }
-  if (!forceTickInterval && minTickInterval) {
-    minTickInterval = adjustInterval(minTickInterval, multipliers, onlyIntegers);
-    if (minTickInterval > tickInterval) {
-      tickInterval = minTickInterval;
-    }
-  }
-  return tickInterval;
-}
 function adjustInterval(interval, multipliers, onlyIntegers) {
-  const factor = getMultiplierFactor(interval, -1);
+  let normalizedInterval = interval;
+  const factor = getMultiplierFactor(normalizedInterval, -1);
   let result = 1;
-  multipliers = multipliers || NUMBER_MULTIPLIERS;
-  if (interval > 0) {
-    interval /= factor;
-    result = multipliers.concat(multipliers[0] * 10).map(m => 10 * m).reduce((r, m) => {
+  const intervalMultipliers = multipliers || NUMBER_MULTIPLIERS;
+  if (normalizedInterval > 0) {
+    normalizedInterval /= factor;
+    result = intervalMultipliers.concat(intervalMultipliers[0] * 10).map(m => 10 * m).reduce((r, m) => {
       if (factor === 0.1 && onlyIntegers && m === 25) {
         return r;
       }
-      return r < interval ? m : r;
+      return r < normalizedInterval ? m : r;
     }, 0);
     result = (0, _math.adjust)(result * factor, factor);
   }
   return result;
+}
+function calculateTickInterval(businessDelta, screenDelta, tickInterval, forceTickInterval, axisDivisionFactor, multipliers, allowDecimals, addTickCount, _, minTickInterval) {
+  let resultInterval = tickInterval;
+  let adjustedMinInterval = minTickInterval;
+  const interval = getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor, addTickCount);
+  let result = 1;
+  const onlyIntegers = allowDecimals === false;
+  if (!forceTickInterval || !resultInterval) {
+    if (interval >= 1 || !onlyIntegers && interval > 0) {
+      result = adjustInterval(interval, multipliers, onlyIntegers);
+    }
+    if (!resultInterval || !forceTickInterval && resultInterval < result) {
+      resultInterval = result;
+    }
+  }
+  if (!forceTickInterval && adjustedMinInterval) {
+    adjustedMinInterval = adjustInterval(adjustedMinInterval, multipliers, onlyIntegers);
+    if (adjustedMinInterval > resultInterval) {
+      resultInterval = adjustedMinInterval;
+    }
+  }
+  return resultInterval;
 }
 function calculateMinorTickInterval(businessDelta, screenDelta, tickInterval, axisDivisionFactor) {
   const interval = getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor);
@@ -269399,36 +270586,38 @@ function calculateMinorTickInterval(businessDelta, screenDelta, tickInterval, ax
     return cur >= interval ? cur : r;
   }, 0);
 }
-function getCalculateTickIntervalLog(skipCalculationLimits) {
-  return function (businessDelta, screenDelta, tickInterval, forceTickInterval, axisDivisionFactor, multipliers, allowDecimals, _, __, minTickInterval) {
-    const interval = getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor);
-    let result = 0;
-    const adjustInterval = getAdjustIntervalLog(skipCalculationLimits);
-    if (!forceTickInterval || !tickInterval) {
-      if (interval > 0) {
-        result = adjustInterval(interval, multipliers);
-      }
-      if (!tickInterval || !forceTickInterval && tickInterval < result) {
-        tickInterval = result;
-      }
-    }
-    if (!forceTickInterval && minTickInterval) {
-      minTickInterval = adjustInterval(minTickInterval, multipliers);
-      if (minTickInterval > tickInterval) {
-        tickInterval = minTickInterval;
-      }
-    }
-    return tickInterval;
-  };
-}
 function getAdjustIntervalLog(skipCalculationLimits) {
   return function (interval, multipliers) {
     let factor = getMultiplierFactor(interval);
-    multipliers = multipliers || LOGARITHMIC_MULTIPLIERS;
+    const intervalMultipliers = multipliers || LOGARITHMIC_MULTIPLIERS;
     if (!skipCalculationLimits && factor < 1) {
       factor = 1;
     }
-    return multipliers.concat(multipliers[0] * 10).reduce((r, m) => r < interval ? m * factor : r, 0);
+    return intervalMultipliers.concat(intervalMultipliers[0] * 10).reduce((r, m) => r < interval ? m * factor : r, 0);
+  };
+}
+function getCalculateTickIntervalLog(skipCalculationLimits) {
+  return function (businessDelta, screenDelta, tickInterval, forceTickInterval, axisDivisionFactor, multipliers, allowDecimals, _, __, minTickInterval) {
+    let resultInterval = tickInterval;
+    let adjustedMinInterval = minTickInterval;
+    const interval = getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor);
+    let result = 0;
+    const adjustLogInterval = getAdjustIntervalLog(skipCalculationLimits);
+    if (!forceTickInterval || !resultInterval) {
+      if (interval > 0) {
+        result = adjustLogInterval(interval, multipliers);
+      }
+      if (!resultInterval || !forceTickInterval && resultInterval < result) {
+        resultInterval = result;
+      }
+    }
+    if (!forceTickInterval && adjustedMinInterval) {
+      adjustedMinInterval = adjustLogInterval(adjustedMinInterval, multipliers);
+      if (adjustedMinInterval > resultInterval) {
+        resultInterval = adjustedMinInterval;
+      }
+    }
+    return resultInterval;
   };
 }
 function getDataTimeMultipliers(gapSize) {
@@ -269439,44 +270628,31 @@ function getDataTimeMultipliers(gapSize) {
 }
 function numbersReducer(interval, key) {
   return function (r, m) {
-    if (!r && interval <= convertDateUnitToMilliseconds(key, m)) {
-      r = {};
-      r[`${key}s`] = m;
+    let resultObject = r;
+    if (!resultObject && interval <= convertDateUnitToMilliseconds(key, m)) {
+      resultObject = {};
+      resultObject[`${key}s`] = m;
     }
-    return r;
+    return resultObject;
   };
 }
 function yearsReducer(interval, factor) {
   return function (r, m) {
+    let resultObject = r;
     const years = factor * m;
-    if (!r && interval <= convertDateUnitToMilliseconds('year', years) && years !== 2.5) {
-      r = {
+    if (!resultObject && interval <= convertDateUnitToMilliseconds('year', years) && years !== 2.5) {
+      resultObject = {
         years
       };
     }
-    return r;
+    return resultObject;
   };
-}
-function calculateTickIntervalDateTime(businessDelta, screenDelta, tickInterval, forceTickInterval, axisDivisionFactor, multipliers, allowDecimals, addTickCount, gapSize, minTickInterval) {
-  if (!forceTickInterval || !tickInterval) {
-    const result = adjustIntervalDateTime(getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor), multipliers, null, gapSize);
-    if (!tickInterval || !forceTickInterval && dateToMilliseconds(tickInterval) <= dateToMilliseconds(result)) {
-      tickInterval = result;
-    }
-  }
-  if (!forceTickInterval && minTickInterval) {
-    minTickInterval = adjustIntervalDateTime(minTickInterval, multipliers, null, gapSize);
-    if (dateToMilliseconds(minTickInterval) > dateToMilliseconds(tickInterval)) {
-      tickInterval = minTickInterval;
-    }
-  }
-  return tickInterval;
 }
 function adjustIntervalDateTime(interval, multipliers, _, gapSize) {
   let result;
-  multipliers = multipliers || getDataTimeMultipliers(gapSize);
-  for (const key in multipliers) {
-    result = multipliers[key].reduce(numbersReducer(interval, key), result);
+  const intervalMultipliers = multipliers || getDataTimeMultipliers(gapSize);
+  for (const key in intervalMultipliers) {
+    result = intervalMultipliers[key].reduce(numbersReducer(interval, key), result);
     if (result) {
       break;
     }
@@ -269491,11 +270667,28 @@ function adjustIntervalDateTime(interval, multipliers, _, gapSize) {
   }
   return result;
 }
+function calculateTickIntervalDateTime(businessDelta, screenDelta, tickInterval, forceTickInterval, axisDivisionFactor, multipliers, allowDecimals, addTickCount, gapSize, minTickInterval) {
+  let resultInterval = tickInterval;
+  let adjustedMinInterval = minTickInterval;
+  if (!forceTickInterval || !resultInterval) {
+    const result = adjustIntervalDateTime(getIntervalByFactor(businessDelta, screenDelta, axisDivisionFactor), multipliers, null, gapSize);
+    if (!resultInterval || !forceTickInterval && dateToMilliseconds(resultInterval) <= dateToMilliseconds(result)) {
+      resultInterval = result;
+    }
+  }
+  if (!forceTickInterval && adjustedMinInterval) {
+    adjustedMinInterval = adjustIntervalDateTime(adjustedMinInterval, multipliers, null, gapSize);
+    if (dateToMilliseconds(adjustedMinInterval) > dateToMilliseconds(resultInterval)) {
+      resultInterval = adjustedMinInterval;
+    }
+  }
+  return resultInterval;
+}
 function calculateMinorTickIntervalDateTime(businessDelta, screenDelta, tickInterval, axisDivisionFactor) {
   return calculateTickIntervalDateTime(businessDelta, screenDelta, tickInterval, true, axisDivisionFactor, DATETIME_MINOR_MULTIPLIERS);
 }
-function getTickIntervalByCustomTicks(getValue, postProcess) {
-  return ticks => ticks ? postProcess(mathAbs((0, _math.adjust)(Number(getValue(ticks[1])) - Number(getValue(ticks[0]))))) || undefined : undefined;
+function getTickIntervalByCustomTicks(valueGetter, postProcess) {
+  return ticks => ticks ? postProcess(mathAbs((0, _math.adjust)(Number(valueGetter(ticks[1])) - Number(valueGetter(ticks[0]))))) || undefined : undefined;
 }
 function addInterval(value, interval, isNegative) {
   return _date.dateUtils.addInterval(value, interval, isNegative);
@@ -269506,25 +270699,43 @@ function addIntervalLog(log, raise) {
 function addIntervalDate(value, interval, isNegative) {
   return addInterval(value, interval, isNegative);
 }
-function addIntervalWithBreaks(addInterval, breaks, correctValue) {
-  breaks = breaks.filter(b => !b.gapSize);
+function addIntervalWithBreaks(intervalAdder, breaks, correctValue) {
+  const breaksWithoutGaps = breaks.filter(b => !b.gapSize);
   return function (value, interval, isNegative) {
+    let nextValue = value;
     let breakSize;
-    value = addInterval(value, interval, isNegative);
-    if (!breaks.every(item => {
-      if (value >= addInterval(item.from, interval) && addInterval(value, interval) < item.to) {
-        breakSize = item.to - item.from - 2 * (Number(addInterval(item.from, interval)) - item.from);
+    nextValue = intervalAdder(nextValue, interval, isNegative);
+    if (!breaksWithoutGaps.every(item => {
+      if (nextValue >= intervalAdder(item.from, interval) && intervalAdder(nextValue, interval) < item.to) {
+        breakSize = item.to - item.from - 2 * (Number(intervalAdder(item.from, interval)) - item.from);
       }
       return !breakSize;
     })) {
-      value = correctValue(addInterval(value, breakSize), interval);
+      nextValue = correctValue(intervalAdder(nextValue, breakSize), interval);
     }
-    return value;
+    return nextValue;
   };
 }
-function calculateTicks(addInterval, correctMinValue, adjustInterval, resolveEndOnTick) {
+function correctTickValueOnGapSize(intervalAdder, breaks) {
+  return function (value) {
+    let nextValue = value;
+    let gapSize;
+    if (!breaks.every(item => {
+      if (nextValue >= item.from && nextValue < item.to) {
+        gapSize = item.gapSize;
+      }
+      return !gapSize;
+    })) {
+      nextValue = intervalAdder(nextValue, gapSize);
+    }
+    return nextValue;
+  };
+}
+function calculateTicks(intervalAdder, correctMinValue, intervalAdjuster, endOnTickResolver) {
+  let addTickInterval = intervalAdder;
   return function (data, tickInterval, endOnTick, gaps, breaks, businessDelta, screenDelta, axisDivisionFactor, generateExtraTick) {
-    const correctTickValue = correctTickValueOnGapSize(addInterval, gaps);
+    let shouldEndOnTick = endOnTick;
+    const correctTickValue = correctTickValueOnGapSize(addTickInterval, gaps);
     const {
       min,
       max
@@ -269539,13 +270750,13 @@ function calculateTicks(addInterval, correctMinValue, adjustInterval, resolveEnd
     let cur = correctMinValue(min, tickInterval, businessViewInfo);
     const ticks = [];
     if (breaks !== null && breaks !== void 0 && breaks.length) {
-      addInterval = addIntervalWithBreaks(addInterval, breaks, correctMinValue);
+      addTickInterval = addIntervalWithBreaks(addTickInterval, breaks, correctMinValue);
     }
     if (cur > max) {
-      cur = correctMinValue(min, adjustInterval(businessDelta / 2), businessViewInfo);
+      cur = correctMinValue(min, intervalAdjuster(businessDelta / 2), businessViewInfo);
       if (cur > max) {
-        endOnTick = true;
-        cur = correctMinValue(min, tickInterval, businessViewInfo, endOnTick);
+        shouldEndOnTick = true;
+        cur = correctMinValue(min, tickInterval, businessViewInfo, shouldEndOnTick);
       }
     }
     cur = correctTickValue(cur);
@@ -269553,35 +270764,39 @@ function calculateTicks(addInterval, correctMinValue, adjustInterval, resolveEnd
     while (cur < max && cur !== prev || generateExtraTick && cur <= max) {
       ticks.push(cur);
       prev = cur;
-      cur = correctTickValue(addInterval(cur, tickInterval));
+      cur = correctTickValue(addTickInterval(cur, tickInterval));
     }
-    if (endOnTick || Number(cur) - Number(max) === 0 || !(0, _type.isDefined)(endOnTick) && resolveEndOnTick(max, cur, tickInterval, businessViewInfo)) {
+    if (shouldEndOnTick || Number(cur) - Number(max) === 0 || !(0, _type.isDefined)(shouldEndOnTick) && endOnTickResolver(max, cur, tickInterval, businessViewInfo)) {
       ticks.push(cur);
     }
     return ticks;
   };
 }
-function calculateMinorTicks(updateTickInterval, addInterval, correctMinValue, correctTickValue, ceil) {
+function calculateMinorTicks(updateTickInterval, intervalAdder, correctMinValue, correctTickValue, ceil) {
+  let addTickInterval = intervalAdder;
   return function (min, max, majorTicks, minorTickInterval, tickInterval, breaks, maxCount) {
-    const factor = Number(tickInterval) / Number(minorTickInterval);
+    let currentMinorInterval = minorTickInterval;
+    const factor = Number(tickInterval) / Number(currentMinorInterval);
     const lastMajor = majorTicks[majorTicks.length - 1];
     const firstMajor = majorTicks[0];
     let tickBalance = Number(maxCount) - 1;
     if (breaks !== null && breaks !== void 0 && breaks.length) {
-      addInterval = addIntervalWithBreaks(addInterval, breaks, correctMinValue);
+      addTickInterval = addIntervalWithBreaks(addTickInterval, breaks, correctMinValue);
     }
-    minorTickInterval = updateTickInterval(minorTickInterval, firstMajor, firstMajor, factor);
-    if (minorTickInterval === 0) {
+    currentMinorInterval = updateTickInterval(currentMinorInterval, firstMajor, firstMajor, factor);
+    if (currentMinorInterval === 0) {
       return [];
     }
     // min to first tick
-    let cur = correctTickValue(correctMinValue(min, tickInterval, min), minorTickInterval);
-    minorTickInterval = updateTickInterval(minorTickInterval, firstMajor, cur, factor);
+    let cur = correctTickValue(correctMinValue(min, tickInterval, min), currentMinorInterval);
+    currentMinorInterval = updateTickInterval(currentMinorInterval, firstMajor, cur, factor);
     let ticks = [];
     while (cur < firstMajor && (!tickBalance || tickBalance > 0)) {
-      cur >= min && ticks.push(cur);
+      if (cur >= min) {
+        ticks.push(cur);
+      }
       tickBalance -= 1;
-      cur = addInterval(cur, minorTickInterval);
+      cur = addTickInterval(cur, currentMinorInterval);
     }
     // between ticks
     const middleTicks = majorTicks.reduce((r, tick) => {
@@ -269590,12 +270805,14 @@ function calculateMinorTicks(updateTickInterval, addInterval, correctMinValue, c
         r.prevTick = tick;
         return r;
       }
-      minorTickInterval = updateTickInterval(minorTickInterval, tick, r.prevTick, factor);
-      let cur = correctTickValue(r.prevTick, minorTickInterval);
-      while (cur < tick && (!tickBalance || tickBalance > 0)) {
-        cur !== r.prevTick && r.minors.push(cur);
+      currentMinorInterval = updateTickInterval(currentMinorInterval, tick, r.prevTick, factor);
+      let middleTick = correctTickValue(r.prevTick, currentMinorInterval);
+      while (middleTick < tick && (!tickBalance || tickBalance > 0)) {
+        if (middleTick !== r.prevTick) {
+          r.minors.push(middleTick);
+        }
         tickBalance -= 1;
-        cur = addInterval(cur, minorTickInterval);
+        middleTick = addTickInterval(middleTick, currentMinorInterval);
       }
       r.prevTick = tick;
       return r;
@@ -269606,13 +270823,13 @@ function calculateMinorTicks(updateTickInterval, addInterval, correctMinValue, c
     ticks = ticks.concat(middleTicks.minors);
     // last tick to max
     const maxValue = ceil(max, tickInterval, min);
-    minorTickInterval = updateTickInterval(minorTickInterval, maxValue, maxValue, factor);
-    cur = correctTickValue(lastMajor, minorTickInterval);
+    currentMinorInterval = updateTickInterval(currentMinorInterval, maxValue, maxValue, factor);
+    cur = correctTickValue(lastMajor, currentMinorInterval);
     let prev;
     while (cur < max && cur !== prev) {
       ticks.push(cur);
       prev = cur;
-      cur = addInterval(cur, minorTickInterval);
+      cur = addTickInterval(cur, currentMinorInterval);
     }
     if (Number(lastMajor) - Number(max) !== 0 && Number(cur) - Number(max) === 0) {
       ticks.push(cur);
@@ -269622,9 +270839,9 @@ function calculateMinorTicks(updateTickInterval, addInterval, correctMinValue, c
 }
 function filterTicks(ticks, breaks) {
   if (breaks.length) {
-    const result = breaks.reduce((result, b) => {
+    const result = breaks.reduce((acc, b) => {
       const tmpTicks = [];
-      let i = result[1];
+      let i = acc[1];
       for (; i < ticks.length; i += 1) {
         const tickValue = ticks[i];
         if (tickValue < b.from) {
@@ -269634,27 +270851,13 @@ function filterTicks(ticks, breaks) {
           break;
         }
       }
-      return [result[0].concat(tmpTicks), i];
+      return [acc[0].concat(tmpTicks), i];
     }, [[], 0]);
     return result[0].concat(ticks.slice(result[1]));
   }
   return ticks;
 }
-function correctTickValueOnGapSize(addInterval, breaks) {
-  return function (value) {
-    let gapSize;
-    if (!breaks.every(item => {
-      if (value >= item.from && value < item.to) {
-        gapSize = item.gapSize;
-      }
-      return !gapSize;
-    })) {
-      value = addInterval(value, gapSize);
-    }
-    return value;
-  };
-}
-function generator(options, getBusinessDelta, calculateTickInterval, calculateMinorTickInterval, getMajorTickIntervalByCustomTicks, getMinorTickIntervalByCustomTicks, convertTickInterval, calculateTicks, calculateMinorTicks, processScaleBreaks) {
+function generator(options, businessDeltaGetter, tickIntervalCalculator, minorTickIntervalCalculator, getMajorTickIntervalByCustomTicks, getMinorTickIntervalByCustomTicks, convertTickInterval, ticksCalculator, minorTicksCalculator, processScaleBreaks) {
   function processCustomTicks(customTicks) {
     return {
       tickInterval: getMajorTickIntervalByCustomTicks(customTicks.majors),
@@ -269664,34 +270867,39 @@ function generator(options, getBusinessDelta, calculateTickInterval, calculateMi
     };
   }
   function correctUserTickInterval(tickInterval, businessDelta, limit) {
-    if (tickInterval && businessDelta / convertTickInterval(tickInterval) >= limit + 1) {
+    let correctedInterval = tickInterval;
+    if (correctedInterval && businessDelta / convertTickInterval(correctedInterval) >= limit + 1) {
       options.incidentOccurred('W2003');
-      tickInterval = undefined;
+      correctedInterval = undefined;
     }
-    return tickInterval;
+    return correctedInterval;
   }
   function generateMajorTicks(ticks, data, businessDelta, screenDelta, tickInterval, forceTickInterval, customTicks, breaks) {
+    let majorTickInterval = tickInterval;
+    let processedBreaks = breaks;
     if (customTicks.majors) {
-      ticks.breaks = breaks;
+      ticks.breaks = processedBreaks;
       return ticks;
     }
-    const gaps = breaks.filter(b => b.gapSize);
+    const gaps = processedBreaks.filter(b => b.gapSize);
     let majorTicks;
-    tickInterval = options.skipCalculationLimits ? tickInterval : correctUserTickInterval(tickInterval, businessDelta, screenDelta);
-    tickInterval = calculateTickInterval(businessDelta, screenDelta, tickInterval, forceTickInterval, options.axisDivisionFactor, options.numberMultipliers, options.allowDecimals, breaks.length,
+    majorTickInterval = options.skipCalculationLimits ? majorTickInterval : correctUserTickInterval(majorTickInterval, businessDelta, screenDelta);
+    majorTickInterval = tickIntervalCalculator(businessDelta, screenDelta, majorTickInterval, forceTickInterval, options.axisDivisionFactor, options.numberMultipliers, options.allowDecimals, processedBreaks.length,
     // eslint-disable-next-line @typescript-eslint/prefer-optional-chain
     gaps[0] && gaps[0].gapSize.days, options.minTickInterval);
     if (!options.skipTickGeneration) {
-      majorTicks = calculateTicks(data, tickInterval, options.endOnTick, gaps, breaks, businessDelta, screenDelta, options.axisDivisionFactor, options.generateExtraTick);
-      breaks = processScaleBreaks(breaks, majorTicks, tickInterval);
-      majorTicks = filterTicks(majorTicks, breaks);
-      ticks.breaks = breaks;
+      majorTicks = ticksCalculator(data, majorTickInterval, options.endOnTick, gaps, processedBreaks, businessDelta, screenDelta, options.axisDivisionFactor, options.generateExtraTick);
+      processedBreaks = processScaleBreaks(processedBreaks, majorTicks, majorTickInterval);
+      majorTicks = filterTicks(majorTicks, processedBreaks);
+      ticks.breaks = processedBreaks;
       ticks.ticks = ticks.ticks.concat(majorTicks);
     }
-    ticks.tickInterval = tickInterval;
+    ticks.tickInterval = majorTickInterval;
     return ticks;
   }
   function generateMinorTicks(ticks, data, businessDelta, screenDelta, minorTickInterval, minorTickCount, customTicks) {
+    let minorInterval = minorTickInterval;
+    let minorCount = minorTickCount;
     if (!options.calculateMinors) {
       return ticks;
     }
@@ -269703,55 +270911,56 @@ function generator(options, getBusinessDelta, calculateTickInterval, calculateMi
     const {
       breaks
     } = ticks;
-    if (!minorTickInterval && minorTickCount) {
-      minorTickInterval = getMinorTickIntervalByCustomTicks([minorBusinessDelta / (minorTickCount + 1), minorBusinessDelta / (minorTickCount + 1) * 2]);
+    if (!minorInterval && minorCount) {
+      minorInterval = getMinorTickIntervalByCustomTicks([minorBusinessDelta / (minorCount + 1), minorBusinessDelta / (minorCount + 1) * 2]);
     } else {
-      minorTickCount = undefined;
+      minorCount = undefined;
     }
-    minorTickInterval = correctUserTickInterval(minorTickInterval, minorBusinessDelta, minorScreenDelta);
-    minorTickInterval = calculateMinorTickInterval(minorBusinessDelta, minorScreenDelta, minorTickInterval, options.minorAxisDivisionFactor);
-    ticks.minorTicks = filterTicks(ticks.minorTicks.concat(calculateMinorTicks(data.min, data.max, ticks.ticks, minorTickInterval, ticks.tickInterval, breaks, minorTickCount)), breaks);
-    ticks.minorTickInterval = minorTickInterval;
+    minorInterval = correctUserTickInterval(minorInterval, minorBusinessDelta, minorScreenDelta);
+    minorInterval = minorTickIntervalCalculator(minorBusinessDelta, minorScreenDelta, minorInterval, options.minorAxisDivisionFactor);
+    ticks.minorTicks = filterTicks(ticks.minorTicks.concat(minorTicksCalculator(data.min, data.max, ticks.ticks, minorInterval, ticks.tickInterval, breaks, minorCount)), breaks);
+    ticks.minorTickInterval = minorInterval;
     return ticks;
   }
   return function (data, screenDelta, tickInterval, forceTickInterval, customTicks, minorTickInterval, minorTickCount, breaks) {
-    customTicks = customTicks || {};
-    const businessDelta = getBusinessDelta(data, breaks);
-    let result = processCustomTicks(customTicks);
+    const customTicksOptions = customTicks || {};
+    const businessDelta = businessDeltaGetter(data, breaks);
+    let result = processCustomTicks(customTicksOptions);
     if (!isNaN(businessDelta)) {
-      if (businessDelta === 0 && !customTicks.majors) {
+      if (businessDelta === 0 && !customTicksOptions.majors) {
         result.ticks = [data.min];
       } else {
-        result = generateMajorTicks(result, data, businessDelta, screenDelta, tickInterval, forceTickInterval, customTicks, breaks || []);
+        result = generateMajorTicks(result, data, businessDelta, screenDelta, tickInterval, forceTickInterval, customTicksOptions, breaks || []);
         if (!options.skipTickGeneration && businessDelta > 0) {
-          result = generateMinorTicks(result, data, businessDelta, screenDelta, minorTickInterval, minorTickCount, customTicks);
+          result = generateMinorTicks(result, data, businessDelta, screenDelta, minorTickInterval, minorTickCount, customTicksOptions);
         }
       }
     }
     return result;
   };
 }
-function getBaseTick(breakValue, _ref, interval, getValue) {
+function getBaseTick(breakValue, _ref, interval, valueGetter) {
   let [tick, insideTick] = _ref;
-  if (!(0, _type.isDefined)(tick) || mathAbs(getValue(breakValue) - getValue(tick)) / interval > 0.25) {
-    if ((0, _type.isDefined)(insideTick) && mathAbs(getValue(insideTick) - getValue(tick)) / interval < 2) {
-      tick = insideTick;
-    } else if (!(0, _type.isDefined)(tick)) {
-      tick = breakValue;
+  let baseTick = tick;
+  if (!(0, _type.isDefined)(baseTick) || mathAbs(valueGetter(breakValue) - valueGetter(baseTick)) / interval > 0.25) {
+    if ((0, _type.isDefined)(insideTick) && mathAbs(valueGetter(insideTick) - valueGetter(baseTick)) / interval < 2) {
+      baseTick = insideTick;
+    } else if (!(0, _type.isDefined)(baseTick)) {
+      baseTick = breakValue;
     }
   }
-  return tick;
+  return baseTick;
 }
-function getScaleBreaksProcessor(convertTickInterval, getValue, addCorrection) {
+function getScaleBreaksProcessor(convertTickInterval, valueGetter, addCorrection) {
   return function (breaks, ticks, tickInterval) {
     const interval = convertTickInterval(tickInterval);
     const correction = interval * 0.5;
     return breaks.reduce((result, b) => {
       let breakTicks = ticks.filter(tick => tick <= b.from);
-      const from = addCorrection(getBaseTick(b.from, [].concat(breakTicks[breakTicks.length - 1], ticks[breakTicks.length]), interval, getValue), correction);
+      const from = addCorrection(getBaseTick(b.from, [].concat(breakTicks[breakTicks.length - 1], ticks[breakTicks.length]), interval, valueGetter), correction);
       breakTicks = ticks.filter(tick => tick >= b.to);
-      const to = addCorrection(getBaseTick(b.to, [].concat(breakTicks[0], ticks[ticks.length - breakTicks.length - 1]), interval, getValue), -correction);
-      if (getValue(to) - getValue(from) < interval && !b.gapSize) {
+      const to = addCorrection(getBaseTick(b.to, [].concat(breakTicks[0], ticks[ticks.length - breakTicks.length - 1]), interval, valueGetter), -correction);
+      if (valueGetter(to) - valueGetter(from) < interval && !b.gapSize) {
         return result;
       }
       if (b.gapSize) {
@@ -269771,7 +270980,7 @@ function numericGenerator(options) {
   const calculateTickIntervalByCustomTicks = getTickIntervalByCustomTicks(getValue, getValue);
   return generator(options, getBusinessDelta, calculateTickInterval, calculateMinorTickInterval, calculateTickIntervalByCustomTicks, calculateTickIntervalByCustomTicks, getValue, calculateTicks(addInterval, correctMinValueByEndOnTick(floor, ceil, resolveEndOnTick, options.endOnTick), adjustInterval, resolveEndOnTick), calculateMinorTicks(getValue, addInterval, floor, addInterval, getValue), getScaleBreaksProcessor(getValue, getValue, (value, correction) => value + correction));
 }
-const correctValueByIntervalLog = (post, getRound, getValue) => (value, interval) => (0, _math.sign)(value) * (0, _math.adjust)(post(getRound(value)((0, _math.adjust)(getValue(value) / interval)) * interval));
+const correctValueByIntervalLog = (post, getRound, valueGetter) => (value, interval) => (0, _math.sign)(value) * (0, _math.adjust)(post(getRound(value)((0, _math.adjust)(valueGetter(value) / interval)) * interval));
 function logarithmicGenerator(options) {
   const base = options.logBase;
   const raise = raiseTo(base, options.allowNegatives, options.linearThreshold);
@@ -269787,6 +270996,7 @@ function logarithmicGenerator(options) {
 }
 function dateGenerator(options) {
   function floor(value, interval) {
+    let flooredValue = value;
     const floorNumber = correctValueByInterval(getValue, mathFloor, getValue);
     let intervalObject = (0, _type.isString)(interval) ? _date.dateUtils.getDateIntervalByString(interval.toLowerCase()) : interval;
     const divider = dateToMilliseconds(interval);
@@ -269795,25 +271005,25 @@ function dateGenerator(options) {
     }
     const correctDateWithUnitBeginning = v => _date.dateUtils.correctDateWithUnitBeginning(v, intervalObject, null, options.firstDayOfWeek);
     const floorAtStartDate = v => new Date(mathFloor((v.getTime() - v.getTimezoneOffset() * MINUTE) / divider) * divider + v.getTimezoneOffset() * MINUTE);
-    value = correctDateWithUnitBeginning(value);
+    flooredValue = correctDateWithUnitBeginning(flooredValue);
     if ('years' in intervalObject) {
-      value.setFullYear(floorNumber(value.getFullYear(), intervalObject.years));
+      flooredValue.setFullYear(floorNumber(flooredValue.getFullYear(), intervalObject.years));
     } else if ('quarters' in intervalObject) {
-      value = correctDateWithUnitBeginning(floorAtStartDate(value));
+      flooredValue = correctDateWithUnitBeginning(floorAtStartDate(flooredValue));
     } else if ('months' in intervalObject) {
-      value.setMonth(floorNumber(value.getMonth(), intervalObject.months));
+      flooredValue.setMonth(floorNumber(flooredValue.getMonth(), intervalObject.months));
     } else if ('weeks' in intervalObject || 'days' in intervalObject) {
-      value = correctDateWithUnitBeginning(floorAtStartDate(value));
+      flooredValue = correctDateWithUnitBeginning(floorAtStartDate(flooredValue));
     } else if ('hours' in intervalObject) {
-      value.setHours(floorNumber(value.getHours(), intervalObject.hours));
+      flooredValue.setHours(floorNumber(flooredValue.getHours(), intervalObject.hours));
     } else if ('minutes' in intervalObject) {
-      value.setMinutes(floorNumber(value.getMinutes(), intervalObject.minutes));
+      flooredValue.setMinutes(floorNumber(flooredValue.getMinutes(), intervalObject.minutes));
     } else if ('seconds' in intervalObject) {
-      value.setSeconds(floorNumber(value.getSeconds(), intervalObject.seconds));
+      flooredValue.setSeconds(floorNumber(flooredValue.getSeconds(), intervalObject.seconds));
     } else if ('milliseconds' in intervalObject) {
-      value = floorAtStartDate(value);
+      flooredValue = floorAtStartDate(flooredValue);
     }
-    return value;
+    return flooredValue;
   }
   function ceil(value, interval) {
     let newValue = floor(value, interval);
@@ -269866,17 +271076,9 @@ var _range = __webpack_require__(8315);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable max-depth */
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const {
@@ -269904,22 +271106,23 @@ const TICKS_CORRECTIONS = {
   center: -0.5
 };
 function prepareDatesDifferences(datesDifferences, tickInterval) {
+  let datesInterval = tickInterval;
   let dateUnitInterval;
   let i;
-  if (tickInterval === 'week') {
-    tickInterval = 'day';
+  if (datesInterval === 'week') {
+    datesInterval = 'day';
   }
-  if (tickInterval === 'quarter') {
-    tickInterval = 'month';
+  if (datesInterval === 'quarter') {
+    datesInterval = 'month';
   }
-  if (datesDifferences[tickInterval]) {
+  if (datesDifferences[datesInterval]) {
     for (i = 0; i < _date.dateUtils.dateUnitIntervals.length; i += 1) {
       dateUnitInterval = _date.dateUtils.dateUnitIntervals[i];
       if (datesDifferences[dateUnitInterval]) {
         datesDifferences[dateUnitInterval] = false;
         datesDifferences.count -= 1;
       }
-      if (dateUnitInterval === tickInterval) {
+      if (dateUnitInterval === datesInterval) {
         break;
       }
     }
@@ -269931,9 +271134,9 @@ function sortingBreaks(breaks) {
 function getMarkerDates(min, max, markerInterval) {
   const origMin = min;
   let dates;
-  min = correctDateWithUnitBeginning(min, markerInterval);
-  max = correctDateWithUnitBeginning(max, markerInterval);
-  dates = _date.dateUtils.getSequenceByInterval(min, max, markerInterval);
+  const startDate = correctDateWithUnitBeginning(min, markerInterval);
+  const endDate = correctDateWithUnitBeginning(max, markerInterval);
+  dates = _date.dateUtils.getSequenceByInterval(startDate, endDate, markerInterval);
   if (dates.length && origMin > dates[0]) {
     dates = dates.slice(1);
   }
@@ -269979,9 +271182,10 @@ function getMaxSide(act, boxes) {
   return boxes.reduce((prevValue, box) => _max(prevValue, act(box)), 0);
 }
 function getDistanceByAngle(bBox, rotationAngle) {
-  rotationAngle = _math.abs(rotationAngle);
-  rotationAngle = rotationAngle % 180 >= 90 ? 90 - rotationAngle % 90 : rotationAngle % 90;
-  const a = rotationAngle * (_math.PI / 180);
+  let angle = rotationAngle;
+  angle = _math.abs(angle);
+  angle = angle % 180 >= 90 ? 90 - angle % 90 : angle % 90;
+  const a = angle * (_math.PI / 180);
   if (a >= _math.atan(bBox.height / bBox.width)) {
     return bBox.height / _math.abs(_math.sin(a));
   }
@@ -270053,9 +271257,9 @@ function generateAutoBreaks(_ref, series, _ref2) {
   const getRange = type === 'logarithmic' ? (min, max) => (0, _utils.getLog)(max / min, logarithmBase) : (min, max) => max - min;
   let visibleRange = getRange(minVisible, maxVisible);
   const points = series.reduce((result, s) => {
-    const points = s.getPointsInViewPort();
-    result[0] = result[0].concat(points[0]);
-    result[1] = result[1].concat(points[1]);
+    const seriesPoints = s.getPointsInViewPort();
+    result[0] = result[0].concat(seriesPoints[0]);
+    result[1] = result[1].concat(seriesPoints[1]);
     return result;
   }, [[], []]);
   const sortedAllPoints = points[0].concat(points[1]).sort((a, b) => b - a);
@@ -270090,6 +271294,38 @@ function generateAutoBreaks(_ref, series, _ref2) {
   }
   sortingBreaks(breaks);
   return breaks;
+}
+function getPoints(positionFrom, breakStart, positionTo, offset, isWaved) {
+  let start = breakStart;
+  if (!isWaved) {
+    return [positionFrom, start + offset, positionTo, start + offset];
+  }
+  start += offset;
+  let currentPosition;
+  const topPoint = start + WAVED_LINE_TOP;
+  const centerPoint = start + WAVED_LINE_CENTER;
+  const bottomPoint = start + WAVED_LINE_BOTTOM;
+  const points = [[positionFrom, centerPoint]];
+  for (currentPosition = positionFrom; currentPosition < positionTo + WAVED_LINE_LENGTH; currentPosition += WAVED_LINE_LENGTH) {
+    points.push([currentPosition + 6, topPoint, currentPosition + 6, topPoint, currentPosition + 12, centerPoint, currentPosition + 18, bottomPoint, currentPosition + 18, bottomPoint, currentPosition + 24, centerPoint]);
+  }
+  return [].concat.apply([], points);
+}
+function getLineDrawer(renderer, root, rotatePoints, positionFrom, breakStart, positionTo, isWaved) {
+  const elementType = isWaved ? 'bezier' : 'line';
+  const group = renderer.g().append(root);
+  return function (offset, attr) {
+    renderer.path(rotatePoints(getPoints(positionFrom, breakStart, positionTo, offset, isWaved)), elementType).attr(attr).append(group);
+  };
+}
+function rotateLine(lineCoords) {
+  const points = [];
+  let i;
+  for (i = 0; i < lineCoords.length; i += 2) {
+    points.push(lineCoords[i + 1]);
+    points.push(lineCoords[i]);
+  }
+  return points;
 }
 var _default = exports["default"] = {
   linear: {
@@ -270141,14 +271377,13 @@ var _default = exports["default"] = {
       return this._translator.translate(value, offset);
     },
     _initAxisPositions() {
-      const that = this;
-      if (that.customPositionIsAvailable()) {
-        that._customBoundaryPosition = that.getCustomBoundaryPosition();
+      if (this.customPositionIsAvailable()) {
+        this._customBoundaryPosition = this.getCustomBoundaryPosition();
       }
-      if (!that.customPositionIsAvailable() || that.customPositionIsBoundary()) {
-        that._axisPosition = that.getPredefinedPosition(that.getResolvedBoundaryPosition());
+      if (!this.customPositionIsAvailable() || this.customPositionIsBoundary()) {
+        this._axisPosition = this.getPredefinedPosition(this.getResolvedBoundaryPosition());
       } else {
-        that._axisPosition = that.getCustomPosition();
+        this._axisPosition = this.getCustomPosition();
       }
     },
     _getTickMarkPoints(coords, length, tickOptions) {
@@ -270174,19 +271409,29 @@ var _default = exports["default"] = {
         width
       } = this._options;
       const position = this.getResolvedBoundaryPosition();
-      return length % 2 === 1 ? width % 2 === 0 && (position === LEFT || position === TOP) || width % 2 === 1 && (position === RIGHT || position === BOTTOM) && !this.hasNonBoundaryPosition() ? Math.floor(-length / 2) : -Math.floor(length / 2) : -length / 2 + (width % 2 === 0 ? 0 : position === BOTTOM || position === RIGHT ? -1 : 1);
+      if (length % 2 === 1) {
+        return width % 2 === 0 && (position === LEFT || position === TOP) || width % 2 === 1 && (position === RIGHT || position === BOTTOM) && !this.hasNonBoundaryPosition() ? Math.floor(-length / 2) : -Math.floor(length / 2);
+      }
+      const oddWidthShift = position === BOTTOM || position === RIGHT ? -1 : 1;
+      return -length / 2 + (width % 2 === 0 ? 0 : oddWidthShift);
     },
     _getTitleCoords() {
-      const that = this;
-      const horizontal = that._isHorizontal;
-      let x = that._axisPosition;
-      let y = that._axisPosition;
-      const align = that._options.title.alignment;
-      const canvas = that._getCanvasStartEnd();
-      const fromStartToEnd = horizontal || that._options.position === LEFT;
+      const horizontal = this._isHorizontal;
+      let x = this._axisPosition;
+      let y = this._axisPosition;
+      const align = this._options.title.alignment;
+      const canvas = this._getCanvasStartEnd();
+      const fromStartToEnd = horizontal || this._options.position === LEFT;
       const canvasStart = fromStartToEnd ? canvas.start : canvas.end;
       const canvasEnd = fromStartToEnd ? canvas.end : canvas.start;
-      const coord = align === LEFT ? canvasStart : align === RIGHT ? canvasEnd : canvas.start + (canvas.end - canvas.start) / 2;
+      let coord;
+      if (align === LEFT) {
+        coord = canvasStart;
+      } else if (align === RIGHT) {
+        coord = canvasEnd;
+      } else {
+        coord = canvas.start + (canvas.end - canvas.start) / 2;
+      }
       if (horizontal) {
         x = coord;
       } else {
@@ -270206,18 +271451,20 @@ var _default = exports["default"] = {
         class: titleOptions.cssClass
       };
       if (!titleOptions.text || !group) {
-        return;
+        return undefined;
       }
-      coords = coords || this._getTitleCoords();
+      const titleCoords = coords || this._getTitleCoords();
       if (!this._isHorizontal) {
         attrs.rotate = options.position === LEFT ? 270 : 90;
       }
-      const text = this._renderer.text(titleOptions.text, coords.x, coords.y).css((0, _utils.patchFontOptions)(titleOptions.font)).attr(attrs).append(group);
+      const text = this._renderer.text(titleOptions.text, titleCoords.x, titleCoords.y).css((0, _utils.patchFontOptions)(titleOptions.font)).attr(attrs).append(group);
       this._checkTitleOverflow(text);
       return text;
     },
     _updateTitleCoords() {
-      this._title && this._title.element.attr(this._getTitleCoords());
+      if (this._title) {
+        this._title.element.attr(this._getTitleCoords());
+      }
     },
     _drawTitle() {
       const title = this._drawTitleText(this._axisTitleGroup);
@@ -270236,29 +271483,28 @@ var _default = exports["default"] = {
       }
     },
     _drawDateMarker(date, options, range) {
-      const that = this;
-      const markerOptions = that._options.marker;
+      const markerOptions = this._options.marker;
       const {
         invert
-      } = that._translator.getBusinessRange();
+      } = this._translator.getBusinessRange();
       const textIndent = markerOptions.width + markerOptions.textLeftIndent;
       let pathElement;
-      if (options.x === null) return;
+      if (options.x === null) return undefined;
       if (!options.withoutStick) {
-        pathElement = that._renderer.path([options.x, options.y, options.x, options.y + markerOptions.separatorHeight], 'line').attr({
+        pathElement = this._renderer.path([options.x, options.y, options.x, options.y + markerOptions.separatorHeight], 'line').attr({
           'stroke-width': markerOptions.width,
           stroke: markerOptions.color,
           'stroke-opacity': markerOptions.opacity,
           sharp: 'h'
-        }).append(that._axisElementsGroup);
+        }).append(this._axisElementsGroup);
       }
-      const text = String(that.formatLabel(date, options.labelOptions, range));
+      const text = String(this.formatLabel(date, options.labelOptions, range));
       return {
         date,
         x: options.x,
         y: options.y,
         cropped: options.withoutStick,
-        label: that._renderer.text(text, options.x, options.y).css((0, _utils.patchFontOptions)(markerOptions.label.font)).append(that._axisElementsGroup),
+        label: this._renderer.text(text, options.x, options.y).css((0, _utils.patchFontOptions)(markerOptions.label.font)).append(this._axisElementsGroup),
         line: pathElement,
         getContentContainer() {
           return this.label;
@@ -270286,53 +271532,53 @@ var _default = exports["default"] = {
       };
     },
     _drawDateMarkers() {
-      const that = this;
-      const options = that._options;
-      const translator = that._translator;
-      const viewport = that._getViewportRange();
+      const options = this._options;
+      const translator = this._translator;
+      const viewport = this._getViewportRange();
       const minBound = viewport.minVisible;
       let dateMarkers = [];
       let dateMarker;
-      function draw(markerDate, format, withoutStick) {
-        return that._drawDateMarker(markerDate, {
-          x: translator.translate(markerDate),
-          y: markersAreaTop,
-          labelOptions: that._getLabelFormatOptions(format),
-          withoutStick
-        }, viewport);
-      }
-      if (viewport.isEmpty() || !options.marker.visible || options.argumentType !== 'datetime' || options.type === 'discrete' || that._majorTicks.length <= 1) {
+      if (viewport.isEmpty() || !options.marker.visible || options.argumentType !== 'datetime' || options.type === 'discrete' || this._majorTicks.length <= 1) {
         return [];
       }
-      const markersAreaTop = that._axisPosition + options.marker.topIndent;
+      const markersAreaTop = this._axisPosition + options.marker.topIndent;
+      const draw = (markerDate, format, withoutStick) => this._drawDateMarker(markerDate, {
+        x: translator.translate(markerDate),
+        y: markersAreaTop,
+        labelOptions: this._getLabelFormatOptions(format),
+        withoutStick
+      }, viewport);
       const tickInterval = _date.dateUtils.getDateUnitInterval(this._tickInterval);
       const markerInterval = getMarkerInterval(tickInterval);
       const markerDates = getMarkerDates(minBound, viewport.maxVisible, markerInterval);
       if (markerDates.length > 1 || markerDates.length === 1 && minBound < markerDates[0]) {
         dateMarkers = markerDates.reduce((markers, curDate, i, dates) => {
           const marker = draw(curDate, getMarkerFormat(curDate, dates[i - 1] || minBound < curDate && minBound, tickInterval, markerInterval));
-          marker && markers.push(marker);
+          if (marker) {
+            markers.push(marker);
+          }
           return markers;
         }, []);
         if (minBound < markerDates[0]) {
           dateMarker = draw(minBound, getMarkerFormat(minBound, markerDates[0], tickInterval, markerInterval), true);
-          dateMarker && dateMarkers.unshift(dateMarker);
+          if (dateMarker) {
+            dateMarkers.unshift(dateMarker);
+          }
         }
       }
       return dateMarkers;
     },
     _adjustDateMarkers(offset) {
-      offset = offset || 0;
-      const that = this;
+      const markersOffset = offset || 0;
       const markerOptions = this._options.marker;
       const textIndent = markerOptions.width + markerOptions.textLeftIndent;
       const {
         invert
       } = this._translator.getBusinessRange();
-      const canvas = that._getCanvasStartEnd();
+      const canvas = this._getCanvasStartEnd();
       const dateMarkers = this._dateMarkers;
       if (!dateMarkers.length) {
-        return offset;
+        return markersOffset;
       }
       if (dateMarkers[0].cropped) {
         if (!this._checkMarkersPosition(invert, dateMarkers[1], dateMarkers[0])) {
@@ -270346,7 +271592,7 @@ var _default = exports["default"] = {
         }
         if (invert ? marker.getEnd() < canvas.end : marker.getEnd() > canvas.end) {
           marker.hideLabel();
-        } else if (that._checkMarkersPosition(invert, marker, prevDateMarker)) {
+        } else if (this._checkMarkersPosition(invert, marker, prevDateMarker)) {
           prevDateMarker = marker;
         } else {
           marker.hide();
@@ -270360,17 +271606,17 @@ var _default = exports["default"] = {
           const dy = marker.y + markerOptions.textTopIndent - labelBBox.y;
           marker.label.attr({
             translateX: invert ? marker.x - textIndent - labelBBox.x - labelBBox.width : marker.x + textIndent - labelBBox.x,
-            translateY: dy + offset
+            translateY: dy + markersOffset
           });
         }
         if (marker.line) {
           marker.line.attr({
-            translateY: offset
+            translateY: markersOffset
           });
         }
       });
-      that._initializeMarkersTrackers(offset);
-      return offset + markerOptions.topIndent + markerOptions.separatorHeight;
+      this._initializeMarkersTrackers(markersOffset);
+      return markersOffset + markerOptions.topIndent + markerOptions.separatorHeight;
     },
     _checkMarkersPosition(invert, dateMarker, prevDateMarker) {
       if (prevDateMarker === undefined) {
@@ -270379,15 +271625,14 @@ var _default = exports["default"] = {
       return invert ? dateMarker.x < prevDateMarker.getEnd() : dateMarker.x > prevDateMarker.getEnd();
     },
     _initializeMarkersTrackers(offset) {
-      const that = this;
       const {
         separatorHeight
-      } = that._options.marker;
-      const renderer = that._renderer;
+      } = this._options.marker;
+      const renderer = this._renderer;
       const businessRange = this._translator.getBusinessRange();
-      const canvas = that._getCanvasStartEnd();
-      const group = that._axisElementsGroup;
-      that._markerTrackers = this._dateMarkers.filter(marker => !marker.hidden).map((marker, i, markers) => {
+      const canvas = this._getCanvasStartEnd();
+      const group = this._axisElementsGroup;
+      this._markerTrackers = this._dateMarkers.filter(marker => !marker.hidden).map((marker, i, markers) => {
         const nextMarker = markers[i + 1] || {
           x: canvas.end,
           date: businessRange.max
@@ -270413,20 +271658,19 @@ var _default = exports["default"] = {
       });
     },
     _getLabelFormatOptions(formatString) {
-      const that = this;
-      let markerLabelOptions = that._markerLabelOptions;
+      let markerLabelOptions = this._markerLabelOptions;
       if (!markerLabelOptions) {
-        that._markerLabelOptions = markerLabelOptions = (0, _extend.extend)(true, {}, that._options.marker.label);
+        markerLabelOptions = (0, _extend.extend)(true, {}, this._options.marker.label);
+        this._markerLabelOptions = markerLabelOptions;
       }
-      if (!(0, _type.isDefined)(that._options.marker.label.format)) {
+      if (!(0, _type.isDefined)(this._options.marker.label.format)) {
         markerLabelOptions.format = formatString;
       }
       return markerLabelOptions;
     },
     _adjustConstantLineLabels(constantLines) {
-      const that = this;
-      const axisPosition = that._options.position;
-      const canvas = that.getCanvas();
+      const axisPosition = this._options.position;
+      const canvas = this.getCanvas();
       const canvasLeft = canvas.left;
       const canvasRight = canvas.width - canvas.right;
       const canvasTop = canvas.top;
@@ -270435,7 +271679,7 @@ var _default = exports["default"] = {
       const horizontalCenter = canvasLeft + (canvasRight - canvasLeft) / 2;
       let maxLabel = 0;
       constantLines.forEach(item => {
-        const isHorizontal = that._isHorizontal;
+        const isHorizontal = this._isHorizontal;
         const linesOptions = item.options;
         const {
           paddingTopBottom,
@@ -270519,11 +271763,10 @@ var _default = exports["default"] = {
       return maxLabel;
     },
     _drawConstantLinesForEstimating(constantLines) {
-      const that = this;
       const renderer = this._renderer;
       const group = renderer.g();
       constantLines.forEach(options => {
-        that._drawConstantLineLabelText(options.label.text, 0, 0, options.label, group).attr({
+        this._drawConstantLineLabelText(options.label.text, 0, 0, options.label, group).attr({
           align: 'center'
         });
       });
@@ -270551,24 +271794,23 @@ var _default = exports["default"] = {
         position,
         placeholderSize
       } = this._options;
-      const that = this;
-      const range = that._getViewportRange();
+      const range = this._getViewportRange();
       const ticksData = this._createTicksAndLabelFormat(range);
       const {
         ticks,
         tickInterval
       } = ticksData;
       const options = this._options;
-      const constantLineOptions = that._outsideConstantLines.filter(l => l.labelOptions.visible).map(l => l.options);
-      const rootElement = that._renderer.root;
+      const constantLineOptions = this._outsideConstantLines.filter(l => l.labelOptions.visible).map(l => l.options);
+      const rootElement = this._renderer.root;
       const labelIsVisible = options.label.visible && !range.isEmpty() && ticks.length;
-      const labelValue = labelIsVisible && that.formatLabel(ticks[ticks.length - 1], options.label, undefined, undefined, tickInterval, ticks);
-      const labelElement = labelIsVisible && that._renderer.text(labelValue, 0, 0).css(that._textFontStyles).attr(that._textOptions).append(rootElement);
-      const titleElement = that._drawTitleText(rootElement, {
+      const labelValue = labelIsVisible && this.formatLabel(ticks[ticks.length - 1], options.label, undefined, undefined, tickInterval, ticks);
+      const labelElement = labelIsVisible && this._renderer.text(labelValue, 0, 0).css(this._textFontStyles).attr(this._textOptions).append(rootElement);
+      const titleElement = this._drawTitleText(rootElement, {
         x: 0,
         y: 0
       });
-      const constantLinesLabelsElement = that._drawConstantLinesForEstimating(constantLineOptions);
+      const constantLinesLabelsElement = this._drawConstantLinesForEstimating(constantLineOptions);
       const labelBox = !options.label.template && labelElement && labelElement.getBBox() || {
         x: 0,
         y: 0,
@@ -270583,7 +271825,7 @@ var _default = exports["default"] = {
       };
       const constantLinesBox = constantLinesLabelsElement.getBBox();
       const titleHeight = titleBox.height ? titleBox.height + options.title.margin : 0;
-      const labelHeight = that._estimateLabelHeight(labelBox, options.label);
+      const labelHeight = this._estimateLabelHeight(labelBox, options.label);
       const constantLinesHeight = constantLinesBox.height ? constantLinesBox.height + getMaxConstantLinePadding(constantLineOptions) : 0;
       const height = labelHeight + titleHeight;
       const margins = {
@@ -270595,9 +271837,15 @@ var _default = exports["default"] = {
       if (placeholderSize) {
         margins[position] = placeholderSize;
       }
-      labelElement && labelElement.remove();
-      titleElement && titleElement.remove();
-      constantLinesLabelsElement && constantLinesLabelsElement.remove();
+      if (labelElement) {
+        labelElement.remove();
+      }
+      if (titleElement) {
+        titleElement.remove();
+      }
+      if (constantLinesLabelsElement) {
+        constantLinesLabelsElement.remove();
+      }
       return margins;
     },
     _checkAlignmentConstantLineLabels(labelOptions) {
@@ -270611,7 +271859,9 @@ var _default = exports["default"] = {
           verticalAlignment = verticalAlignment === BOTTOM ? BOTTOM : TOP;
           horizontalAlignment = CENTER;
         } else {
-          verticalAlignment = verticalAlignment === CENTER ? CENTER : verticalAlignment === BOTTOM ? BOTTOM : TOP;
+          if (verticalAlignment !== CENTER && verticalAlignment !== BOTTOM) {
+            verticalAlignment = TOP;
+          }
           horizontalAlignment = horizontalAlignment === LEFT ? LEFT : RIGHT;
         }
       } else if (position === 'outside') {
@@ -270619,19 +271869,20 @@ var _default = exports["default"] = {
         horizontalAlignment = horizontalAlignment === LEFT ? LEFT : RIGHT;
       } else {
         verticalAlignment = verticalAlignment === BOTTOM ? BOTTOM : TOP;
-        horizontalAlignment = horizontalAlignment === RIGHT ? RIGHT : horizontalAlignment === CENTER ? CENTER : LEFT;
+        if (horizontalAlignment !== RIGHT && horizontalAlignment !== CENTER) {
+          horizontalAlignment = LEFT;
+        }
       }
       labelOptions.verticalAlignment = verticalAlignment;
       labelOptions.horizontalAlignment = horizontalAlignment;
     },
     _getConstantLineLabelsCoords(value, lineLabelOptions) {
-      const that = this;
       let x = value;
       let y = value;
-      if (that._isHorizontal) {
-        y = that._orthogonalPositions[lineLabelOptions.verticalAlignment === 'top' ? 'start' : 'end'];
+      if (this._isHorizontal) {
+        y = this._orthogonalPositions[lineLabelOptions.verticalAlignment === 'top' ? 'start' : 'end'];
       } else {
-        x = that._orthogonalPositions[lineLabelOptions.horizontalAlignment === 'right' ? 'end' : 'start'];
+        x = this._orthogonalPositions[lineLabelOptions.horizontalAlignment === 'right' ? 'end' : 'start'];
       }
       return {
         x,
@@ -270676,19 +271927,18 @@ var _default = exports["default"] = {
       };
     },
     _adjustTitle(offset) {
-      offset = offset || 0;
+      const titleOffset = offset || 0;
       if (!this._title) {
         return;
       }
-      const that = this;
-      const options = that._options;
+      const options = this._options;
       const {
         position
       } = options;
       const {
         margin
       } = options.title;
-      const title = that._title;
+      const title = this._title;
       const boxTitle = title.bBox;
       const {
         x,
@@ -270696,11 +271946,11 @@ var _default = exports["default"] = {
         width,
         height
       } = boxTitle;
-      const axisPosition = that._axisPosition;
-      const loCoord = axisPosition - margin - offset;
-      const hiCoord = axisPosition + margin + offset;
+      const axisPosition = this._axisPosition;
+      const loCoord = axisPosition - margin - titleOffset;
+      const hiCoord = axisPosition + margin + titleOffset;
       const params = {};
-      if (that._isHorizontal) {
+      if (this._isHorizontal) {
         if (position === TOP) {
           params.translateY = loCoord - (y + height);
         } else {
@@ -270732,7 +271982,9 @@ var _default = exports["default"] = {
         this._wrapped = titleOptions.wordWrap && titleOptions.wordWrap !== 'none';
       } else {
         const moreThanOriginalSize = title.originalSize && canvasLength > (this._isHorizontal ? title.originalSize.width : title.originalSize.height);
-        !this._wrapped && moreThanOriginalSize && title.element.restoreText();
+        if (!this._wrapped && moreThanOriginalSize) {
+          title.element.restoreText();
+        }
       }
     },
     coordsIn(x, y) {
@@ -270755,27 +272007,29 @@ var _default = exports["default"] = {
       max: true
     },
     adjust() {
-      const that = this;
-      const seriesData = that._seriesData;
-      const viewport = that._series.filter(s => s.isVisible()).reduce((range, s) => {
+      const seriesData = this._seriesData;
+      const viewport = this._series.filter(s => s.isVisible()).reduce((range, s) => {
+        let axisRange = range;
         const seriesRange = s.getViewport();
-        range.min = (0, _type.isDefined)(seriesRange.min) ? range.min < seriesRange.min ? range.min : seriesRange.min : range.min;
-        range.max = (0, _type.isDefined)(seriesRange.max) ? range.max > seriesRange.max ? range.max : seriesRange.max : range.max;
+        const minWithSeries = axisRange.min < seriesRange.min ? axisRange.min : seriesRange.min;
+        axisRange.min = (0, _type.isDefined)(seriesRange.min) ? minWithSeries : axisRange.min;
+        const maxWithSeries = axisRange.max > seriesRange.max ? axisRange.max : seriesRange.max;
+        axisRange.max = (0, _type.isDefined)(seriesRange.max) ? maxWithSeries : axisRange.max;
         if (s.showZero) {
-          range = new _range.Range(range);
-          range.correctValueZeroLevel();
+          axisRange = new _range.Range(axisRange);
+          axisRange.correctValueZeroLevel();
         }
-        return range;
+        return axisRange;
       }, {});
       if ((0, _type.isDefined)(viewport.min) && (0, _type.isDefined)(viewport.max)) {
         seriesData.minVisible = viewport.min;
         seriesData.maxVisible = viewport.max;
       }
-      seriesData.userBreaks = that._getScaleBreaks(that._options, {
+      seriesData.userBreaks = this._getScaleBreaks(this._options, {
         minVisible: seriesData.minVisible,
         maxVisible: seriesData.maxVisible
-      }, that._series, that.isArgumentAxis);
-      that._translator.updateBusinessRange(that._getViewportRange());
+      }, this._series, this.isArgumentAxis);
+      this._translator.updateBusinessRange(this._getViewportRange());
     },
     hasWrap() {
       return this._wrapped;
@@ -270787,9 +272041,8 @@ var _default = exports["default"] = {
       return !this._options.valueMarginsEnabled;
     },
     _getStripLabelCoords(from, to, stripLabelOptions) {
-      const that = this;
-      const orthogonalPositions = that._orthogonalPositions;
-      const isHorizontal = that._isHorizontal;
+      const orthogonalPositions = this._orthogonalPositions;
+      const isHorizontal = this._isHorizontal;
       const {
         horizontalAlignment,
         verticalAlignment
@@ -270895,10 +272148,9 @@ var _default = exports["default"] = {
       }, []);
     },
     _getScaleBreaks(axisOptions, viewport, series, isArgumentAxis) {
-      const that = this;
       let breaks = (axisOptions.breaks || []).map(b => ({
-        from: that.parser(b.startValue),
-        to: that.parser(b.endValue)
+        from: this.parser(b.startValue),
+        to: this.parser(b.endValue)
       }));
       if (axisOptions.type !== 'discrete' && axisOptions.dataType === 'datetime' && axisOptions.workdaysOnly) {
         breaks = breaks.concat((0, _datetime_breaks.generateDateBreaks)(viewport.minVisible, viewport.maxVisible, axisOptions.workWeek, axisOptions.singleWorkdays, axisOptions.holidays));
@@ -270909,47 +272161,45 @@ var _default = exports["default"] = {
       return sortingBreaks(breaks);
     },
     _drawBreak(translatedEnd, positionFrom, positionTo, width, options, group) {
-      const that = this;
-      const breakStart = translatedEnd - (!that._translator.isInverted() ? width + 1 : 0);
+      const breakStart = translatedEnd - (!this._translator.isInverted() ? width + 1 : 0);
+      const sharpDirection = options.isHorizontal ? 'h' : 'v';
       const attr = {
         'stroke-width': 1,
         stroke: options.borderColor,
-        sharp: !options.isWaved ? options.isHorizontal ? 'h' : 'v' : undefined
+        sharp: !options.isWaved ? sharpDirection : undefined
       };
       const spaceAttr = {
         stroke: options.color,
         'stroke-width': width
       };
-      const getPoints = that._isHorizontal ? rotateLine : function (p) {
+      const getLinePoints = this._isHorizontal ? rotateLine : function (p) {
         return p;
       };
-      const drawer = getLineDrawer(that._renderer, group, getPoints, positionFrom, breakStart, positionTo, options.isWaved);
+      const drawer = getLineDrawer(this._renderer, group, getLinePoints, positionFrom, breakStart, positionTo, options.isWaved);
       drawer(width / 2, spaceAttr);
       drawer(0, attr);
       drawer(width, attr);
     },
     _createBreakClipRect(from, to) {
-      const that = this;
-      const canvas = that._canvas;
+      const canvas = this._canvas;
       const clipWidth = to - from;
       let clipRect;
-      if (that._isHorizontal) {
-        clipRect = that._renderer.clipRect(canvas.left, from, canvas.width, clipWidth);
+      if (this._isHorizontal) {
+        clipRect = this._renderer.clipRect(canvas.left, from, canvas.width, clipWidth);
       } else {
-        clipRect = that._renderer.clipRect(from, canvas.top, clipWidth, canvas.height);
+        clipRect = this._renderer.clipRect(from, canvas.top, clipWidth, canvas.height);
       }
-      that._breaksElements = that._breaksElements || [];
-      that._breaksElements.push(clipRect);
+      this._breaksElements = this._breaksElements || [];
+      this._breaksElements.push(clipRect);
       return clipRect.id;
     },
     _createBreaksGroup(clipFrom, clipTo) {
-      const that = this;
-      const group = that._renderer.g().attr({
-        class: `${that._axisCssPrefix}breaks`,
-        'clip-path': that._createBreakClipRect(clipFrom, clipTo)
-      }).append(that._scaleBreaksGroup);
-      that._breaksElements = that._breaksElements || [];
-      that._breaksElements.push(group);
+      const group = this._renderer.g().attr({
+        class: `${this._axisCssPrefix}breaks`,
+        'clip-path': this._createBreakClipRect(clipFrom, clipTo)
+      }).append(this._scaleBreaksGroup);
+      this._breaksElements = this._breaksElements || [];
+      this._breaksElements.push(group);
       return group;
     },
     _disposeBreaksGroup() {
@@ -270959,60 +272209,58 @@ var _default = exports["default"] = {
       this._breaksElements = null;
     },
     drawScaleBreaks(customCanvas) {
-      const that = this;
-      const options = that._options;
+      const options = this._options;
       const {
         breakStyle,
         position
       } = options;
       let positionFrom;
       let positionTo;
-      const breaks = that._translator.getBusinessRange().breaks || [];
+      const breaks = this._translator.getBusinessRange().breaks || [];
       let additionGroup;
       let additionBreakFrom;
       let additionBreakTo;
-      that._disposeBreaksGroup();
+      this._disposeBreaksGroup();
       if (!(breaks && breaks.length)) {
         return;
       }
       const breakOptions = {
-        color: that._options.containerColor,
+        color: this._options.containerColor,
         borderColor: breakStyle.color,
-        isHorizontal: that._isHorizontal,
+        isHorizontal: this._isHorizontal,
         isWaved: breakStyle.line.toLowerCase() !== 'straight'
       };
       if (customCanvas) {
         positionFrom = customCanvas.start;
         positionTo = customCanvas.end;
       } else {
-        positionFrom = that._orthogonalPositions.start - (options.visible && !that._axisShift && (position === LEFT || position === TOP) ? SCALE_BREAK_OFFSET : 0);
-        positionTo = that._orthogonalPositions.end + (options.visible && (position === RIGHT || position === BOTTOM) ? SCALE_BREAK_OFFSET : 0);
+        positionFrom = this._orthogonalPositions.start - (options.visible && !this._axisShift && (position === LEFT || position === TOP) ? SCALE_BREAK_OFFSET : 0);
+        positionTo = this._orthogonalPositions.end + (options.visible && (position === RIGHT || position === BOTTOM) ? SCALE_BREAK_OFFSET : 0);
       }
-      const mainGroup = that._createBreaksGroup(positionFrom, positionTo);
-      if (that._axisShift && options.visible) {
-        additionBreakFrom = that._axisPosition - that._axisShift - SCALE_BREAK_OFFSET;
+      const mainGroup = this._createBreaksGroup(positionFrom, positionTo);
+      if (this._axisShift && options.visible) {
+        additionBreakFrom = this._axisPosition - this._axisShift - SCALE_BREAK_OFFSET;
         additionBreakTo = additionBreakFrom + SCALE_BREAK_OFFSET * 2;
-        additionGroup = that._createBreaksGroup(additionBreakFrom, additionBreakTo);
+        additionGroup = this._createBreaksGroup(additionBreakFrom, additionBreakTo);
       }
       breaks.forEach(br => {
         if (!br.gapSize) {
-          const breakCoord = that._getTranslatedCoord(br.to);
-          that._drawBreak(breakCoord, positionFrom, positionTo, breakStyle.width, breakOptions, mainGroup);
-          if (that._axisShift && options.visible) {
-            that._drawBreak(breakCoord, additionBreakFrom, additionBreakTo, breakStyle.width, breakOptions, additionGroup);
+          const breakCoord = this._getTranslatedCoord(br.to);
+          this._drawBreak(breakCoord, positionFrom, positionTo, breakStyle.width, breakOptions, mainGroup);
+          if (this._axisShift && options.visible) {
+            this._drawBreak(breakCoord, additionBreakFrom, additionBreakTo, breakStyle.width, breakOptions, additionGroup);
           }
         }
       });
     },
     _getSpiderCategoryOption: _common.noop,
     shift(margins) {
-      const that = this;
-      const options = that._options;
+      const options = this._options;
       const {
         isHorizontal
       } = options;
-      const axesSpacing = that.getMultipleAxesSpacing();
-      const constantLinesGroups = that._axisConstantLineGroups;
+      const axesSpacing = this.getMultipleAxesSpacing();
+      const constantLinesGroups = this._axisConstantLineGroups;
       function shiftGroup(side, group) {
         const attr = {
           translateX: 0,
@@ -271023,20 +272271,19 @@ var _default = exports["default"] = {
         (group[side] || group).attr(attr);
         return shift;
       }
-      that._axisShift = shiftGroup(options.position, that._axisGroup);
-      shiftGroup(options.position, that._axisElementsGroup);
+      this._axisShift = shiftGroup(options.position, this._axisGroup);
+      shiftGroup(options.position, this._axisElementsGroup);
       (isHorizontal ? [TOP, BOTTOM] : [LEFT, RIGHT]).forEach(side => {
         shiftGroup(side, constantLinesGroups.above);
         shiftGroup(side, constantLinesGroups.under);
       });
     },
     getCustomPosition(position) {
-      const that = this;
-      const orthogonalAxis = that.getOrthogonalAxis();
-      const resolvedPosition = position ?? that.getResolvedPositionOption();
+      const orthogonalAxis = this.getOrthogonalAxis();
+      const resolvedPosition = position ?? this.getResolvedPositionOption();
       const {
         offset
-      } = that.getOptions();
+      } = this.getOptions();
       const orthogonalTranslator = orthogonalAxis.getTranslator();
       const orthogonalAxisType = orthogonalAxis.getOptions().type;
       let validPosition = orthogonalAxis.validateUnit(resolvedPosition);
@@ -271046,10 +272293,10 @@ var _default = exports["default"] = {
       if (orthogonalAxisType === 'discrete' && (!orthogonalTranslator._categories || orthogonalTranslator._categories.indexOf(validPosition) < 0)) {
         validPosition = undefined;
       }
-      if (that.positionIsBoundary(resolvedPosition)) {
-        currentPosition = that.getPredefinedPosition(resolvedPosition);
+      if (this.positionIsBoundary(resolvedPosition)) {
+        currentPosition = this.getPredefinedPosition(resolvedPosition);
       } else if (!(0, _type.isDefined)(validPosition)) {
-        currentPosition = that.getPredefinedPosition(that.getOptions().position);
+        currentPosition = this.getPredefinedPosition(this.getOptions().position);
       } else {
         currentPosition = orthogonalTranslator.to(validPosition, -1);
       }
@@ -271059,35 +272306,34 @@ var _default = exports["default"] = {
       return currentPosition;
     },
     getCustomBoundaryPosition(position) {
-      const that = this;
       const {
         customPosition,
         offset
-      } = that.getOptions();
-      const resolvedPosition = position ?? that.getResolvedPositionOption();
-      const orthogonalAxis = that.getOrthogonalAxis();
+      } = this.getOptions();
+      const resolvedPosition = position ?? this.getResolvedPositionOption();
+      const orthogonalAxis = this.getOrthogonalAxis();
       const orthogonalTranslator = orthogonalAxis.getTranslator();
       const visibleArea = orthogonalTranslator.getCanvasVisibleArea();
       if (!(0, _type.isDefined)(orthogonalAxis._orthogonalPositions) || orthogonalTranslator.canvasLength === 0) {
         return undefined;
       }
-      const currentPosition = that.getCustomPosition(resolvedPosition);
+      const currentPosition = this.getCustomPosition(resolvedPosition);
       if (!(0, _type.isDefined)(currentPosition)) {
-        return that.getResolvedBoundaryPosition();
+        return this.getResolvedBoundaryPosition();
       }
       if ((0, _type.isDefined)(customPosition)) {
         if (currentPosition <= visibleArea.min) {
-          return that._isHorizontal ? TOP : LEFT;
+          return this._isHorizontal ? TOP : LEFT;
         }
         if (currentPosition >= visibleArea.max) {
-          return that._isHorizontal ? BOTTOM : RIGHT;
+          return this._isHorizontal ? BOTTOM : RIGHT;
         }
       } else if ((0, _type.isDefined)(offset)) {
-        if (currentPosition <= that._orthogonalPositions.start) {
-          return that._isHorizontal ? TOP : LEFT;
+        if (currentPosition <= this._orthogonalPositions.start) {
+          return this._isHorizontal ? TOP : LEFT;
         }
-        if (currentPosition >= that._orthogonalPositions.end) {
-          return that._isHorizontal ? BOTTOM : RIGHT;
+        if (currentPosition >= this._orthogonalPositions.end) {
+          return this._isHorizontal ? BOTTOM : RIGHT;
         }
       }
       return currentPosition;
@@ -271120,41 +272366,40 @@ var _default = exports["default"] = {
       return (_this$_orthogonalPosi = this._orthogonalPositions) === null || _this$_orthogonalPosi === void 0 ? void 0 : _this$_orthogonalPosi[position === TOP || position === LEFT ? 'start' : 'end'];
     },
     resolveOverlappingForCustomPositioning(oppositeAxes) {
-      const that = this;
-      if (!that.hasNonBoundaryPosition() && !that.customPositionIsBoundary() && !oppositeAxes.some(a => a.hasNonBoundaryPosition())) {
+      if (!this.hasNonBoundaryPosition() && !this.customPositionIsBoundary() && !oppositeAxes.some(a => a.hasNonBoundaryPosition())) {
         return;
       }
       const overlappingObj = {
         axes: [],
         ticks: []
       };
-      oppositeAxes.filter(orthogonalAxis => orthogonalAxis.pane === that.pane).forEach(orthogonalAxis => {
-        for (let i = 0; i < that._majorTicks.length; i += 1) {
-          const tick = that._majorTicks[i];
+      oppositeAxes.filter(orthogonalAxis => orthogonalAxis.pane === this.pane).forEach(orthogonalAxis => {
+        for (let i = 0; i < this._majorTicks.length; i += 1) {
+          const tick = this._majorTicks[i];
           const {
             label
           } = tick;
           if (label) {
-            if (!overlappingObj.axes.includes(orthogonalAxis) && that._detectElementsOverlapping(label, orthogonalAxis._axisElement)) {
+            if (!overlappingObj.axes.includes(orthogonalAxis) && this._detectElementsOverlapping(label, orthogonalAxis._axisElement)) {
               overlappingObj.axes.push(orthogonalAxis);
-              that._shiftThroughOrthogonalAxisOverlappedTick(label, orthogonalAxis);
+              this._shiftThroughOrthogonalAxisOverlappedTick(label, orthogonalAxis);
             }
             for (const oppositeTick of orthogonalAxis._majorTicks) {
               const oppositeLabel = oppositeTick.label;
-              if (oppositeLabel && that._detectElementsOverlapping(label, oppositeLabel)) {
+              if (oppositeLabel && this._detectElementsOverlapping(label, oppositeLabel)) {
                 overlappingObj.ticks.push(tick);
-                that._shiftThroughAxisOverlappedTick(tick);
-                i = that._majorTicks.length;
+                this._shiftThroughAxisOverlappedTick(tick);
+                i = this._majorTicks.length;
                 break;
               }
             }
           }
           if (tick.mark && !overlappingObj.ticks.includes(tick)) {
-            if (that._isHorizontal && tick.mark.attr('translateY')) {
+            if (this._isHorizontal && tick.mark.attr('translateY')) {
               tick.mark.attr({
                 translateY: 0
               });
-            } else if (!that._isHorizontal && tick.mark.attr('translateX')) {
+            } else if (!this._isHorizontal && tick.mark.attr('translateX')) {
               tick.mark.attr({
                 translateX: 0
               });
@@ -271164,17 +272409,16 @@ var _default = exports["default"] = {
       });
     },
     _shiftThroughOrthogonalAxisOverlappedTick(label, orthogonalAxis) {
-      const that = this;
       const labelBBox = label.getBBox();
       const orthogonalAxisPosition = orthogonalAxis.getAxisPosition();
       const orthogonalAxisLabelOptions = orthogonalAxis.getOptions().label;
       const orthogonalAxisLabelPosition = orthogonalAxisLabelOptions.position;
       const orthogonalAxisLabelIndent = orthogonalAxisLabelOptions.indentFromAxis / 2;
-      const translateCoordName = that._isHorizontal ? 'translateX' : 'translateY';
-      const defaultOrthogonalAxisLabelPosition = that._isHorizontal ? LEFT : TOP;
+      const translateCoordName = this._isHorizontal ? 'translateX' : 'translateY';
+      const defaultOrthogonalAxisLabelPosition = this._isHorizontal ? LEFT : TOP;
       const translate = label.attr(translateCoordName);
-      const labelCoord = (that._isHorizontal ? labelBBox.x : labelBBox.y) + translate;
-      const labelSize = that._isHorizontal ? labelBBox.width : labelBBox.height;
+      const labelCoord = (this._isHorizontal ? labelBBox.x : labelBBox.y) + translate;
+      const labelSize = this._isHorizontal ? labelBBox.width : labelBBox.height;
       const outsidePart = orthogonalAxisPosition - labelCoord;
       const insidePart = labelCoord + labelSize - orthogonalAxisPosition;
       const attr = {};
@@ -271192,7 +272436,6 @@ var _default = exports["default"] = {
     },
     _shiftThroughAxisOverlappedTick(tick) {
       var _tick$mark;
-      const that = this;
       const {
         label
       } = tick;
@@ -271201,20 +272444,20 @@ var _default = exports["default"] = {
       }
       const labelBBox = label.getBBox();
       const tickMarkBBox = (_tick$mark = tick.mark) === null || _tick$mark === void 0 ? void 0 : _tick$mark.getBBox();
-      const axisPosition = that.getAxisPosition();
-      const labelOptions = that.getOptions().label;
+      const axisPosition = this.getAxisPosition();
+      const labelOptions = this.getOptions().label;
       const labelIndent = labelOptions.indentFromAxis;
       const labelPosition = labelOptions.position;
-      const defaultLabelPosition = that._isHorizontal ? TOP : LEFT;
-      const translateCoordName = that._isHorizontal ? 'translateY' : 'translateX';
+      const defaultLabelPosition = this._isHorizontal ? TOP : LEFT;
+      const translateCoordName = this._isHorizontal ? 'translateY' : 'translateX';
       const translate = label.attr(translateCoordName);
-      const labelCoord = (that._isHorizontal ? labelBBox.y : labelBBox.x) + translate;
-      const labelSize = that._isHorizontal ? labelBBox.height : labelBBox.width;
+      const labelCoord = (this._isHorizontal ? labelBBox.y : labelBBox.x) + translate;
+      const labelSize = this._isHorizontal ? labelBBox.height : labelBBox.width;
       const attr = {};
       attr[translateCoordName] = translate + (labelPosition === defaultLabelPosition ? axisPosition - labelCoord + labelIndent : -(labelCoord - axisPosition + labelSize + labelIndent));
       label.attr(attr);
       if (tick.mark && tickMarkBBox) {
-        const markerSize = that._isHorizontal ? tickMarkBBox.height : tickMarkBBox.width;
+        const markerSize = this._isHorizontal ? tickMarkBBox.height : tickMarkBBox.width;
         const dir = labelPosition === defaultLabelPosition ? 1 : -1;
         attr[translateCoordName] = dir * (markerSize - 1);
         tick.mark.attr(attr);
@@ -271234,37 +272477,6 @@ var _default = exports["default"] = {
     }
   }
 };
-function getLineDrawer(renderer, root, rotatePoints, positionFrom, breakStart, positionTo, isWaved) {
-  const elementType = isWaved ? 'bezier' : 'line';
-  const group = renderer.g().append(root);
-  return function (offset, attr) {
-    renderer.path(rotatePoints(getPoints(positionFrom, breakStart, positionTo, offset, isWaved)), elementType).attr(attr).append(group);
-  };
-}
-function getPoints(positionFrom, breakStart, positionTo, offset, isWaved) {
-  if (!isWaved) {
-    return [positionFrom, breakStart + offset, positionTo, breakStart + offset];
-  }
-  breakStart += offset;
-  let currentPosition;
-  const topPoint = breakStart + WAVED_LINE_TOP;
-  const centerPoint = breakStart + WAVED_LINE_CENTER;
-  const bottomPoint = breakStart + WAVED_LINE_BOTTOM;
-  const points = [[positionFrom, centerPoint]];
-  for (currentPosition = positionFrom; currentPosition < positionTo + WAVED_LINE_LENGTH; currentPosition += WAVED_LINE_LENGTH) {
-    points.push([currentPosition + 6, topPoint, currentPosition + 6, topPoint, currentPosition + 12, centerPoint, currentPosition + 18, bottomPoint, currentPosition + 18, bottomPoint, currentPosition + 24, centerPoint]);
-  }
-  return [].concat.apply([], points);
-}
-function rotateLine(lineCoords) {
-  const points = [];
-  let i;
-  for (i = 0; i < lineCoords.length; i += 2) {
-    points.push(lineCoords[i + 1]);
-    points.push(lineCoords[i]);
-  }
-  return points;
-}
 
 /***/ },
 
@@ -271301,13 +272513,8 @@ var _advanced_chart = __webpack_require__(41717);
 var _base_chart = __webpack_require__(80310);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable max-depth */
 /* eslint-disable no-bitwise */
-/* eslint-disable no-multi-assign */
-/* eslint-disable no-param-reassign */
 
 const DEFAULT_PANE_NAME = 'default';
 const DEFAULT_PANES = [{
@@ -271335,7 +272542,9 @@ function changeVisibilityAxisGrids(axis, gridVisibility, minorGridVisibility) {
   const gridOpt = axis.getOptions().grid;
   const minorGridOpt = axis.getOptions().minorGrid;
   gridOpt.visible = gridVisibility;
-  minorGridOpt && (minorGridOpt.visible = minorGridVisibility);
+  if (minorGridOpt) {
+    minorGridOpt.visible = minorGridVisibility;
+  }
 }
 function hideGridsOnNonFirstValueAxisForPane(axesForPane) {
   let axisShown = false;
@@ -271420,11 +272629,11 @@ function accumulate(field, src1, src2, auxSpacing) {
   const val2 = src2[field] || 0;
   return val1 + val2 + (val1 && val2 ? auxSpacing : 0);
 }
-function pickMax(field, src1, src2) {
-  return pickMaxValue(src1[field], src2[field]);
-}
 function pickMaxValue(val1, val2) {
   return Math.max(val1 || 0, val2 || 0);
+}
+function pickMax(field, src1, src2) {
+  return pickMaxValue(src1[field], src2[field]);
 }
 function getAxisMargins(axis) {
   return axis.getMargins();
@@ -271433,7 +272642,8 @@ function getHorizontalAxesMargins(axes, getMarginsFunc) {
   return axes.reduce((margins, axis) => {
     const axisMargins = getMarginsFunc(axis);
     const pane = String(axis.pane);
-    const paneMargins = margins.panes[pane] = margins.panes[pane] || {};
+    const paneMargins = margins.panes[pane] || {};
+    margins.panes[pane] = paneMargins;
     const spacing = axis.getMultipleAxesSpacing();
     paneMargins.top = accumulate('top', paneMargins, axisMargins, spacing);
     paneMargins.bottom = accumulate('bottom', paneMargins, axisMargins, spacing);
@@ -271459,7 +272669,8 @@ function getVerticalAxesMargins(axes) {
   return axes.reduce((margins, axis) => {
     const axisMargins = axis.getMargins();
     const pane = String(axis.pane);
-    const paneMargins = margins.panes[pane] = margins.panes[pane] || {};
+    const paneMargins = margins.panes[pane] || {};
+    margins.panes[pane] = paneMargins;
     const spacing = axis.getMultipleAxesSpacing();
     paneMargins.top = pickMax('top', paneMargins, axisMargins);
     paneMargins.bottom = pickMax('bottom', paneMargins, axisMargins);
@@ -271488,35 +272699,36 @@ function shrinkCanvases(isRotated, canvases, sizes, verticalMargins, horizontalM
     return pickMaxValue(getMargin(side, margins1, pane), getMargin(side, margins2, pane));
   }
   const getOriginalField = field => `original${field[0].toUpperCase()}${field.slice(1)}`;
-  function shrink(canvases, paneNames, sizeField, startMargin, endMargin, oppositeMargins) {
-    paneNames = paneNames.sort((p1, p2) => canvases[p2][startMargin] - canvases[p1][startMargin]);
-    paneNames.forEach(pane => {
-      const canvas = canvases[pane];
+  function shrink(paneCanvases, paneNames, sizeField, startMargin, endMargin, oppositeMargins) {
+    const sortedPaneNames = paneNames.sort((p1, p2) => paneCanvases[p2][startMargin] - paneCanvases[p1][startMargin]);
+    sortedPaneNames.forEach(pane => {
+      const canvas = paneCanvases[pane];
       oppositeMargins.forEach(margin => {
         canvas[margin] = Number(canvas[getOriginalField(margin)]) + getMaxMargin(margin, verticalMargins, horizontalMargins, pane);
       });
     });
-    const firstPane = canvases[paneNames[0]];
-    const initialEmptySpace = firstPane[sizeField] - Number(firstPane[getOriginalField(endMargin)]) - Number(canvases[String(paneNames.at(-1))][getOriginalField(startMargin)]);
-    let emptySpace = paneNames.reduce((space, paneName) => {
+    const firstPane = paneCanvases[sortedPaneNames[0]];
+    const initialEmptySpace = firstPane[sizeField] - Number(firstPane[getOriginalField(endMargin)]) - Number(paneCanvases[String(sortedPaneNames.at(-1))][getOriginalField(startMargin)]);
+    let emptySpace = sortedPaneNames.reduce((space, paneName) => {
       const maxStartMargin = getMaxMargin(startMargin, verticalMargins, horizontalMargins, paneName);
       const maxEndMargin = getMaxMargin(endMargin, verticalMargins, horizontalMargins, paneName);
       return space - maxStartMargin - maxEndMargin;
-    }, initialEmptySpace) - _utils.PANE_PADDING * (paneNames.length - 1);
+    }, initialEmptySpace) - _utils.PANE_PADDING * (sortedPaneNames.length - 1);
     emptySpace -= Object.keys(sizes).reduce((prev, key) => {
       const currentHeight = !(0, _utils.isRelativeHeightPane)(sizes[key]) ? sizes[key].height : 0;
       return prev + currentHeight;
     }, 0);
     const initialOffset = firstPane[sizeField] - Number(firstPane[getOriginalField(endMargin)]) - (emptySpace < 0 ? emptySpace : 0);
-    paneNames.reduce((offset, pane) => {
-      const canvas = canvases[pane];
+    sortedPaneNames.reduce((offset, pane) => {
+      let currentOffset = offset;
+      const canvas = paneCanvases[pane];
       const paneSize = sizes[pane];
-      offset -= getMaxMargin(endMargin, verticalMargins, horizontalMargins, pane);
-      canvas[endMargin] = firstPane[sizeField] - offset;
-      offset -= !(0, _utils.isRelativeHeightPane)(paneSize) ? paneSize.height : Math.floor(emptySpace * paneSize.height);
-      canvas[startMargin] = offset;
-      offset -= getMaxMargin(startMargin, verticalMargins, horizontalMargins, pane) + _utils.PANE_PADDING;
-      return offset;
+      currentOffset -= getMaxMargin(endMargin, verticalMargins, horizontalMargins, pane);
+      canvas[endMargin] = firstPane[sizeField] - currentOffset;
+      currentOffset -= !(0, _utils.isRelativeHeightPane)(paneSize) ? paneSize.height : Math.floor(emptySpace * paneSize.height);
+      canvas[startMargin] = currentOffset;
+      currentOffset -= getMaxMargin(startMargin, verticalMargins, horizontalMargins, pane) + _utils.PANE_PADDING;
+      return currentOffset;
     }, initialOffset);
   }
   const paneNames = Object.keys(canvases);
@@ -271539,12 +272751,13 @@ function shiftAxis(side1, side2) {
   return function (axis) {
     if (!axis.customPositionIsAvailable() || 'customPositionEqualsToPredefined' in axis && axis.customPositionEqualsToPredefined()) {
       const pane = String(axis.pane);
-      const shift = shifts[pane] = shifts[pane] || {
+      const shift = shifts[pane] || {
         top: 0,
         left: 0,
         bottom: 0,
         right: 0
       };
+      shifts[pane] = shift;
       const spacing = axis.getMultipleAxesSpacing();
       const margins = axis.getMargins();
       axis.shift(shift);
@@ -271830,20 +273043,20 @@ class Chart extends _advanced_chart.AdvancedChart {
     const crosshairMargins = this._getCrosshairMargins();
     let axisOptions;
     let axis;
-    axisName = axisName || getFirstAxisNameForPane(valueAxes, paneName, this.defaultPane);
-    axis = findAxis(paneName, axisName, valueAxes);
+    const valueAxisName = axisName || getFirstAxisNameForPane(valueAxes, paneName, this.defaultPane);
+    axis = findAxis(paneName, valueAxisName, valueAxes);
     if (!axis) {
-      axisOptions = findAxisOptions(valueAxes, valueAxesOptions, axisName);
+      axisOptions = findAxisOptions(valueAxes, valueAxesOptions, valueAxisName);
       if (!axisOptions) {
-        this._incidentOccurred('W2102', [axisName]);
+        this._incidentOccurred('W2102', [valueAxisName]);
         axisOptions = {
-          name: axisName,
+          name: valueAxisName,
           priority: valueAxes.length
         };
       }
       axis = this._createAxis(false, this._populateAxesOptions('valueAxis', axisOptions, {
         pane: paneName,
-        name: axisName,
+        name: valueAxisName,
         optionPath: isArray(valueAxisOptions) ? `valueAxis[${axisOptions.priority}]` : 'valueAxis',
         crosshairMargin: rotated ? crosshairMargins.y : crosshairMargins.x
       }, rotated));
@@ -271962,9 +273175,9 @@ class Chart extends _advanced_chart.AdvancedChart {
     this._argumentAxes.forEach(axis => {
       axis.updateCanvas(this._canvas, true);
     });
-    series.forEach(series => {
-      if (series.useAggregation() && (isCanvasChanged || zoomChanged || !series._useAllAggregatedPoints)) {
-        series.createPoints();
+    series.forEach(singleSeries => {
+      if (singleSeries.useAggregation() && (isCanvasChanged || zoomChanged || !singleSeries._useAllAggregatedPoints)) {
+        singleSeries.createPoints();
       }
     });
     this._processSeriesFamilies();
@@ -272247,7 +273460,9 @@ class Chart extends _advanced_chart.AdvancedChart {
       }
     });
     if (verticalAxes.some(v => v.customPositionIsAvailable() && v.getCustomPosition() !== v._axisPosition)) {
-      axesIsAnimated && this._resetAxesAnimation(verticalAxesFirstDrawing, false);
+      if (axesIsAnimated) {
+        this._resetAxesAnimation(verticalAxesFirstDrawing, false);
+      }
       performActionOnAxes(verticalAxes, 'updateSize', panesCanvases, axesIsAnimated);
     }
     horizontalAxes.forEach(a => a.resolveOverlappingForCustomPositioning(verticalAxes));
@@ -272452,7 +273667,8 @@ class Chart extends _advanced_chart.AdvancedChart {
     const {
       canvas
     } = pane;
-    const bc = pane.borderCoords = pane.borderCoords || {};
+    const bc = pane.borderCoords || {};
+    pane.borderCoords = bc;
     bc.left = canvas.left;
     bc.top = canvas.top;
     bc.right = canvas.width - canvas.right;
@@ -272584,7 +273800,7 @@ class Chart extends _advanced_chart.AdvancedChart {
       return 0;
     };
     (0, _iterator.each)(this._getStackPoints(), (_, stacks) => {
-      (0, _iterator.each)(stacks, (_, points) => {
+      (0, _iterator.each)(stacks, (stackName, points) => {
         const isInverted = points[0].series.getValueAxis().getOptions().inverted;
         _base_chart.overlapping.resolveLabelOverlappingInOneDirection(points, this._getCommonCanvas(), isRotated, isInverted, shiftDirection, processor);
       });
@@ -272596,7 +273812,7 @@ class Chart extends _advanced_chart.AdvancedChart {
     (0, _iterator.each)(visibleSeries, (_, singleSeries) => {
       const points = singleSeries.getPoints();
       const stackName = singleSeries.getStackName() || null;
-      (0, _iterator.each)(points, (_, point) => {
+      (0, _iterator.each)(points, (pointIndex, point) => {
         const {
           argument
         } = point;
@@ -272725,12 +273941,7 @@ var _utils2 = __webpack_require__(49143);
 var _base_chart = __webpack_require__(80310);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable max-depth */
-/* eslint-disable no-multi-assign */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-param-reassign */
 
 const {
   isArray
@@ -272760,6 +273971,16 @@ function estimateBubbleSize(size, panesCount, maxSize, rotated) {
   const width = rotated ? size.width / panesCount : size.width;
   const height = rotated ? size.height : size.height / panesCount;
   return Math.min(width, height) * maxSize;
+}
+function wrapVisualRange(fullName, value) {
+  const pathElements = fullName.split('.');
+  const destElem = pathElements.at(-1);
+  if (destElem === 'endValue' || destElem === 'startValue') {
+    return {
+      [destElem]: value
+    };
+  }
+  return undefined;
 }
 function setAxisVisualRangeByOption(arg, axis, isDirectOption, index) {
   let options;
@@ -272796,16 +274017,6 @@ function getAxisTypes(groupsData, axis, isArgumentAxes) {
     valueAxisType,
     valueType
   };
-}
-function wrapVisualRange(fullName, value) {
-  const pathElements = fullName.split('.');
-  const destElem = pathElements.at(-1);
-  if (destElem === 'endValue' || destElem === 'startValue') {
-    return {
-      [destElem]: value
-    };
-  }
-  return undefined;
 }
 /* eslint-disable-next-line @typescript-eslint/no-unsafe-declaration-merging --
 description chart widgets override these prototype members as methods */
@@ -272982,9 +274193,11 @@ class AdvancedChart extends _base_chart.BaseChart {
         }
       });
     } else if (isArgumentAxes) {
-      axes = this._argumentAxes = [];
+      axes = [];
+      this._argumentAxes = axes;
     } else {
-      axes = this._valueAxes = [];
+      axes = [];
+      this._valueAxes = axes;
     }
     axesBasis.forEach(basis => {
       let axis = basis.axis;
@@ -273146,9 +274359,9 @@ class AdvancedChart extends _base_chart.BaseChart {
         pane: valueAxis.pane,
         axis: valueAxis.name
       });
-      const groupSeries = series.filter(series => series.getValueAxis() === valueAxis);
-      groupSeries.forEach(series => {
-        const seriesRange = series.getRangeData();
+      const groupSeries = series.filter(singleSeries => singleSeries.getValueAxis() === valueAxis);
+      groupSeries.forEach(singleSeries => {
+        const seriesRange = singleSeries.getRangeData();
         groupRange.addRange(seriesRange.val);
         argRanges[getPaneName(valueAxis)].addRange(seriesRange.arg);
       });
@@ -273276,18 +274489,18 @@ class AdvancedChart extends _base_chart.BaseChart {
     });
   }
   _prepareStripsAndConstantLines(typeSelector, userOptions, rotated) {
-    userOptions = this._themeManager.getOptions(typeSelector, userOptions, rotated);
-    if (userOptions.strips) {
-      userOptions.strips.forEach((line, i) => {
-        userOptions.strips[i] = (0, _extend2.extend)(true, {}, userOptions.stripStyle, line);
+    const themedOptions = this._themeManager.getOptions(typeSelector, userOptions, rotated);
+    if (themedOptions.strips) {
+      themedOptions.strips.forEach((line, i) => {
+        themedOptions.strips[i] = (0, _extend2.extend)(true, {}, themedOptions.stripStyle, line);
       });
     }
-    if (userOptions.constantLines) {
-      userOptions.constantLines.forEach((line, i) => {
-        userOptions.constantLines[i] = (0, _extend2.extend)(true, {}, userOptions.constantLineStyle, line);
+    if (themedOptions.constantLines) {
+      themedOptions.constantLines.forEach((line, i) => {
+        themedOptions.constantLines[i] = (0, _extend2.extend)(true, {}, themedOptions.constantLineStyle, line);
       });
     }
-    return userOptions;
+    return themedOptions;
   }
   refresh() {
     this._disposeAxes();
@@ -273309,19 +274522,20 @@ class AdvancedChart extends _base_chart.BaseChart {
     return this.layoutManager.needMoreSpaceForPanesCanvas(this._getLayoutTargets(), this._isRotated());
   }
   _parseVisualRangeOption(fullName, value) {
+    let visualRange = value;
     const name = fullName.split(/[.[]/)[0];
     const indexMatch = fullName.match(/\d+/g);
     const index = (0, _type.isDefined)(indexMatch) ? parseInt(indexMatch[0], 10) : null;
     if (fullName.split('.').indexOf('visualRange') > 0) {
-      if ((0, _type.type)(value) !== 'object') {
-        value = wrapVisualRange(fullName, value) ?? value;
+      if ((0, _type.type)(visualRange) !== 'object') {
+        visualRange = wrapVisualRange(fullName, visualRange) ?? visualRange;
       }
-      this._setCustomVisualRange(name, index, value);
-    } else if (((0, _type.type)(value) === 'object' || isArray(value)) && name.indexOf('Axis') > 0 && JSON.stringify(value).indexOf('visualRange') > 0) {
-      if ((0, _type.isDefined)(value.visualRange)) {
-        this._setCustomVisualRange(name, index, value.visualRange);
-      } else if (isArray(value)) {
-        value.forEach((a, i) => {
+      this._setCustomVisualRange(name, index, visualRange);
+    } else if (((0, _type.type)(visualRange) === 'object' || isArray(visualRange)) && name.indexOf('Axis') > 0 && JSON.stringify(visualRange).indexOf('visualRange') > 0) {
+      if ((0, _type.isDefined)(visualRange.visualRange)) {
+        this._setCustomVisualRange(name, index, visualRange.visualRange);
+      } else if (isArray(visualRange)) {
+        visualRange.forEach((a, i) => {
           if ((0, _type.isDefined)(a.visualRange)) {
             this._setCustomVisualRange(name, i, a.visualRange);
           }
@@ -273416,7 +274630,12 @@ class AdvancedChart extends _base_chart.BaseChart {
   _optionChanged(arg) {
     if (!this._optionChangedLocker) {
       const optionName = 'visualRange';
-      const isDirectOption = arg.fullName.split('.').indexOf(optionName) > 0 ? true : this.getPartialChangeOptionsName(arg).includes(optionName) ? false : undefined;
+      let isDirectOption;
+      if (arg.fullName.split('.').indexOf(optionName) > 0) {
+        isDirectOption = true;
+      } else if (this.getPartialChangeOptionsName(arg).includes(optionName)) {
+        isDirectOption = false;
+      }
       if ((0, _type.isDefined)(isDirectOption)) {
         const axes = this._getAxesByOptionPath(arg, isDirectOption, optionName);
         if (axes) {
@@ -273522,15 +274741,8 @@ var _base_widget = _interopRequireDefault(__webpack_require__(33834));
 var _rolling_stock = __webpack_require__(59282);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable consistent-return */
 /* eslint-disable max-depth */
 /* eslint-disable no-bitwise */
-/* eslint-disable no-multi-assign */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-param-reassign */
 /* eslint-disable prefer-spread */
 
 const {
@@ -273551,16 +274763,6 @@ const REFRESH_SERIES_FAMILIES_ACTION_OPTIONS = ['minBubbleSize', 'maxBubbleSize'
 ];
 const FORCE_RENDER_REFRESH_ACTION_OPTIONS = ['adaptiveLayout', 'crosshair', 'resolveLabelOverlapping', 'adjustOnZoom', 'stickyHovering'];
 const FONT = 'font';
-function checkHeightRollingStock(rollingStocks, stubCanvas) {
-  const canvasSize = stubCanvas.end - stubCanvas.start;
-  let size = 0;
-  rollingStocks.forEach(rollingStock => {
-    size += rollingStock.getBoundingRect().width;
-  });
-  while (canvasSize < size) {
-    size -= findAndKillSmallValue(rollingStocks);
-  }
-}
 function findAndKillSmallValue(rollingStocks) {
   const smallestObject = rollingStocks.reduce((prev, rollingStock, index) => {
     if (!rollingStock) return prev;
@@ -273586,6 +274788,23 @@ function findAndKillSmallValue(rollingStocks) {
   rollingStocks[index] = null;
   return width;
 }
+function checkHeightRollingStock(rollingStocks, stubCanvas) {
+  const canvasSize = stubCanvas.end - stubCanvas.start;
+  let size = 0;
+  rollingStocks.forEach(rollingStock => {
+    size += rollingStock.getBoundingRect().width;
+  });
+  while (canvasSize < size) {
+    size -= findAndKillSmallValue(rollingStocks);
+  }
+}
+function checkStacksOverlapping(firstRolling, secondRolling, inTwoSides) {
+  if (!firstRolling || !secondRolling) return undefined;
+  const firstRect = firstRolling.getBoundingRect();
+  const secondRect = secondRolling.getBoundingRect();
+  const oppositeOverlapping = inTwoSides ? firstRect.oppositeStart <= secondRect.oppositeStart && firstRect.oppositeEnd > secondRect.oppositeStart || secondRect.oppositeStart <= firstRect.oppositeStart && secondRect.oppositeEnd > firstRect.oppositeStart : true;
+  return firstRect.end > secondRect.start && oppositeOverlapping;
+}
 function checkStackOverlap(rollingStocks) {
   let i;
   let j;
@@ -273602,47 +274821,6 @@ function checkStackOverlap(rollingStocks) {
     if (overlap) break;
   }
   return overlap;
-}
-function resolveLabelOverlappingInOneDirection(points, canvas, isRotated, isInverted, shiftFunction) {
-  let customSorting = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : () => 0;
-  const rollingStocks = [];
-  const stubCanvas = {
-    start: isRotated ? canvas.left : canvas.top,
-    end: isRotated ? canvas.width - canvas.right : canvas.height - canvas.bottom
-  };
-  let hasStackedSeries = false;
-  let sortRollingStocks;
-  points.forEach(p => {
-    if (!p) return;
-    hasStackedSeries = hasStackedSeries || p.series.isStackedSeries() || p.series.isFullStackedSeries();
-    p.getLabels().forEach(l => {
-      if (l.isVisible()) {
-        rollingStocks.push(new _rolling_stock.RollingStock(l, isRotated, shiftFunction));
-      }
-    });
-  });
-  if (hasStackedSeries) {
-    if (Number(!isRotated) ^ Number(isInverted)) {
-      rollingStocks.reverse();
-    }
-    sortRollingStocks = isInverted ? rollingStocks : sortRollingStocksByValue(rollingStocks);
-  } else {
-    const rollingStocksTmp = rollingStocks.slice();
-    sortRollingStocks = rollingStocks.sort((a, b) => customSorting(a, b) || a.getInitialPosition() - b.getInitialPosition() || rollingStocksTmp.indexOf(a) - rollingStocksTmp.indexOf(b));
-  }
-  if (!checkStackOverlap(sortRollingStocks)) return false;
-  checkHeightRollingStock(sortRollingStocks, stubCanvas);
-  prepareOverlapStacks(sortRollingStocks);
-  sortRollingStocks.reverse();
-  moveRollingStock(sortRollingStocks, stubCanvas);
-  return true;
-}
-function checkStacksOverlapping(firstRolling, secondRolling, inTwoSides) {
-  if (!firstRolling || !secondRolling) return;
-  const firstRect = firstRolling.getBoundingRect();
-  const secondRect = secondRolling.getBoundingRect();
-  const oppositeOverlapping = inTwoSides ? firstRect.oppositeStart <= secondRect.oppositeStart && firstRect.oppositeEnd > secondRect.oppositeStart || secondRect.oppositeStart <= firstRect.oppositeStart && secondRect.oppositeEnd > firstRect.oppositeStart : true;
-  return firstRect.end > secondRect.start && oppositeOverlapping;
 }
 function sortRollingStocksByValue(rollingStocks) {
   const positiveRollingStocks = [];
@@ -273695,6 +274873,40 @@ function moveRollingStock(rollingStocks, canvas) {
       currentRollingStock === null || currentRollingStock === void 0 || currentRollingStock.setRollingStockInCanvas(canvas);
     }
   }
+}
+function resolveLabelOverlappingInOneDirection(points, canvas, isRotated, isInverted, shiftFunction) {
+  let customSorting = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : () => 0;
+  const rollingStocks = [];
+  const stubCanvas = {
+    start: isRotated ? canvas.left : canvas.top,
+    end: isRotated ? canvas.width - canvas.right : canvas.height - canvas.bottom
+  };
+  let hasStackedSeries = false;
+  let sortRollingStocks;
+  points.forEach(p => {
+    if (!p) return;
+    hasStackedSeries = hasStackedSeries || p.series.isStackedSeries() || p.series.isFullStackedSeries();
+    p.getLabels().forEach(l => {
+      if (l.isVisible()) {
+        rollingStocks.push(new _rolling_stock.RollingStock(l, isRotated, shiftFunction));
+      }
+    });
+  });
+  if (hasStackedSeries) {
+    if (Number(!isRotated) ^ Number(isInverted)) {
+      rollingStocks.reverse();
+    }
+    sortRollingStocks = isInverted ? rollingStocks : sortRollingStocksByValue(rollingStocks);
+  } else {
+    const rollingStocksTmp = rollingStocks.slice();
+    sortRollingStocks = rollingStocks.sort((a, b) => customSorting(a, b) || a.getInitialPosition() - b.getInitialPosition() || rollingStocksTmp.indexOf(a) - rollingStocksTmp.indexOf(b));
+  }
+  if (!checkStackOverlap(sortRollingStocks)) return false;
+  checkHeightRollingStock(sortRollingStocks, stubCanvas);
+  prepareOverlapStacks(sortRollingStocks);
+  sortRollingStocks.reverse();
+  moveRollingStock(sortRollingStocks, stubCanvas);
+  return true;
 }
 function getLegendFields(name) {
   return {
@@ -273993,7 +275205,9 @@ class BaseChart extends _base_widget.default {
     } else {
       this._canvas = this.__currentCanvas;
     }
-    recreateCanvas && this._updateCanvasClipRect(this._canvas);
+    if (recreateCanvas) {
+      this._updateCanvasClipRect(this._canvas);
+    }
     this._canvas = this._createCanvasFromRect(this._rect);
     this._renderer.stopAllAnimations(true);
     this._cleanGroups();
@@ -274046,7 +275260,8 @@ class BaseChart extends _base_widget.default {
     if (this._scrollBar) {
       argBusinessRange = this._argumentAxes[0].getTranslator().getBusinessRange();
       if (argBusinessRange.axisType === 'discrete' && argBusinessRange.categories && argBusinessRange.categories.length <= 1 || argBusinessRange.axisType !== 'discrete' && argBusinessRange.min === argBusinessRange.max) {
-        zoomMinArg = zoomMaxArg = undefined;
+        zoomMinArg = undefined;
+        zoomMaxArg = undefined;
       } else {
         zoomMinArg = argBusinessRange.minVisible;
         zoomMaxArg = argBusinessRange.maxVisible;
@@ -274480,7 +275695,14 @@ class BaseChart extends _base_widget.default {
     const themeManager = this._themeManager;
     const seriesTemplate = themeManager.getOptions('seriesTemplate');
     const seriesOptions = seriesTemplate ? (0, _utils.processSeriesTemplate)(seriesTemplate, data || []) : this.option('series');
-    const allSeriesOptions = isArray(seriesOptions) ? seriesOptions : seriesOptions ? [seriesOptions] : [];
+    let allSeriesOptions;
+    if (isArray(seriesOptions)) {
+      allSeriesOptions = seriesOptions;
+    } else if (seriesOptions) {
+      allSeriesOptions = [seriesOptions];
+    } else {
+      allSeriesOptions = [];
+    }
     const extraOptions = this._getExtraOptions();
     let particularSeriesOptions;
     let seriesTheme;
@@ -274533,26 +275755,32 @@ class BaseChart extends _base_widget.default {
         disposeSeriesFamilies = true;
       }
     });
-    ((_this$series3 = this.series) === null || _this$series3 === void 0 ? void 0 : _this$series3.length) !== 0 && this._tracker.clearHover();
+    if (((_this$series3 = this.series) === null || _this$series3 === void 0 ? void 0 : _this$series3.length) !== 0) {
+      this._tracker.clearHover();
+    }
     (0, _iterator.reverseEach)(this.series, (index, series) => {
       if (!seriesBasis.some(s => series === s.series)) {
         this._disposeSeries(index);
         disposeSeriesFamilies = true;
       }
     });
-    !disposeSeriesFamilies && (disposeSeriesFamilies = seriesBasis.some(sb => {
-      const {
-        name,
-        index
-      } = sb.series;
-      return name !== seriesThemes[index].name;
-    }));
+    if (!disposeSeriesFamilies) {
+      disposeSeriesFamilies = seriesBasis.some(sb => {
+        const {
+          name,
+          index
+        } = sb.series;
+        return name !== seriesThemes[index].name;
+      });
+    }
     this.series = [];
-    disposeSeriesFamilies && this._disposeSeriesFamilies();
+    if (disposeSeriesFamilies) {
+      this._disposeSeriesFamilies();
+    }
     this._themeManager.resetPalette();
-    const eventPipe = data => {
+    const eventPipe = eventData => {
       this.series.forEach(currentSeries => {
-        currentSeries.notify(data);
+        currentSeries.notify(eventData);
       });
     };
     seriesBasis.forEach(basis => {
@@ -274589,10 +275817,11 @@ class BaseChart extends _base_widget.default {
   getStackedPoints(point) {
     const stackName = point.series.getStackName();
     return this._getVisibleSeries().reduce((stackPoints, series) => {
+      let collectedPoints = stackPoints;
       if (!(0, _type.isDefined)(series.getStackName()) || !(0, _type.isDefined)(stackName) || stackName === series.getStackName()) {
-        stackPoints = stackPoints.concat(series.getPointsByArg(point.argument));
+        collectedPoints = collectedPoints.concat(series.getPointsByArg(point.argument));
       }
-      return stackPoints;
+      return collectedPoints;
     }, []);
   }
   // API
@@ -274776,8 +276005,6 @@ var _extend = __webpack_require__(35306);
 var _utils = __webpack_require__(98013);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-multi-assign */
 
 const math = Math;
 const mathAbs = math.abs;
@@ -274856,11 +276083,21 @@ let Crosshair = exports.Crosshair = class Crosshair {
     this._prepareOptions(options, VERTICAL);
   }
   dispose() {
+    this._renderer = null;
+    this._crosshairGroup = null;
     // @ts-expect-error dispose drops the references kept in non-nullable fields
-    this._renderer = this._crosshairGroup = this._options = this._axes = this._canvas = null;
-    this._horizontalGroup = this._verticalGroup = this._horizontal = this._vertical = null;
+    this._options = null;
     // @ts-expect-error dispose drops the references kept in non-nullable fields
-    this._circle = this._panes = null;
+    this._axes = null;
+    // @ts-expect-error dispose drops the references kept in non-nullable fields
+    this._canvas = null;
+    this._horizontalGroup = null;
+    this._verticalGroup = null;
+    this._horizontal = null;
+    this._vertical = null;
+    this._circle = null;
+    // @ts-expect-error dispose drops the references kept in non-nullable fields
+    this._panes = null;
   }
   _prepareOptions(options, direction) {
     const lineOptions = options[`${direction}Line`];
@@ -274939,7 +276176,14 @@ let Crosshair = exports.Crosshair = class Crosshair {
           x = canvas.left;
           y = currentLabelPos;
         }
-        const align = position === TOP || position === BOTTOM ? CENTER : position === RIGHT ? LEFT : RIGHT;
+        let align;
+        if (position === TOP || position === BOTTOM) {
+          align = CENTER;
+        } else if (position === RIGHT) {
+          align = LEFT;
+        } else {
+          align = RIGHT;
+        }
         background = renderer.rect(0, 0, 0, 0).attr({
           fill: labelOptions.backgroundColor || options.line.stroke
         }).append(group);
@@ -275016,9 +276260,10 @@ let Crosshair = exports.Crosshair = class Crosshair {
     const canvas = this._canvas;
     const points = isHorizontal ? [[mathMin(x - r, coords.left), canvas.top, x - r, canvas.top], [x + r, canvas.top, mathMax(coords.right, x + r), canvas.top]] : [[canvas.left, mathMin(coords.top, y - r), canvas.left, y - r], [canvas.left, y + r, canvas.left, mathMax(coords.bottom, y + r)]];
     for (let i = 0; i < 2; i += 1) {
+      const isAtEdge = isHorizontal ? y === canvas.bottom : x === canvas.right;
       lines[i].attr({
         points: points[i]
-      }).sharp(isHorizontal ? 'v' : 'h', isHorizontal ? y === canvas.bottom ? -1 : 1 : x === canvas.right ? -1 : 1);
+      }).sharp(isHorizontal ? 'v' : 'h', isAtEdge ? -1 : 1);
     }
   }
   _resetLinesCanvas() {
@@ -275104,12 +276349,6 @@ var _layout_element = __webpack_require__(23323);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const {
   floor,
@@ -275134,28 +276373,35 @@ function getLabelLayout(point) {
   if (point._label.isVisible() && point._label.getLayoutOptions().position !== 'inside') {
     return point._label.getBoundingRect();
   }
+  return undefined;
+}
+function getLengthFromCenter(x, y, paneCenterX, paneCenterY) {
+  return sqrt((x - paneCenterX) * (x - paneCenterX) + (y - paneCenterY) * (y - paneCenterY));
 }
 function getPieRadius(series, paneCenterX, paneCenterY, accessibleRadius, minR) {
+  let radius = accessibleRadius;
   series.some(singleSeries => singleSeries.getVisiblePoints().reduce((radiusIsFound, point) => {
+    let isRadiusFound = radiusIsFound;
     const labelBBox = getLabelLayout(point);
     if (labelBBox) {
       const xCoords = getNearestCoord(labelBBox.x, labelBBox.x + labelBBox.width, paneCenterX);
       const yCoords = getNearestCoord(labelBBox.y, labelBBox.y + labelBBox.height, paneCenterY);
-      accessibleRadius = _min(_max(getLengthFromCenter(xCoords, yCoords, paneCenterX, paneCenterY) - RADIAL_LABEL_INDENT, minR), accessibleRadius);
-      radiusIsFound = true;
+      radius = _min(_max(getLengthFromCenter(xCoords, yCoords, paneCenterX, paneCenterY) - RADIAL_LABEL_INDENT, minR), radius);
+      isRadiusFound = true;
     }
-    return radiusIsFound;
+    return isRadiusFound;
   }, false));
-  return accessibleRadius;
+  return radius;
 }
 function getSizeLabels(series) {
   return series.reduce((res, singleSeries) => {
     let maxWidth = singleSeries.getVisiblePoints().reduce((width, point) => {
+      let labelWidth = width;
       const labelBBox = getLabelLayout(point);
-      if (labelBBox && labelBBox.width > width) {
-        width = labelBBox.width;
+      if (labelBBox && labelBBox.width > labelWidth) {
+        labelWidth = labelBBox.width;
       }
-      return width;
+      return labelWidth;
     }, 0);
     let rWidth = maxWidth;
     if (maxWidth) {
@@ -275186,7 +276432,9 @@ function correctLabelRadius(labelSizes, radius, series, canvas, averageWidthLabe
   } = labelSizes;
   for (i = 0; i < series.length; i += 1) {
     if (sizes[i] === 0) {
-      curRadius && (curRadius += rSizes[i - 1]);
+      if (curRadius) {
+        curRadius += rSizes[i - 1];
+      }
     } else {
       curRadius = floor(curRadius ? curRadius + rSizes[i - 1] : radius);
       series[i].correctLabelRadius(curRadius);
@@ -275203,15 +276451,15 @@ function correctLabelRadius(labelSizes, radius, series, canvas, averageWidthLabe
     }
   }
 }
-function getLengthFromCenter(x, y, paneCenterX, paneCenterY) {
-  return sqrt((x - paneCenterX) * (x - paneCenterX) + (y - paneCenterY) * (y - paneCenterY));
-}
 function getInnerRadius(_ref) {
   let {
     type,
     innerRadius
   } = _ref;
-  return type === 'pie' ? 0 : (0, _type.isNumeric)(innerRadius) ? Number(innerRadius) : DEFAULT_INNER_RADIUS;
+  if (type === 'pie') {
+    return 0;
+  }
+  return (0, _type.isNumeric)(innerRadius) ? Number(innerRadius) : DEFAULT_INNER_RADIUS;
 }
 function getAverageLabelWidth(centerX, radius, canvas, sizeLabels) {
   return (centerX - radius - RADIAL_LABEL_INDENT - canvas.left) / sizeLabels.outerLabelsCount;
@@ -275220,17 +276468,18 @@ function getFullRadiusWithLabels(centerX, canvas, sizeLabels) {
   return centerX - canvas.left - (sizeLabels.outerLabelsCount > 0 ? sizeLabels.common + RADIAL_LABEL_INDENT : 0);
 }
 function correctAvailableRadius(availableRadius, canvas, series, minR, paneCenterX, paneCenterY) {
+  let radius = availableRadius;
   const sizeLabels = getSizeLabels(series);
   let averageWidthLabels;
   const fullRadiusWithLabels = getFullRadiusWithLabels(paneCenterX, canvas, sizeLabels);
   if (fullRadiusWithLabels < minR) {
-    availableRadius = minR;
-    averageWidthLabels = getAverageLabelWidth(paneCenterX, availableRadius, canvas, sizeLabels);
+    radius = minR;
+    averageWidthLabels = getAverageLabelWidth(paneCenterX, radius, canvas, sizeLabels);
   } else {
-    availableRadius = _min(getPieRadius(series, paneCenterX, paneCenterY, availableRadius, minR), fullRadiusWithLabels);
+    radius = _min(getPieRadius(series, paneCenterX, paneCenterY, radius, minR), fullRadiusWithLabels);
   }
-  correctLabelRadius(sizeLabels, availableRadius + RADIAL_LABEL_INDENT, series, canvas, averageWidthLabels, paneCenterX);
-  return availableRadius;
+  correctLabelRadius(sizeLabels, radius + RADIAL_LABEL_INDENT, series, canvas, averageWidthLabels, paneCenterX);
+  return radius;
 }
 function toLayoutElementCoords(canvas) {
   return new _layout_element.WrapperLayoutElement(null, {
@@ -275256,7 +276505,8 @@ let LayoutManager = exports.LayoutManager = class LayoutManager {
     let availableRadius;
     let minR;
     if ((0, _type.isNumeric)(piePercentage)) {
-      availableRadius = minR = piePercentage * _min(canvas.height, canvas.width) / 2;
+      availableRadius = piePercentage * _min(canvas.height, canvas.width) / 2;
+      minR = availableRadius;
     } else {
       availableRadius = _min(paneSpaceWidth, paneSpaceHeight) / 2;
       minR = this._options.minPiePercentage * availableRadius;
@@ -275370,10 +276620,8 @@ var _iterator = __webpack_require__(80892);
 var _math2 = __webpack_require__(12220);
 var _type = __webpack_require__(71374);
 var _utils = __webpack_require__(98013);
-/* eslint-disable no-cond-assign */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-multi-assign */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const _math = Math;
@@ -275498,7 +276746,8 @@ function updateTickValues(axesInfo) {
       tickInterval
     } = axisInfo;
     if ((0, _type.isDefined)(synchronizedValue)) {
-      axisInfo.baseTickValue = axisInfo.invertedBaseTickValue = synchronizedValue;
+      axisInfo.baseTickValue = synchronizedValue;
+      axisInfo.invertedBaseTickValue = synchronizedValue;
       axisInfo.tickValues = [axisInfo.baseTickValue];
     } else {
       if (tickValues.length > 1 && tickInterval) {
@@ -275588,12 +276837,16 @@ function updateTickValuesIfSynchronizedValueUsed(axesInfo) {
     } = info;
     let tick;
     if (hasSynchronizedValue && tickInterval) {
-      while ((tick = (0, _math2.adjust)(tickValues[0] - tickInterval)) >= minValue) {
+      tick = (0, _math2.adjust)(tickValues[0] - tickInterval);
+      while (tick >= minValue) {
         tickValues.unshift(tick);
+        tick = (0, _math2.adjust)(tickValues[0] - tickInterval);
       }
       tick = tickValues[tickValues.length - 1];
-      while ((tick = (0, _math2.adjust)(tick + tickInterval)) <= maxValue) {
+      tick = (0, _math2.adjust)(tick + tickInterval);
+      while (tick <= maxValue) {
         tickValues.push(tick);
+        tick = (0, _math2.adjust)(tick + tickInterval);
       }
     }
     while (tickValues[0] + tickInterval / 10 < minValue) {
@@ -275838,8 +277091,6 @@ var _index = __webpack_require__(61210);
 var _translator2d = __webpack_require__(50912);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
 
 const _min = Math.min;
 const _max = Math.max;
@@ -276041,9 +277292,12 @@ let ScrollBar = exports.ScrollBar = class ScrollBar {
   }
   dispose() {
     this._scroll.dispose();
-    this._scroll = this._translator = null;
+    this._scroll = null;
+    this._translator = null;
   }
   _applyPosition(x1, x2) {
+    let start = x1;
+    let end = x2;
     const visibleArea = this._translator.getCanvasVisibleArea();
     const {
       min,
@@ -276052,33 +277306,33 @@ let ScrollBar = exports.ScrollBar = class ScrollBar {
     if (max <= min) {
       return;
     }
-    if (x1 > x2) {
-      [x1, x2] = [x2, x1];
+    if (start > end) {
+      [start, end] = [end, start];
     }
-    x1 = Math.max(x1, min);
-    x2 = Math.min(x2, max);
-    if (x2 - x1 < MIN_SCROLL_BAR_SIZE) {
+    start = Math.max(start, min);
+    end = Math.min(end, max);
+    if (end - start < MIN_SCROLL_BAR_SIZE) {
       if (max - min < MIN_SCROLL_BAR_SIZE) {
-        x1 = min;
-        x2 = max;
+        start = min;
+        end = max;
       } else {
-        const center = (x1 + x2) / 2;
-        x1 = center - MIN_SCROLL_BAR_SIZE / 2;
-        x2 = center + MIN_SCROLL_BAR_SIZE / 2;
-        if (x1 < min) {
-          x1 = min;
-          x2 = min + MIN_SCROLL_BAR_SIZE;
-        } else if (x2 > max) {
-          x2 = max;
-          x1 = max - MIN_SCROLL_BAR_SIZE;
+        const center = (start + end) / 2;
+        start = center - MIN_SCROLL_BAR_SIZE / 2;
+        end = center + MIN_SCROLL_BAR_SIZE / 2;
+        if (start < min) {
+          start = min;
+          end = min + MIN_SCROLL_BAR_SIZE;
+        } else if (end > max) {
+          end = max;
+          start = max - MIN_SCROLL_BAR_SIZE;
         }
       }
     }
-    x1 = Math.max(x1, min);
-    x2 = Math.min(x2, max);
-    const height = Math.max(x2 - x1, 0);
+    start = Math.max(start, min);
+    end = Math.min(end, max);
+    const height = Math.max(end - start, 0);
     this._scroll.attr({
-      y: x1,
+      y: start,
       height
     });
   }
@@ -276102,8 +277356,6 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports["default"] = void 0;
 var _drag = __webpack_require__(56160);
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable func-names */
 
 const SHUTTER_EVENTS_NS = '.shutter-zoom';
@@ -276234,7 +277486,9 @@ var _default = exports["default"] = {
     });
   },
   dispose() {
-    this._shutterZoom && this._shutterZoom.dispose();
+    if (this._shutterZoom) {
+      this._shutterZoom.dispose();
+    }
   }
 };
 
@@ -276260,16 +277514,11 @@ var _index = __webpack_require__(61210);
 var _consts = _interopRequireDefault(__webpack_require__(44235));
 var _utils = __webpack_require__(98013);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable no-return-assign */
 /* eslint-disable prefer-spread */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-globals */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable max-classes-per-file */
 
@@ -276337,36 +277586,34 @@ function correctHoverMode(target) {
 description the chart and pie trackers provide these members as methods or prototype values */
 class BaseTracker {
   constructor(options) {
-    const that = this;
     const data = {
-      tracker: that
+      tracker: this
     };
-    that._renderer = options.renderer;
-    that._legend = options.legend;
-    that._tooltip = options.tooltip;
-    that._eventTrigger = options.eventTrigger;
-    that._seriesGroup = options.seriesGroup;
-    options.seriesGroup.off(DOT_EVENT_NS).on((0, _index.addNamespace)(eventsConsts.showPointTooltip, EVENT_NS), data, that._showPointTooltip).on((0, _index.addNamespace)(eventsConsts.hidePointTooltip, EVENT_NS), data, that._hidePointTooltip);
-    that._renderer.root.off(DOT_EVENT_NS).on(POINTER_ACTION, data, that._pointerHandler).on((0, _index.addNamespace)(_pointer.default.up, EVENT_NS), () => clearTimeout(that._holdTimer)).on((0, _index.addNamespace)(_click.name, EVENT_NS), data, that._clickHandler);
+    this._renderer = options.renderer;
+    this._legend = options.legend;
+    this._tooltip = options.tooltip;
+    this._eventTrigger = options.eventTrigger;
+    this._seriesGroup = options.seriesGroup;
+    options.seriesGroup.off(DOT_EVENT_NS).on((0, _index.addNamespace)(eventsConsts.showPointTooltip, EVENT_NS), data, this._showPointTooltip).on((0, _index.addNamespace)(eventsConsts.hidePointTooltip, EVENT_NS), data, this._hidePointTooltip);
+    this._renderer.root.off(DOT_EVENT_NS).on(POINTER_ACTION, data, this._pointerHandler).on((0, _index.addNamespace)(_pointer.default.up, EVENT_NS), () => clearTimeout(this._holdTimer)).on((0, _index.addNamespace)(_click.name, EVENT_NS), data, this._clickHandler);
   }
   update(options) {
     this._chart = options.chart;
   }
   updateSeries(series, resetDecorations) {
-    const that = this;
-    const noHoveredSeries = !(series !== null && series !== void 0 && series.some(s => s === that.hoveredSeries) || that._hoveredPoint && that._hoveredPoint.series);
-    if (that._storedSeries !== series) {
-      that._storedSeries = series || [];
+    const noHoveredSeries = !(series !== null && series !== void 0 && series.some(s => s === this.hoveredSeries) || this._hoveredPoint && this._hoveredPoint.series);
+    if (this._storedSeries !== series) {
+      this._storedSeries = series || [];
     }
     if (noHoveredSeries) {
-      that._clean();
-      that._renderer.initDefsElements();
+      this._clean();
+      this._renderer.initDefsElements();
     }
     if (resetDecorations) {
-      that.clearSelection();
+      this.clearSelection();
       if (!noHoveredSeries) {
-        that._hideTooltip(that.pointAtShownTooltip);
-        that.clearHover();
+        this._hideTooltip(this.pointAtShownTooltip);
+        this.clearHover();
       }
     }
   }
@@ -276422,9 +277669,10 @@ class BaseTracker {
     });
   }
   _clean() {
-    const that = this;
-    that.hoveredPoint = that.hoveredSeries = that._hoveredArgumentPoints = null;
-    that._hideTooltip(that.pointAtShownTooltip);
+    this.hoveredPoint = null;
+    this.hoveredSeries = null;
+    this._hoveredArgumentPoints = null;
+    this._hideTooltip(this.pointAtShownTooltip);
   }
   clearHover(isPointerOut) {
     this._resetHoveredArgument();
@@ -276432,34 +277680,34 @@ class BaseTracker {
     this._releaseHoveredPoint(isPointerOut);
   }
   _hideTooltip(point, silent, isPointerOut) {
-    const that = this;
-    if (!that._tooltip || point && that.pointAtShownTooltip !== point) {
+    if (!this._tooltip || point && this.pointAtShownTooltip !== point) {
       return;
     }
-    if (!silent && that.pointAtShownTooltip) {
-      that.pointAtShownTooltip = null;
+    if (!silent && this.pointAtShownTooltip) {
+      this.pointAtShownTooltip = null;
     }
-    that._tooltip.hide(!!isPointerOut);
+    this._tooltip.hide(!!isPointerOut);
   }
   _showTooltip(point) {
-    const that = this;
     let tooltipFormatObject;
     const eventData = {
       target: point
     };
     if (point !== null && point !== void 0 && point.getOptions()) {
-      tooltipFormatObject = point.getTooltipFormatObject(that._tooltip, that._tooltip.isShared() && that._chart.getStackedPoints(point));
+      tooltipFormatObject = point.getTooltipFormatObject(this._tooltip, this._tooltip.isShared() && this._chart.getStackedPoints(point));
       if (!(0, _type.isDefined)(tooltipFormatObject.valueText) && !tooltipFormatObject.points || !point.isVisible()) {
         return;
       }
-      const coords = point.getTooltipParams(that._tooltip.getLocation());
-      const rootOffset = that._renderer.getRootOffset();
+      const coords = point.getTooltipParams(this._tooltip.getLocation());
+      const rootOffset = this._renderer.getRootOffset();
       coords.x += rootOffset.left;
       coords.y += rootOffset.top;
       const callback = result => {
-        result && (that.pointAtShownTooltip = point);
+        if (result) {
+          this.pointAtShownTooltip = point;
+        }
       };
-      callback(that._tooltip.show(tooltipFormatObject, coords, eventData, undefined, callback));
+      callback(this._tooltip.show(tooltipFormatObject, coords, eventData, undefined, callback));
     }
   }
   _showPointTooltip(event, point) {
@@ -276477,14 +277725,13 @@ class BaseTracker {
     if (this._outHandler) {
       return;
     }
-    const that = this;
-    const handler = function (e) {
-      const rootOffset = that._renderer.getRootOffset();
+    const handler = e => {
+      const rootOffset = this._renderer.getRootOffset();
       const x = _floor(e.pageX - rootOffset.left);
       const y = _floor(e.pageY - rootOffset.top);
-      if (!(0, _utils.pointInCanvas)(that._mainCanvas, x, y) && !that._isCursorOnTooltip(e)) {
-        that._pointerOut();
-        that._disableOutHandler();
+      if (!(0, _utils.pointInCanvas)(this._mainCanvas, x, y) && !this._isCursorOnTooltip(e)) {
+        this._pointerOut();
+        this._disableOutHandler();
       }
     };
     _events_engine.default.on(_dom_adapter.domAdapter.getDocument(), POINTER_ACTION, handler);
@@ -276494,7 +277741,9 @@ class BaseTracker {
     return this._tooltip.isEnabled() && this._tooltip.isCursorOnTooltip(e.pageX, e.pageY);
   }
   _disableOutHandler() {
-    this._outHandler && _events_engine.default.off(_dom_adapter.domAdapter.getDocument(), POINTER_ACTION, this._outHandler);
+    if (this._outHandler) {
+      _events_engine.default.off(_dom_adapter.domAdapter.getDocument(), POINTER_ACTION, this._outHandler);
+    }
     this._outHandler = null;
   }
   stopCurrentHandling() {
@@ -276502,27 +277751,32 @@ class BaseTracker {
   }
   _pointerOut(force) {
     this.clearHover(true);
-    (force || this._tooltip.isEnabled()) && this._hideTooltip(this.pointAtShownTooltip, false, true);
+    if (force || this._tooltip.isEnabled()) {
+      this._hideTooltip(this.pointAtShownTooltip, false, true);
+    }
   }
   _triggerLegendClick(eventArgs, elementClick) {
     const eventTrigger = this._eventTrigger;
     eventTrigger(LEGEND_CLICK, eventArgs, () => {
-      !eventCanceled(eventArgs, eventArgs.target) && eventTrigger(elementClick, eventArgs);
+      if (!eventCanceled(eventArgs, eventArgs.target)) {
+        eventTrigger(elementClick, eventArgs);
+      }
     });
   }
   _hoverLegendItem(x, y) {
-    const that = this;
-    const item = that._legend.getItemByCoord(x, y);
+    const item = this._legend.getItemByCoord(x, y);
     let series;
-    const legendHoverMode = correctLegendHoverMode(that._legend.getOptions().hoverMode);
+    const legendHoverMode = correctLegendHoverMode(this._legend.getOptions().hoverMode);
     if (item) {
-      series = that._storedSeries[Number(item.id)];
+      series = this._storedSeries[Number(item.id)];
       if (!series.isHovered() || series.lastHoverMode !== legendHoverMode) {
-        that._setHoveredSeries(series, legendHoverMode);
+        this._setHoveredSeries(series, legendHoverMode);
       }
-      that._tooltip.isEnabled() && that._hideTooltip(that.pointAtShownTooltip);
+      if (this._tooltip.isEnabled()) {
+        this._hideTooltip(this.pointAtShownTooltip);
+      }
     } else {
-      that.clearHover();
+      this.clearHover();
     }
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by overrides
@@ -276530,15 +277784,14 @@ class BaseTracker {
     this._releaseHoveredPoint();
   }
   _hoverArgument(argument, argumentIndex) {
-    const that = this;
-    const hoverMode = that._getArgumentHoverMode();
+    const hoverMode = this._getArgumentHoverMode();
     if ((0, _type.isDefined)(argument)) {
       this._processArgumentHoveredPoint(argument, argumentIndex);
-      that._hoveredArgument = argument;
-      that._argumentIndex = argumentIndex;
-      that._notifySeries({
+      this._hoveredArgument = argument;
+      this._argumentIndex = argumentIndex;
+      this._notifySeries({
         action: 'pointHover',
-        notifyLegend: that._notifyLegendOnHoverArgument,
+        notifyLegend: this._notifyLegendOnHoverArgument,
         target: {
           argument,
           fullState: HOVER_STATE,
@@ -276553,17 +277806,16 @@ class BaseTracker {
     }
   }
   _resetHoveredArgument() {
-    const that = this;
     let hoverMode;
-    if ((0, _type.isDefined)(that._hoveredArgument)) {
-      hoverMode = that._getArgumentHoverMode();
-      that._notifySeries({
+    if ((0, _type.isDefined)(this._hoveredArgument)) {
+      hoverMode = this._getArgumentHoverMode();
+      this._notifySeries({
         action: 'clearPointHover',
-        notifyLegend: that._notifyLegendOnHoverArgument,
+        notifyLegend: this._notifyLegendOnHoverArgument,
         target: {
           fullState: NORMAL_STATE,
-          argumentIndex: that._argumentIndex,
-          argument: that._hoveredArgument,
+          argumentIndex: this._argumentIndex,
+          argument: this._hoveredArgument,
           getOptions() {
             return {
               hoverMode
@@ -276571,7 +277823,7 @@ class BaseTracker {
           }
         }
       });
-      that._hoveredArgument = null;
+      this._hoveredArgument = null;
     }
   }
   _notifySeries(data) {
@@ -276591,7 +277843,9 @@ class BaseTracker {
     that._isHolding = false;
     clearTimeout(that._holdTimer);
     if (e.type === _pointer.default.down) {
-      that._holdTimer = setTimeout(() => that._isHolding = true, HOLD_TIMEOUT);
+      that._holdTimer = setTimeout(() => {
+        that._isHolding = true;
+      }, HOLD_TIMEOUT);
     }
     if (point && !point.getMarkerVisibility()) {
       point = undefined;
@@ -276641,7 +277895,9 @@ class BaseTracker {
       series = that._stuckSeries;
       point = series.getNeighborPoint(x, y);
       that._releaseHoveredSeries();
-      ((_point = point) === null || _point === void 0 ? void 0 : _point.getMarkerVisibility()) && that._setHoveredPoint(point);
+      if ((_point = point) !== null && _point !== void 0 && _point.getMarkerVisibility()) {
+        that._setHoveredPoint(point);
+      }
     } else if (!that._stickyHovering) {
       that._pointerOut();
     }
@@ -276655,7 +277911,9 @@ class BaseTracker {
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars -- used by overrides
   _pointerComplete(point, x, y) {
-    this.pointAtShownTooltip !== point && this._tooltip.isEnabled() && this._showTooltip(point);
+    if (this.pointAtShownTooltip !== point && this._tooltip.isEnabled()) {
+      this._showTooltip(point);
+    }
   }
   _clickHandler(e) {
     var _point2;
@@ -276687,8 +277945,8 @@ class BaseTracker {
       point = point || series.getPointByCoord(x, y);
       if ((_point3 = point) !== null && _point3 !== void 0 && _point3.getMarkerVisibility()) {
         that._pointClick(point, e);
-      } else {
-        getData(e, SERIES_DATA) && that._eventTrigger(SERIES_CLICK, {
+      } else if (getData(e, SERIES_DATA)) {
+        that._eventTrigger(SERIES_CLICK, {
           target: series,
           event: e
         });
@@ -276696,16 +277954,14 @@ class BaseTracker {
     }
   }
   dispose() {
-    const that = this;
-    that._disableOutHandler();
-    that._renderer.root.off(DOT_EVENT_NS);
-    that._seriesGroup.off(DOT_EVENT_NS);
+    this._disableOutHandler();
+    this._renderer.root.off(DOT_EVENT_NS);
+    this._seriesGroup.off(DOT_EVENT_NS);
   }
 }
 class ChartTracker extends BaseTracker {
   _pointClick(point, event) {
-    const that = this;
-    const eventTrigger = that._eventTrigger;
+    const eventTrigger = this._eventTrigger;
     const {
       series
     } = point;
@@ -276714,24 +277970,24 @@ class ChartTracker extends BaseTracker {
       event
     };
     eventTrigger(POINT_CLICK, eventArgs, () => {
-      !eventCanceled(eventArgs, series) && eventTrigger(SERIES_CLICK, {
-        target: series,
-        event
-      });
+      if (!eventCanceled(eventArgs, series)) {
+        eventTrigger(SERIES_CLICK, {
+          target: series,
+          event
+        });
+      }
     });
   }
   update(options) {
-    const that = this;
     super.update(options);
-    that._argumentAxis = options.argumentAxis || {};
-    that._axisHoverEnabled = that._argumentAxis && (0, _utils.normalizeEnum)(that._argumentAxis.getOptions().hoverMode) === ALL_ARGUMENT_POINTS_MODE;
-    that._rotated = options.rotated;
-    that._crosshair = options.crosshair;
-    that._stickyHovering = options.stickyHovering;
+    this._argumentAxis = options.argumentAxis || {};
+    this._axisHoverEnabled = this._argumentAxis && (0, _utils.normalizeEnum)(this._argumentAxis.getOptions().hoverMode) === ALL_ARGUMENT_POINTS_MODE;
+    this._rotated = options.rotated;
+    this._crosshair = options.crosshair;
+    this._stickyHovering = options.stickyHovering;
   }
   _getCanvas(x, y) {
-    const that = this;
-    const canvases = that._canvases || [];
+    const canvases = this._canvases || [];
     for (const c of canvases) {
       if ((0, _utils.pointInCanvas)(c, x, y)) {
         return c;
@@ -276756,21 +278012,21 @@ class ChartTracker extends BaseTracker {
     }
   }
   _clean() {
-    const that = this;
     super._clean();
-    that._resetTimer();
-    that._stuckSeries = null;
+    this._resetTimer();
+    this._stuckSeries = null;
   }
   _getSeriesForShared(x, y) {
     var _point4;
-    const that = this;
     const points = [];
     let point = null;
     let distance = Infinity;
-    if (that._tooltip.isShared() && !that.hoveredSeries) {
-      (0, _iterator.each)(that._storedSeries, (_, series) => {
-        const point = series.getNeighborPoint(x, y);
-        point && points.push(point);
+    if (this._tooltip.isShared() && !this.hoveredSeries) {
+      (0, _iterator.each)(this._storedSeries, (_, series) => {
+        const neighborPoint = series.getNeighborPoint(x, y);
+        if (neighborPoint) {
+          points.push(neighborPoint);
+        }
       });
       (0, _iterator.each)(points, (_, p) => {
         const coords = p.getCrosshairData(x, y);
@@ -276784,19 +278040,19 @@ class ChartTracker extends BaseTracker {
     return (_point4 = point) === null || _point4 === void 0 ? void 0 : _point4.series;
   }
   _setTimeout(callback, keeper) {
-    const that = this;
-    if (that._timeoutKeeper !== keeper) {
-      that._resetTimer();
-      that._hoverTimeout = setTimeout(() => {
+    if (this._timeoutKeeper !== keeper) {
+      this._resetTimer();
+      this._hoverTimeout = setTimeout(() => {
         callback();
-        that._timeoutKeeper = null;
+        this._timeoutKeeper = null;
       }, DELAY);
-      that._timeoutKeeper = keeper;
+      this._timeoutKeeper = keeper;
     }
   }
   _resetTimer() {
     clearTimeout(this._hoverTimeout ?? undefined);
-    this._timeoutKeeper = this._hoverTimeout = null;
+    this._timeoutKeeper = null;
+    this._hoverTimeout = null;
   }
   _stopEvent(e) {
     if (!(0, _type.isDefined)(e.cancelable) || e.cancelable) {
@@ -276813,26 +278069,25 @@ class ChartTracker extends BaseTracker {
     return !!this._stuckSeries;
   }
   _pointerOut(force) {
-    const that = this;
-    that._stuckSeries = null;
-    that._hideCrosshair();
-    that._resetTimer();
+    this._stuckSeries = null;
+    this._hideCrosshair();
+    this._resetTimer();
     super._pointerOut(force);
   }
   _hoverArgumentAxis(x, y, e) {
-    const that = this;
-    that._resetHoveredArgument();
-    if (that._axisHoverEnabled && that._argumentAxis.coordsIn(x, y)) {
-      that._hoverArgument(getData(e, ARG_DATA, true));
+    this._resetHoveredArgument();
+    if (this._axisHoverEnabled && this._argumentAxis.coordsIn(x, y)) {
+      this._hoverArgument(getData(e, ARG_DATA, true));
       return true;
     }
     return undefined;
   }
   _pointerComplete(point, x, y) {
-    const that = this;
-    that.hoveredSeries && that.hoveredSeries.updateHover(x, y);
-    that._resetTimer();
-    that._moveCrosshair(point, x, y);
+    if (this.hoveredSeries) {
+      this.hoveredSeries.updateHover(x, y);
+    }
+    this._resetTimer();
+    this._moveCrosshair(point, x, y);
     super._pointerComplete(point);
   }
   _legendClick(item, e) {
@@ -276869,10 +278124,9 @@ class PieTracker extends BaseTracker {
     return !point;
   }
   _legendClick(item, e) {
-    const that = this;
     const points = [];
-    that._storedSeries.forEach(s => points.push.apply(points, s.getPointsByKeys(item.argument, item.argumentIndex)));
-    that._eventTrigger(LEGEND_CLICK, {
+    this._storedSeries.forEach(s => points.push.apply(points, s.getPointsByKeys(item.argument, item.argumentIndex)));
+    this._eventTrigger(LEGEND_CLICK, {
       target: item.argument,
       points,
       event: e
@@ -276885,13 +278139,12 @@ class PieTracker extends BaseTracker {
     });
   }
   _hoverLegendItem(x, y) {
-    const that = this;
-    const item = that._legend.getItemByCoord(x, y);
-    if (item && that._hoveredArgument !== item.argument) {
-      that._resetHoveredArgument();
-      that._hoverArgument(item.argument, item.argumentIndex);
+    const item = this._legend.getItemByCoord(x, y);
+    if (item && this._hoveredArgument !== item.argument) {
+      this._resetHoveredArgument();
+      this._hoverArgument(item.argument, item.argumentIndex);
     } else if (!item) {
-      that.clearHover();
+      this.clearHover();
     }
   }
   _getArgumentHoverMode() {
@@ -276932,12 +278185,8 @@ var _drag = __webpack_require__(56160);
 var _transform = __webpack_require__(20456);
 var _utils = __webpack_require__(98013);
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const EVENTS_NS = '.zoomAndPanNS';
 const DRAG_START_EVENT_NAME = _drag.start + EVENTS_NS;
@@ -276975,8 +278224,9 @@ function checkCoords(rect, coords) {
   return x >= rect.x && x <= rect.width + rect.x && y >= rect.y && y <= rect.height + rect.y;
 }
 function sortAxes(axes, onlyAxisToNotify) {
+  let sortedAxes = axes;
   if (onlyAxisToNotify) {
-    axes = axes.sort((a, b) => {
+    sortedAxes = sortedAxes.sort((a, b) => {
       if (a === onlyAxisToNotify) {
         return -1;
       }
@@ -276986,7 +278236,7 @@ function sortAxes(axes, onlyAxisToNotify) {
       return 0;
     });
   }
-  return axes;
+  return sortedAxes;
 }
 function getFilteredAxes(axes) {
   return axes.filter(a => !a.getTranslator().getBusinessRange().isEmpty());
@@ -277002,20 +278252,22 @@ function axisZoom(axis, onlyAxisToNotify, getRange, getParameters, actionField, 
     correctedRange
   } = axis.checkZoomingLowerLimitOvercome(actionField, scale, range);
   const result = axis.handleZooming(stopInteraction ? null : correctedRange, getParameters(silent), e, actionField);
-  stopInteraction && axis.handleZoomEnd();
+  if (stopInteraction) {
+    axis.handleZoomEnd();
+  }
   return {
     stopInteraction,
     result
   };
 }
 function zoomAxes(e, axes, getRange, zoom, params, onlyAxisToNotify) {
-  axes = sortAxes(axes, onlyAxisToNotify);
+  const sortedAxes = sortAxes(axes, onlyAxisToNotify);
   let zoomStarted = false;
   const getParameters = silent => ({
     start: !!silent,
     end: !!silent
   });
-  getFilteredAxes(axes).some(axis => {
+  getFilteredAxes(sortedAxes).some(axis => {
     const translator = axis.getTranslator();
     const scale = translator.getMinScale(zoom);
     const {
@@ -277042,72 +278294,76 @@ function cancelEvent(e) {
 var _default = exports["default"] = {
   name: 'zoom_and_pan',
   init() {
-    const chart = this;
+    var _this = this;
     const renderer = this._renderer;
     let lastWheelTimer;
-    function getAxesCopy(zoomAndPan, actionField) {
+    const getAxesCopy = (zoomAndPan, actionField) => {
       let axes = [];
       const options = zoomAndPan.options;
       const actionData = zoomAndPan.actionData;
       if (options.argumentAxis[actionField]) {
-        axes.push(chart.getArgumentAxis());
+        axes.push(this.getArgumentAxis());
       }
       if (options.valueAxis[actionField]) {
         axes = axes.concat(actionData.valueAxes);
       }
       return axes;
-    }
+    };
     function startAxesViewportChanging(zoomAndPan, actionField, e) {
       const axes = getAxesCopy(zoomAndPan, actionField);
-      getFilteredAxes(axes).some(axis => axis.handleZooming(null, {
+      if (getFilteredAxes(axes).some(axis => axis.handleZooming(null, {
         end: true
-      }, e, actionField).isPrevented) && cancelEvent(e);
+      }, e, actionField).isPrevented)) {
+        cancelEvent(e);
+      }
     }
-    function axesViewportChanging(zoomAndPan, actionField, e, offsetCalc, centerCalc) {
-      function zoomAxes(axes, criteria, coordField, e, actionData) {
+    const axesViewportChanging = (zoomAndPan, actionField, e, offsetCalc, centerCalc) => {
+      function zoomAxesViewport(axes, criteria, coordField, zoomEvent, actionData) {
         let zoom = {
           zoomed: false
         };
-        criteria && getFilteredAxes(axes).forEach(axis => {
-          const options = axis.getOptions();
-          const viewport = axis.visualRange();
-          const scale = axis.getTranslator().getEventScale(e);
-          const translate = -offsetCalc(e, actionData, coordField, scale);
-          zoom = (0, _extend.extend)(true, zoom, axis.getTranslator().zoom(translate, scale, axis.getZoomBounds()));
-          let pannedRange = (0, _utils.getVizRangeObject)([zoom.min, zoom.max]);
-          if (actionField === 'pan' && scale === 1) {
-            pannedRange = axis.adjustPannedRange(pannedRange);
-          }
-          const range = axis.adjustRange(pannedRange);
-          const {
-            stopInteraction,
-            correctedRange
-          } = axis.checkZoomingLowerLimitOvercome(actionField, scale, range);
-          if (!(0, _type.isDefined)(viewport) || viewport.startValue.valueOf() !== correctedRange.startValue.valueOf() || viewport.endValue.valueOf() !== correctedRange.endValue.valueOf()) {
-            axis.handleZooming(stopInteraction ? null : correctedRange, {
-              start: true,
-              end: true
-            }, e, actionField);
-            if (!stopInteraction) {
-              zoom.zoomed = true;
-              // extend() above has copied the translator's zoom result into zoom
-              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-              zoom.deltaTranslate = translate - zoom.translate;
+        if (criteria) {
+          getFilteredAxes(axes).forEach(axis => {
+            const options = axis.getOptions();
+            const viewport = axis.visualRange();
+            const scale = axis.getTranslator().getEventScale(zoomEvent);
+            const translate = -offsetCalc(zoomEvent, actionData, coordField, scale);
+            zoom = (0, _extend.extend)(true, zoom, axis.getTranslator().zoom(translate, scale, axis.getZoomBounds()));
+            let pannedRange = (0, _utils.getVizRangeObject)([zoom.min, zoom.max]);
+            if (actionField === 'pan' && scale === 1) {
+              pannedRange = axis.adjustPannedRange(pannedRange);
             }
-          } else if (e.pointerType === 'touch' && options.type === 'discrete') {
-            const isMinPosition = axis.isExtremePosition(false);
-            const isMaxPosition = axis.isExtremePosition(true);
-            const zoomInEnabled = scale > 1 && !stopInteraction;
-            const zoomOutEnabled = scale < 1 && (!isMinPosition || !isMaxPosition);
-            const panningEnabled = scale === 1 && !(isMinPosition && (translate < 0 && !options.inverted || translate > 0 && options.inverted) || isMaxPosition && (translate > 0 && !options.inverted || translate < 0 && options.inverted));
-            zoom.enabled = zoomInEnabled || zoomOutEnabled || panningEnabled;
-          }
-        });
+            const range = axis.adjustRange(pannedRange);
+            const {
+              stopInteraction,
+              correctedRange
+            } = axis.checkZoomingLowerLimitOvercome(actionField, scale, range);
+            if (!(0, _type.isDefined)(viewport) || viewport.startValue.valueOf() !== correctedRange.startValue.valueOf() || viewport.endValue.valueOf() !== correctedRange.endValue.valueOf()) {
+              axis.handleZooming(stopInteraction ? null : correctedRange, {
+                start: true,
+                end: true
+              }, zoomEvent, actionField);
+              if (!stopInteraction) {
+                zoom.zoomed = true;
+                // extend() above has copied the translator's zoom result into zoom
+                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                zoom.deltaTranslate = translate - zoom.translate;
+              }
+            } else if (zoomEvent.pointerType === 'touch' && options.type === 'discrete') {
+              const isMinPosition = axis.isExtremePosition(false);
+              const isMaxPosition = axis.isExtremePosition(true);
+              const zoomInEnabled = scale > 1 && !stopInteraction;
+              const zoomOutEnabled = scale < 1 && (!isMinPosition || !isMaxPosition);
+              const panningEnabled = scale === 1 && !(isMinPosition && (translate < 0 && !options.inverted || translate > 0 && options.inverted) || isMaxPosition && (translate > 0 && !options.inverted || translate < 0 && options.inverted));
+              zoom.enabled = zoomInEnabled || zoomOutEnabled || panningEnabled;
+            }
+          });
+        }
         return zoom;
       }
-      function storeOffset(e, actionData, zoom, coordField) {
+      function storeOffset(zoomEvent, actionData, zoom, coordField) {
         if (zoom.zoomed) {
-          actionData.offset[coordField] = (e.offset ? e.offset[coordField] : actionData.offset[coordField]) + Number(zoom.deltaTranslate);
+          actionData.offset[coordField] = (zoomEvent.offset ? zoomEvent.offset[coordField] : actionData.offset[coordField]) + Number(zoom.deltaTranslate);
         }
       }
       function storeCenter(center, actionData, zoom, coordField) {
@@ -277115,15 +278371,15 @@ var _default = exports["default"] = {
           actionData.center[coordField] = center[coordField] + Number(zoom.deltaTranslate);
         }
       }
-      const rotated = chart.option('rotated');
+      const rotated = this.option('rotated');
       const actionData = zoomAndPan.actionData;
       const options = zoomAndPan.options;
       let argZoom = {};
       let valZoom = {};
       if (!actionData.fallback) {
-        argZoom = zoomAxes(chart._argumentAxes, options.argumentAxis[actionField], rotated ? 'y' : 'x', e, actionData);
-        valZoom = zoomAxes(actionData.valueAxes, options.valueAxis[actionField], rotated ? 'x' : 'y', e, actionData);
-        chart._requestChange(['VISUAL_RANGE']);
+        argZoom = zoomAxesViewport(this._argumentAxes, options.argumentAxis[actionField], rotated ? 'y' : 'x', e, actionData);
+        valZoom = zoomAxesViewport(actionData.valueAxes, options.valueAxis[actionField], rotated ? 'x' : 'y', e, actionData);
+        this._requestChange(['VISUAL_RANGE']);
         storeOffset(e, actionData, argZoom, rotated ? 'y' : 'x');
         storeOffset(e, actionData, valZoom, rotated ? 'x' : 'y');
       }
@@ -277134,9 +278390,9 @@ var _default = exports["default"] = {
         actionData.center = center;
       }
       return argZoom.zoomed || valZoom.zoomed || actionData.fallback || argZoom.enabled || valZoom.enabled;
-    }
-    function finishAxesViewportChanging(zoomAndPan, actionField, e, offsetCalc) {
-      function zoomAxes(axes, coordField, actionData, onlyAxisToNotify) {
+    };
+    const finishAxesViewportChanging = (zoomAndPan, actionField, e, offsetCalc) => {
+      function finishAxesZoom(axes, coordField, actionData, onlyAxisToNotify) {
         let zoomStarted = false;
         const scale = e.scale || 1;
         const getRange = axis => {
@@ -277156,13 +278412,13 @@ var _default = exports["default"] = {
         });
         return zoomStarted;
       }
-      const rotated = chart.option('rotated');
+      const rotated = this.option('rotated');
       const actionData = zoomAndPan.actionData;
       const options = zoomAndPan.options;
       let zoomStarted = true;
       if (actionData.fallback) {
-        zoomStarted = Number(zoomStarted) & Number(options.argumentAxis[actionField] && zoomAxes(chart._argumentAxes, rotated ? 'y' : 'x', actionData, chart.getArgumentAxis()));
-        zoomStarted = Number(zoomStarted) | Number(options.valueAxis[actionField] && zoomAxes(actionData.valueAxes, rotated ? 'x' : 'y', actionData));
+        zoomStarted = Number(zoomStarted) & Number(options.argumentAxis[actionField] && finishAxesZoom(this._argumentAxes, rotated ? 'y' : 'x', actionData, this.getArgumentAxis()));
+        zoomStarted = Number(zoomStarted) | Number(options.valueAxis[actionField] && finishAxesZoom(actionData.valueAxes, rotated ? 'x' : 'y', actionData));
       } else {
         const axes = getAxesCopy(zoomAndPan, actionField);
         getFilteredAxes(axes).forEach(axis => {
@@ -277172,10 +278428,12 @@ var _default = exports["default"] = {
         });
         zoomStarted = axes.length;
       }
-      zoomStarted && chart._requestChange(['VISUAL_RANGE']);
-    }
-    function panArgumentAxisToThumb(e, scrollRange) {
-      const axes = getFilteredAxes(chart._argumentAxes);
+      if (zoomStarted) {
+        this._requestChange(['VISUAL_RANGE']);
+      }
+    };
+    const panArgumentAxisToThumb = (e, scrollRange) => {
+      const axes = getFilteredAxes(this._argumentAxes);
       const getRange = axis => {
         const range = (0, _utils.getVizRangeObject)([scrollRange.startValue, scrollRange.endValue]);
         const bounds = axis.getZoomBounds();
@@ -277191,16 +278449,18 @@ var _default = exports["default"] = {
         start: true,
         end: true
       }), 'pan', 1, e));
-      axes.length && chart._requestChange(['VISUAL_RANGE']);
-    }
-    function prepareActionData(coords, action) {
-      const axes = chart._argumentAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), coords));
+      if (axes.length) {
+        this._requestChange(['VISUAL_RANGE']);
+      }
+    };
+    const prepareActionData = (coords, action) => {
+      const axes = this._argumentAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), coords));
       return {
-        fallback: chart._lastRenderingTime > GESTURE_TIMEOUT,
+        fallback: this._lastRenderingTime > GESTURE_TIMEOUT,
         cancel: !axes.length || !(0, _type.isDefined)(action),
         action,
         curAxisRect: axes.length && canvasToRect(axes[0].getCanvas()),
-        valueAxes: axes.length && chart._valueAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), coords)),
+        valueAxes: axes.length && this._valueAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), coords)),
         offset: {
           x: 0,
           y: 0
@@ -277208,7 +278468,7 @@ var _default = exports["default"] = {
         center: coords,
         startCenter: coords
       };
-    }
+    };
     function getPointerCoord(rect, e) {
       const rootOffset = renderer.getRootOffset();
       return {
@@ -277244,16 +278504,16 @@ var _default = exports["default"] = {
         lastWheelTimer = undefined;
       }, SCROLL_PREVENTION_TIMEOUT);
     }
-    function preventDefaults(e) {
+    const preventDefaults = function (e) {
       let stopChartHandler = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
       if (e.cancelable !== false) {
         e.preventDefault();
         e.stopPropagation();
       }
       if (stopChartHandler) {
-        chart._stopCurrentHandling();
+        _this._stopCurrentHandling();
       }
-    }
+    };
     const zoomAndPan = {
       dragStartHandler(e) {
         const options = zoomAndPan.options;
@@ -277292,8 +278552,8 @@ var _default = exports["default"] = {
           startAxesViewportChanging(zoomAndPan, 'pan', e);
         }
       },
-      dragHandler(e) {
-        const rotated = chart.option('rotated');
+      dragHandler: e => {
+        const rotated = this.option('rotated');
         const options = zoomAndPan.options;
         const {
           actionData
@@ -277329,7 +278589,7 @@ var _default = exports["default"] = {
           }
           actionData.rect.attr(rect);
         } else if (actionData.action === 'pan') {
-          axesViewportChanging(zoomAndPan, 'pan', e, calcOffsetForDrag, e => e.offset);
+          axesViewportChanging(zoomAndPan, 'pan', e, calcOffsetForDrag, dragEvent => dragEvent.offset);
           const deltaOffsetY = Math.abs(e.offset.y - actionData.offset.y);
           const deltaOffsetX = Math.abs(e.offset.x - actionData.offset.x);
           if (isTouch && (deltaOffsetY > MIN_DRAG_DELTA && deltaOffsetY > Math.abs(actionData.offset.x) || deltaOffsetX > MIN_DRAG_DELTA && deltaOffsetX > Math.abs(actionData.offset.y))) {
@@ -277338,8 +278598,8 @@ var _default = exports["default"] = {
           preventDefaults(e);
         }
       },
-      dragEndHandler(e) {
-        const rotated = chart.option('rotated');
+      dragEndHandler: e => {
+        const rotated = this.option('rotated');
         const options = zoomAndPan.options;
         const {
           actionData
@@ -277362,16 +278622,18 @@ var _default = exports["default"] = {
         if (!actionData || isTouch && !zoomAndPan.panningVisualRangeEnabled() || panIsEmpty) {
           return;
         }
-        !isTouch && preventDefaults(e);
+        if (!isTouch) {
+          preventDefaults(e);
+        }
         if (actionData.action === 'zoom') {
           const zoomData = actionData;
           const curCoords = getPointerCoord(zoomData.curAxisRect, e);
           const argumentCoords = getCoords(curCoords, zoomData.startCoords, rotated ? 'y' : 'x');
           const valueCoords = getCoords(curCoords, zoomData.startCoords, rotated ? 'x' : 'y');
-          const argumentAxesZoomed = needToZoom(options.argumentAxis, argumentCoords) && zoomAxes(e, chart._argumentAxes, getRange, true, argumentCoords, chart.getArgumentAxis());
+          const argumentAxesZoomed = needToZoom(options.argumentAxis, argumentCoords) && zoomAxes(e, this._argumentAxes, getRange, true, argumentCoords, this.getArgumentAxis());
           const valueAxesZoomed = needToZoom(options.valueAxis, valueCoords) && zoomAxes(e, actionData.valueAxes, getRange, true, valueCoords);
           if (valueAxesZoomed || argumentAxesZoomed) {
-            chart._requestChange(['VISUAL_RANGE']);
+            this._requestChange(['VISUAL_RANGE']);
           }
           zoomData.rect.dispose();
         } else if (actionData.action === 'pan') {
@@ -277392,22 +278654,22 @@ var _default = exports["default"] = {
         if (!zoomAndPan.actionData) {
           return;
         }
-        axesViewportChanging(zoomAndPan, 'zoom', e, (e, actionData, coordField, scale) => calcCenterForPinch(e)[coordField] - actionData.center[coordField] + (actionData.center[coordField] - actionData.center[coordField] * scale), calcCenterForPinch);
+        axesViewportChanging(zoomAndPan, 'zoom', e, (pinchEvent, actionData, coordField, scale) => calcCenterForPinch(pinchEvent)[coordField] - actionData.center[coordField] + (actionData.center[coordField] - actionData.center[coordField] * scale), calcCenterForPinch);
         preventDefaults(e);
       },
       pinchEndHandler(e) {
         if (!zoomAndPan.actionData) {
           return;
         }
-        finishAxesViewportChanging(zoomAndPan, 'zoom', e, (e, actionData, coordField, scale) => {
+        finishAxesViewportChanging(zoomAndPan, 'zoom', e, (pinchEvent, actionData, coordField, scale) => {
           const startCenter = actionData.startCenter;
           return actionData.center[coordField] - startCenter[coordField] + (startCenter[coordField] - startCenter[coordField] * scale);
         });
         zoomAndPan.actionData = null;
       },
-      mouseWheelHandler(e) {
+      mouseWheelHandler: e => {
         const options = zoomAndPan.options;
-        const rotated = chart.option('rotated');
+        const rotated = this.option('rotated');
         const getRange = _ref2 => {
           let {
             translator,
@@ -277427,16 +278689,17 @@ var _default = exports["default"] = {
         let axesZoomed = false;
         let targetAxes;
         if (options.valueAxis.zoom) {
-          targetAxes = chart._valueAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), coords));
+          targetAxes = this._valueAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), coords));
           if (targetAxes.length === 0) {
-            const targetCanvas = chart._valueAxes.reduce((r, axis) => {
-              if (!r && axis.coordsIn(coords.x, coords.y)) {
-                r = axis.getCanvas();
+            const targetCanvas = this._valueAxes.reduce((r, axis) => {
+              let canvas = r;
+              if (!canvas && axis.coordsIn(coords.x, coords.y)) {
+                canvas = axis.getCanvas();
               }
-              return r;
+              return canvas;
             }, null);
             if (targetCanvas) {
-              targetAxes = chart._valueAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), {
+              targetAxes = this._valueAxes.filter(axis => checkCoords(canvasToRect(axis.getCanvas()), {
                 x: targetCanvas.left,
                 y: targetCanvas.top
               }));
@@ -277447,19 +278710,19 @@ var _default = exports["default"] = {
           }));
         }
         if (options.argumentAxis.zoom) {
-          const canZoom = chart._argumentAxes.some(axis => {
+          const canZoom = this._argumentAxes.some(axis => {
             if (checkCoords(canvasToRect(axis.getCanvas()), coords) || axis.coordsIn(coords.x, coords.y)) {
               return true;
             }
             return false;
           });
-          axesZoomed = Number(axesZoomed) | Number(canZoom && zoomAxes(e, chart._argumentAxes, getRange, Number(e.delta) > 0, {
+          axesZoomed = Number(axesZoomed) | Number(canZoom && zoomAxes(e, this._argumentAxes, getRange, Number(e.delta) > 0, {
             coord: rotated ? coords.y : coords.x
-          }, chart.getArgumentAxis()));
+          }, this.getArgumentAxis()));
         }
         const isPanningAvailable = targetAxes ? isAxisAvailablePanning(targetAxes) : zoomAndPan.panningVisualRangeEnabled();
         if (axesZoomed) {
-          chart._requestChange(['VISUAL_RANGE']);
+          this._requestChange(['VISUAL_RANGE']);
           if (isPanningAvailable) {
             preventDefaults(e); // T249548
             setLastWheelTimer();
@@ -277524,7 +278787,7 @@ var _default = exports["default"] = {
           if (e.scrollRange && options.argumentAxis.pan) {
             panArgumentAxisToThumb(e, e.scrollRange);
           } else {
-            axesViewportChanging(zoomAndPan, 'pan', e, calcOffsetForDrag, e => e.offset);
+            axesViewportChanging(zoomAndPan, 'pan', e, calcOffsetForDrag, scrollEvent => scrollEvent.offset);
           }
         }).on(SCROLL_BAR_END_EVENT_NAME, e => {
           preventDefaults(e);
@@ -277535,9 +278798,7 @@ var _default = exports["default"] = {
           zoomAndPan.actionData = null;
         });
       },
-      panningVisualRangeEnabled() {
-        return isAxisAvailablePanning(chart._valueAxes) || isAxisAvailablePanning(chart._argumentAxes);
-      }
+      panningVisualRangeEnabled: () => isAxisAvailablePanning(this._valueAxes) || isAxisAvailablePanning(this._argumentAxes)
     };
     this._zoomAndPan = zoomAndPan;
   },
@@ -277930,15 +279191,9 @@ var _parse_utils = __webpack_require__(40650);
 var _utils = __webpack_require__(98013);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable func-names */
 /* eslint-disable guard-for-in */
-/* eslint-disable no-multi-assign */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-param-reassign */
 /* eslint-disable no-restricted-syntax */
 
 const STRING = 'string';
@@ -277964,11 +279219,14 @@ function groupingValues(data, others, valueField, index) {
 }
 function processGroups(groups) {
   groups.forEach(group => {
-    group.valueType = group.valueAxisType = null;
+    group.valueType = null;
+    group.valueAxisType = null;
     group.series.forEach(series => {
       series.updateDataType({});
     });
-    group.valueAxis && group.valueAxis.resetTypes(VALUE_TYPE);
+    if (group.valueAxis) {
+      group.valueAxis.resetTypes(VALUE_TYPE);
+    }
   });
 }
 function sortValues(data, asc, selector) {
@@ -277987,15 +279245,19 @@ function sortValues(data, asc, selector) {
   return data;
 }
 function resetArgumentAxes(axes) {
-  axes && axes.forEach(axis => {
-    axis.resetTypes(ARGUMENT_TYPE);
-  });
+  if (axes) {
+    axes.forEach(axis => {
+      axis.resetTypes(ARGUMENT_TYPE);
+    });
+  }
 }
 function parseCategories(categories, parser) {
   const newArray = [];
   categories.forEach(category => {
     const parsedCategory = parser(category);
-    parsedCategory !== undefined && newArray.push(parsedCategory);
+    if (parsedCategory !== undefined) {
+      newArray.push(parsedCategory);
+    }
   });
   return newArray;
 }
@@ -278029,7 +279291,13 @@ function correctAxisType(type, axisType, hasCategories, incidentOccurred) {
   if (type === STRING && (axisType === CONTINUOUS || axisType === LOGARITHMIC || axisType === SEMIDISCRETE)) {
     incidentOccurred('E2002');
   }
-  return axisType === LOGARITHMIC ? LOGARITHMIC : hasCategories || axisType === DISCRETE || type === STRING ? DISCRETE : axisType === SEMIDISCRETE ? SEMIDISCRETE : CONTINUOUS;
+  if (axisType === LOGARITHMIC) {
+    return LOGARITHMIC;
+  }
+  if (hasCategories || axisType === DISCRETE || type === STRING) {
+    return DISCRETE;
+  }
+  return axisType === SEMIDISCRETE ? SEMIDISCRETE : CONTINUOUS;
 }
 // Do we really need this one if all it is only for logarithmic case?
 function validUnit(unit, field, incidentOccurred) {
@@ -278074,7 +279342,9 @@ function prepareParsers(groupsData, incidentOccurred) {
   for (const field in cache) {
     list.push([field, cache[field]]);
   }
-  list.length && parseAxisCategories(groupsData, categoryParsers);
+  if (list.length) {
+    parseAxisCategories(groupsData, categoryParsers);
+  }
   return list;
 }
 function getParsedCell(cell, parsers) {
@@ -278110,19 +279380,21 @@ function findIndexByThreshold(data, valueField, threshold) {
   return i;
 }
 function groupMinSlices(originalData, argumentField, valueField, smallValuesGrouping) {
-  smallValuesGrouping = smallValuesGrouping || {};
+  const groupingOptions = smallValuesGrouping || {};
   const {
     mode
-  } = smallValuesGrouping;
+  } = groupingOptions;
   const others = {};
   if (!mode || mode === 'none') {
     return;
   }
-  others[argumentField] = String(smallValuesGrouping.groupName || 'others');
+  others[argumentField] = String(groupingOptions.groupName || 'others');
   others[valueField] = 0;
   const data = sortValues(originalData.slice(), false, a => a[valueField]);
-  groupingValues(data, others, valueField, mode === 'smallValueThreshold' ? findIndexByThreshold(data, valueField, smallValuesGrouping.threshold) : smallValuesGrouping.topCount);
-  others[valueField] && originalData.push(others);
+  groupingValues(data, others, valueField, mode === 'smallValueThreshold' ? findIndexByThreshold(data, valueField, groupingOptions.threshold) : groupingOptions.topCount);
+  if (others[valueField]) {
+    originalData.push(others);
+  }
 }
 function groupPieData(data, groupsData) {
   const firstSeries = groupsData.groups[0] && groupsData.groups[0].series[0];
@@ -278188,35 +279460,6 @@ function getSortByCategories(categories) {
     return sortValues(data.slice(), true, a => hash[a[argumentField]]);
   };
 }
-function sortData(data, groupsData, options, uniqueArgumentFields) {
-  const dataByArguments = {};
-  const isDiscrete = groupsData.argumentAxisType === DISCRETE;
-  const userCategories = isDiscrete && groupsData.argumentOptions && groupsData.argumentOptions.categories;
-  let sortFunction = function (data) {
-    return data;
-  };
-  const sortingMethodOption = options.sortingMethod;
-  let reSortCategories;
-  if (!userCategories && (0, _type.isFunction)(sortingMethodOption)) {
-    data = sortByCallback(data, sortingMethodOption);
-  }
-  if (isDiscrete) {
-    groupsData.categories = getCategories(data, uniqueArgumentFields, userCategories);
-  }
-  if (userCategories || !(0, _type.isFunction)(sortingMethodOption) && groupsData.argumentType === STRING && !options._skipArgumentSorting) {
-    sortFunction = getSortByCategories(groupsData.categories);
-  } else if (sortingMethodOption === true && groupsData.argumentType !== STRING) {
-    sortFunction = sortByArgument;
-    reSortCategories = isDiscrete;
-  }
-  uniqueArgumentFields.forEach(field => {
-    dataByArguments[field] = sortFunction(data, field);
-  });
-  if (reSortCategories) {
-    groupsData.categories = groupsData.categories.sort(sort);
-  }
-  return dataByArguments;
-}
 function getCategories(data, uniqueArgumentFields, userCategories) {
   const categories = userCategories ? userCategories.slice() : [];
   const existingValues = new Set(categories.map(item => item.valueOf()));
@@ -278234,6 +279477,36 @@ function getCategories(data, uniqueArgumentFields, userCategories) {
     });
   });
   return categories;
+}
+function sortData(data, groupsData, options, uniqueArgumentFields) {
+  let sortedData = data;
+  const dataByArguments = {};
+  const isDiscrete = groupsData.argumentAxisType === DISCRETE;
+  const userCategories = isDiscrete && groupsData.argumentOptions && groupsData.argumentOptions.categories;
+  let sortFunction = function (unsortedData) {
+    return unsortedData;
+  };
+  const sortingMethodOption = options.sortingMethod;
+  let reSortCategories;
+  if (!userCategories && (0, _type.isFunction)(sortingMethodOption)) {
+    sortedData = sortByCallback(sortedData, sortingMethodOption);
+  }
+  if (isDiscrete) {
+    groupsData.categories = getCategories(sortedData, uniqueArgumentFields, userCategories);
+  }
+  if (userCategories || !(0, _type.isFunction)(sortingMethodOption) && groupsData.argumentType === STRING && !options._skipArgumentSorting) {
+    sortFunction = getSortByCategories(groupsData.categories);
+  } else if (sortingMethodOption === true && groupsData.argumentType !== STRING) {
+    sortFunction = sortByArgument;
+    reSortCategories = isDiscrete;
+  }
+  uniqueArgumentFields.forEach(field => {
+    dataByArguments[field] = sortFunction(sortedData, field);
+  });
+  if (reSortCategories) {
+    groupsData.categories = groupsData.categories.sort(sort);
+  }
+  return dataByArguments;
 }
 function checkArgumentTypeOfGroup(series, cell, groupsData) {
   series.forEach(currentSeries => {
@@ -278253,8 +279526,12 @@ function checkType(data, groupsData, checkTypeForAllData) {
     const valueTypeGroup = group.valueOptions && axisTypeParser(group.valueOptions.valueType);
     group.valueType = valueTypeGroup;
     groupsData.argumentType = argumentTypeGroup;
-    !valueTypeGroup && groupsWithUndefinedValueType.push(group);
-    !argumentTypeGroup && groupsWithUndefinedArgumentType.push(group);
+    if (!valueTypeGroup) {
+      groupsWithUndefinedValueType.push(group);
+    }
+    if (!argumentTypeGroup) {
+      groupsWithUndefinedArgumentType.push(group);
+    }
   });
   if (groupsWithUndefinedValueType.length || groupsWithUndefinedArgumentType.length) {
     groupsIndexes = groupsWithUndefinedValueType.map((_, index) => index);
@@ -278337,17 +279614,19 @@ function verifyData(source, incidentOccurred) {
 }
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let validateData = function (data, groupsData, incidentOccurred, options) {
-  data = verifyData(data, incidentOccurred);
-  groupsData.argumentType = groupsData.argumentAxisType = null;
+  let validData = data;
+  validData = verifyData(validData, incidentOccurred);
+  groupsData.argumentType = null;
+  groupsData.argumentAxisType = null;
   processGroups(groupsData.groups);
   resetArgumentAxes(groupsData.argumentAxes);
-  checkType(data, groupsData, options.checkTypeForAllData);
+  checkType(validData, groupsData, options.checkTypeForAllData);
   checkAxisType(groupsData, incidentOccurred);
   if (options.convertToAxisDataType) {
-    data = parse(data, prepareParsers(groupsData, incidentOccurred));
+    validData = parse(validData, prepareParsers(groupsData, incidentOccurred));
   }
-  groupPieData(data, groupsData);
-  const dataByArgumentFields = sortData(data, groupsData, options, getUniqueArgumentFields(groupsData));
+  groupPieData(validData, groupsData);
+  const dataByArgumentFields = sortData(validData, groupsData, options, getUniqueArgumentFields(groupsData));
   return dataByArgumentFields;
 };
 exports.validateData = validateData;
@@ -278373,18 +279652,10 @@ var _renderer = __webpack_require__(15232);
 var _title = __webpack_require__(69638);
 var _utils = __webpack_require__(98013);
 /* eslint-disable import/no-import-module-exports */
-/* eslint-disable no-return-assign */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const _Number = Number;
@@ -278421,7 +279692,7 @@ const parsePosition = _enumParser([OUTSIDE, INSIDE]);
 const parseItemsAlignment = _enumParser([LEFT, CENTER, RIGHT]);
 function getState(state, color, stateName) {
   if (!state) {
-    return;
+    return undefined;
   }
   const colorFromAction = state.fill;
   return (0, _extend2.extend)({}, {
@@ -278596,6 +279867,10 @@ function isCircle(type) {
 function inRect(rect, x, y) {
   return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
 }
+function decreaseItemCount(layoutOptions, countItems) {
+  layoutOptions.altCountItem += 1;
+  return _ceil(countItems / layoutOptions.altCountItem);
+}
 function checkLinesSize(lines, layoutOptions, countItems, margins) {
   const position = {
     x: 0,
@@ -278627,10 +279902,6 @@ function checkLinesSize(lines, layoutOptions, countItems, margins) {
   }
   return undefined;
 }
-function decreaseItemCount(layoutOptions, countItems) {
-  layoutOptions.altCountItem += 1;
-  return _ceil(countItems / layoutOptions.altCountItem);
-}
 function getLineLength(line, layoutOptions) {
   return line.reduce((lineLength, item) => {
     const offset = item.offset || layoutOptions.spacing;
@@ -278655,30 +279926,26 @@ function getInitPositionForDirection(line, layoutOptions, maxLineLength) {
   }
   return initPosition;
 }
-function getPos(layoutOptions) {
-  switch (layoutOptions.itemTextPosition) {
-    case BOTTOM:
-      return {
-        horizontal: CENTER,
-        vertical: TOP
-      };
-    case TOP:
-      return {
-        horizontal: CENTER,
-        vertical: BOTTOM
-      };
-    case LEFT:
-      return {
-        horizontal: RIGHT,
-        vertical: CENTER
-      };
-    case RIGHT:
-      return {
-        horizontal: LEFT,
-        vertical: CENTER
-      };
-    // no default
+const ITEM_ALIGNMENT_BY_TEXT_POSITION = {
+  [BOTTOM]: {
+    horizontal: CENTER,
+    vertical: TOP
+  },
+  [TOP]: {
+    horizontal: CENTER,
+    vertical: BOTTOM
+  },
+  [LEFT]: {
+    horizontal: RIGHT,
+    vertical: CENTER
+  },
+  [RIGHT]: {
+    horizontal: LEFT,
+    vertical: CENTER
   }
+};
+function getPos(layoutOptions) {
+  return ITEM_ALIGNMENT_BY_TEXT_POSITION[layoutOptions.itemTextPosition];
 }
 function getLines(lines, layoutOptions, itemIndex) {
   const tableLine = {};
@@ -278693,14 +279960,15 @@ function getLines(lines, layoutOptions, itemIndex) {
     tableLine.firstLine = lines[lines.length - 1];
     tableLine.secondLine = lines[lines.length - 2];
   } else {
-    tableLine.firstLine = tableLine.secondLine = lines[lines.length - 1];
+    tableLine.secondLine = lines[lines.length - 1];
+    tableLine.firstLine = tableLine.secondLine;
   }
   return tableLine;
 }
 function setMaxInLine(line, measure) {
-  const maxLineSize = line.reduce((maxLineSize, item) => {
-    const itemMeasure = item ? item[measure] : maxLineSize;
-    return _max(maxLineSize, itemMeasure);
+  const maxLineSize = line.reduce((currentMax, item) => {
+    const itemMeasure = item ? item[measure] : currentMax;
+    return _max(currentMax, itemMeasure);
   }, 0);
   line.forEach(item => {
     if (item) {
@@ -278722,17 +279990,14 @@ function transpose(array) {
   }
   return transposeArray;
 }
+const TEXT_ALIGNMENT_BY_POSITION = {
+  [TOP]: CENTER,
+  [BOTTOM]: CENTER,
+  [LEFT]: RIGHT,
+  [RIGHT]: LEFT
+};
 function getAlign(position) {
-  switch (position) {
-    case TOP:
-    case BOTTOM:
-      return CENTER;
-    case LEFT:
-      return RIGHT;
-    case RIGHT:
-      return LEFT;
-    // no default
-  }
+  return TEXT_ALIGNMENT_BY_POSITION[position];
 }
 let getMarkerCreator = function (type) {
   return isCircle(type) ? createCircleMarker : createSquareMarker;
@@ -278768,11 +280033,13 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
   }
   update(data, options) {
     let themeManagerTitleOptions = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-    data ?? (data = []);
-    options = this._options = parseOptions(options, this._textField, this._allowInsidePosition) || {};
-    const initMarkerSize = options.markerSize;
+    let legendData = data;
+    legendData ?? (legendData = []);
+    const legendOptions = parseOptions(options, this._textField, this._allowInsidePosition) || {};
+    this._options = legendOptions;
+    const initMarkerSize = legendOptions.markerSize;
     this._updated = true;
-    this._data = data.map(dataItem => {
+    this._data = legendData.map(dataItem => {
       dataItem.size = _Number(dataItem.size > 0 ? dataItem.size : initMarkerSize);
       dataItem.marker = getAttributes(dataItem, dataItem.states.normal);
       Object.defineProperty(dataItem.marker, 'size', {
@@ -278788,7 +280055,8 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
           return dataItem.states.normal.opacity;
         },
         set(value) {
-          dataItem.states.normal.opacity = dataItem.states.hover.opacity = value;
+          dataItem.states.normal.opacity = value;
+          dataItem.states.hover.opacity = value;
           dataItem.states.selection.opacity = value;
         }
       });
@@ -278802,9 +280070,9 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
       });
       return dataItem;
     });
-    if (options.customizeItems) {
-      const restoreNames = paintFills(data, painter(this._renderer.root.element));
-      this._data = options.customizeItems(data.slice()) || data;
+    if (legendOptions.customizeItems) {
+      const restoreNames = paintFills(legendData, painter(this._renderer.root.element));
+      this._data = legendOptions.customizeItems(legendData.slice()) || legendData;
       restoreNames();
     }
     this._boundingRect = {
@@ -278824,8 +280092,8 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
       });
     }
     if (this._title) {
-      const titleOptions = options.title;
-      themeManagerTitleOptions.horizontalAlignment = getTitleHorizontalAlignment(options);
+      const titleOptions = legendOptions.title;
+      themeManagerTitleOptions.horizontalAlignment = getTitleHorizontalAlignment(legendOptions);
       this._title.update(themeManagerTitleOptions, titleOptions);
     }
     this.erase();
@@ -278872,7 +280140,9 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
       maxBBoxHeight = _max(maxBBoxHeight, bBox.height);
     });
     if (options.equalRowHeight) {
-      this._items.forEach(item => item.bBox.height = maxBBoxHeight);
+      this._items.forEach(item => {
+        item.bBox.height = maxBBoxHeight;
+      });
     }
   }
   _updateElementsPosition(width, height) {
@@ -278890,11 +280160,10 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
     }
   }
   _createItems(items) {
-    const that = this;
-    const options = that._options;
-    const renderer = that._renderer;
+    const options = this._options;
+    const renderer = this._renderer;
     const createMarker = getMarkerCreator(options.markerShape);
-    that._markersId = {};
+    this._markersId = {};
     const templateFunction = !options.markerTemplate ? (dataItem, group) => {
       const attrs = dataItem.marker;
       createMarker(renderer, attrs.size).attr({
@@ -278905,13 +280174,13 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
         element: group
       });
     } : options.markerTemplate;
-    const template = that._widget._getTemplate(templateFunction);
+    const template = this._widget._getTemplate(templateFunction);
     const modelOf = options.markerTemplate ? dataItem => paintedItem(dataItem, painter(renderer.root.element)) : dataItem => dataItem;
-    const markersGroup = that._markersGroup;
+    const markersGroup = this._markersGroup;
     markersGroup.css((0, _utils.patchFontOptions)(options.font));
-    that._deferredItems = [];
-    that._templatesGroups = [];
-    that._items = (items || []).map((dataItem, i) => {
+    this._deferredItems = [];
+    this._templatesGroups = [];
+    this._items = (items || []).map((dataItem, i) => {
       const stateOfDataItem = dataItem.states;
       const normalState = stateOfDataItem.normal;
       const normalStateFill = normalState.fill;
@@ -278929,10 +280198,10 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
       const markerGroup = renderer.g().attr({
         class: 'dxl-marker'
       }).append(itemGroup);
-      that._deferredItems[i] = (0, _deferred.Deferred)();
-      that._templatesGroups.push(markerGroup);
+      this._deferredItems[i] = (0, _deferred.Deferred)();
+      this._templatesGroups.push(markerGroup);
       const item = {
-        label: that._createLabel(dataItem, itemGroup),
+        label: this._createLabel(dataItem, itemGroup),
         marker: markerGroup,
         renderer,
         group: itemGroup,
@@ -278945,20 +280214,20 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
         itemTextPosition: options.itemTextPosition,
         markerOffset: 0,
         bBoxes: [],
-        renderMarker(state) {
+        renderMarker: state => {
           dataItem.marker = getAttributes(item, state, dataItem.size);
           markerGroup.clear();
           template.render({
             model: modelOf(dataItem),
             container: markerGroup.element,
-            onRendered: that._deferredItems[i].resolve
+            onRendered: this._deferredItems[i].resolve
           });
         }
       };
       item.renderMarker(states.normal);
-      that._createHint(dataItem, itemGroup);
+      this._createHint(dataItem, itemGroup);
       if (dataItem.id !== undefined) {
-        that._markersId[dataItem.id] = i;
+        this._markersId[dataItem.id] = i;
       }
       return item;
     });
@@ -278985,9 +280254,19 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
   // The name is chosen to be opposite for `draw`
   erase() {
     const insideLegendGroup = this._insideLegendGroup;
-    insideLegendGroup && insideLegendGroup.dispose();
+    if (insideLegendGroup) {
+      insideLegendGroup.dispose();
+    }
     // @ts-expect-error erase() drops the drawn state
-    this._insideLegendGroup = this._markersGroup = this._x1 = this._x2 = this._y2 = this._y2 = null;
+    this._insideLegendGroup = null;
+    // @ts-expect-error erase() drops the drawn state
+    this._markersGroup = null;
+    // @ts-expect-error erase() drops the drawn state
+    this._x1 = null;
+    // @ts-expect-error erase() drops the drawn state
+    this._x2 = null;
+    // @ts-expect-error erase() drops the drawn state
+    this._y2 = null;
     return this;
   }
   _locateElements(locationOptions) {
@@ -278995,14 +280274,20 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
     this._locateRowsColumns(locationOptions);
   }
   _moveInInitialValues() {
-    this._title.hasText() && this._title.shift(0, 0);
-    this._legendGroup && this._legendGroup.move(0, 0);
-    this._background && this._background.attr({
-      x: 0,
-      y: 0,
-      width: 0,
-      height: 0
-    });
+    if (this._title.hasText()) {
+      this._title.shift(0, 0);
+    }
+    if (this._legendGroup) {
+      this._legendGroup.move(0, 0);
+    }
+    if (this._background) {
+      this._background.attr({
+        x: 0,
+        y: 0,
+        width: 0,
+        height: 0
+      });
+    }
   }
   applySelected(id) {
     applyMarkerState(id, this._markersId, this._items, 'selection');
@@ -279108,6 +280393,9 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
     let measure = layoutOptions.altMeasure;
     lines.forEach(line => setMaxInLine(line, measure));
     measure = layoutOptions.measure;
+    function processLine(line) {
+      setMaxInLine(line, measure);
+    }
     if (layoutOptions.itemsAlignment) {
       if (layoutOptions.markerOffset) {
         for (i = 0; i < lines.length;) {
@@ -279118,9 +280406,6 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
       }
     } else {
       transpose(lines).forEach(processLine);
-    }
-    function processLine(line) {
-      setMaxInLine(line, measure);
     }
   }
   _applyItemPosition(lines, layoutOptions) {
@@ -279263,14 +280548,15 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
     const box = this._insideLegendGroup.getBBox();
     const verticalPadding = this._background ? 2 * this._options.paddingTopBottom : 0;
     box.height = markerBox.height + titleBox.height + verticalPadding;
-    titleBox.width > box.width && (box.width = titleBox.width);
+    if (titleBox.width > box.width) {
+      box.width = titleBox.width;
+    }
     return box;
   }
   getActionCallback(point) {
-    const that = this;
-    if (that._options.visible) {
-      return function (act) {
-        that[act](point.index);
+    if (this._options.visible) {
+      return act => {
+        this[act](point.index);
       };
     }
     return _common.noop;
@@ -279312,8 +280598,12 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
         translateY: y - this._boundingRect.y
       });
     }
-    this._title && this._shiftTitle(this._boundingRect.widthWithoutMargins);
-    this._markersGroup && this._shiftMarkers();
+    if (this._title) {
+      this._shiftTitle(this._boundingRect.widthWithoutMargins);
+    }
+    if (this._markersGroup) {
+      this._shiftMarkers();
+    }
     if (this._insideLegendGroup) box = this._legendGroup.getBBox();
     this._x1 = box.x;
     this._y1 = box.y;
@@ -279373,23 +280663,37 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
     return x >= this._x1 && x <= this._x2 && y >= this._y1 && y <= this._y2;
   }
   getItemByCoord(x, y) {
+    let localX = x;
+    let localY = y;
     const items = this._items;
     const legendGroup = this._insideLegendGroup;
-    x -= legendGroup.attr('translateX');
-    y -= legendGroup.attr('translateY');
+    localX -= legendGroup.attr('translateX');
+    localY -= legendGroup.attr('translateY');
     for (const item of items) {
-      if (inRect(item.tracker, x, y)) {
+      if (inRect(item.tracker, localX, localY)) {
         return item.tracker;
       }
     }
     return null;
   }
   dispose() {
-    this._title && this._title.dispose();
+    if (this._title) {
+      this._title.dispose();
+    }
     // @ts-expect-error dispose() drops the references
-    this._legendGroup = this._insideLegendGroup = this._title = this._renderer = null;
+    this._legendGroup = null;
     // @ts-expect-error dispose() drops the references
-    this._options = this._data = this._items = null;
+    this._insideLegendGroup = null;
+    // @ts-expect-error dispose() drops the references
+    this._title = null;
+    // @ts-expect-error dispose() drops the references
+    this._renderer = null;
+    // @ts-expect-error dispose() drops the references
+    this._options = null;
+    // @ts-expect-error dispose() drops the references
+    this._data = null;
+    // @ts-expect-error dispose() drops the references
+    this._items = null;
     return this;
   }
   // BaseWidget_layout_implementation
@@ -279430,12 +280734,11 @@ let Legend = exports.Legend = class Legend extends _layout_element.LayoutElement
 const plugin = exports.plugin = {
   name: 'legend',
   init() {
-    const that = this;
     const group = this._renderer.g().attr({
       class: `${this._rootClassPrefix}-legend`
-    }).enableLinks().append(that._renderer.root);
-    that._legend = new Legend({
-      renderer: that._renderer,
+    }).enableLinks().append(this._renderer.root);
+    this._legend = new Legend({
+      renderer: this._renderer,
       group,
       widget: this,
       itemGroupClass: `${this._rootClassPrefix}-item`,
@@ -279448,13 +280751,12 @@ const plugin = exports.plugin = {
         };
       }
     });
-    that._layout.add(that._legend);
+    this._layout.add(this._legend);
   },
   extenders: {
     _applyTilesAppearance() {
-      const that = this;
       this._items.forEach(item => {
-        that._applyLegendItemStyle(item.id, item.getState());
+        this._applyLegendItemStyle(item.id, item.getState());
       });
     },
     _buildNodes() {
@@ -279586,73 +280888,9 @@ var _index = __webpack_require__(61210);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const downPointerEventName = _pointer.default.down;
 const movePointerEventName = _pointer.default.move;
-class Tracker {
-  constructor(parameters) {
-    this._initHandlers(parameters);
-  }
-  _initHandlers(parameters) {
-    const document = _dom_adapter.domAdapter.getDocument();
-    const getCoords = function (e) {
-      // TODO: Looks like "eventData" just returns e.pageX, e.pageY. Investigate and use just
-      // e.pageX, e.pageY is possible. Don't forget about touch.
-      const data = (0, _index.eventData)(e);
-      const offset = parameters.widget._renderer.getRootOffset();
-      return [data.x - offset.left, data.y - offset.top];
-    };
-    const params = Object.assign(parameters, {
-      getCoords
-    });
-    parameters.root.on(_click.name, clickHandler);
-    parameters.root.on(downPointerEventName, downHandler);
-    _events_engine.default.on(document, downPointerEventName, downHandler);
-    _events_engine.default.on(document, movePointerEventName, moveHandler);
-    this._disposeHandlers = function () {
-      parameters.root.off(_click.name, clickHandler);
-      parameters.root.off(downPointerEventName, downHandler);
-      _events_engine.default.off(document, downPointerEventName, downHandler);
-      _events_engine.default.off(document, movePointerEventName, moveHandler);
-    };
-    function clickHandler(e) {
-      processClick(e, params);
-    }
-    // Previously "stopPropagation" was called from the "downHandler" - so event triggered on "root"
-    // is not then triggered on "document".
-    // Unfortunately it occurred (during T396917) that on touch devices calling "stopPropagation"
-    // prevents the following "dxclick" event.
-    // Generally I think it would be better to use only (dxpointerdown, dxpointermove, dxpointerup)
-    // events (of course click is then implemented manually).
-    // But for now removing "stopPropagation" will suffice - it can be implemented faster and with
-    // less changes, there are no known drawbacks in it.
-    // We use "stopPropagation" to prevent unexpected scrolling or zooming when widget has some own
-    // scrolling behavior and is located inside another widget
-    // (like dxScrollable) with its own scrolling behavior - dxTreeMap does not have own scrolling
-    // behavior.
-    let isRootDown = false;
-    function downHandler(e) {
-      if (isRootDown) {
-        isRootDown = false;
-      } else {
-        if (parameters.getData(e) !== undefined) {
-          isRootDown = true;
-        }
-        moveHandler(e);
-      }
-    }
-    function moveHandler(e) {
-      processHover(e, parameters);
-      parameters.widget._getOption('tooltip').enabled && processTooltip(e, parameters);
-    }
-  }
-  dispose() {
-    this._disposeHandlers();
-  }
-}
-exports.Tracker = Tracker;
 function processClick(e, params) {
   const id = params.getData(e);
   if (id >= 0) {
@@ -279681,6 +280919,70 @@ function processTooltip(e, params) {
     params.widget.hideTooltip();
   }
 }
+class Tracker {
+  constructor(parameters) {
+    this._initHandlers(parameters);
+  }
+  _initHandlers(parameters) {
+    const document = _dom_adapter.domAdapter.getDocument();
+    const getCoords = function (e) {
+      // TODO: Looks like "eventData" just returns e.pageX, e.pageY. Investigate and use just
+      // e.pageX, e.pageY is possible. Don't forget about touch.
+      const data = (0, _index.eventData)(e);
+      const offset = parameters.widget._renderer.getRootOffset();
+      return [data.x - offset.left, data.y - offset.top];
+    };
+    const params = Object.assign(parameters, {
+      getCoords
+    });
+    function clickHandler(e) {
+      processClick(e, params);
+    }
+    parameters.root.on(_click.name, clickHandler);
+    function moveHandler(e) {
+      processHover(e, parameters);
+      if (parameters.widget._getOption('tooltip').enabled) {
+        processTooltip(e, parameters);
+      }
+    }
+    // Previously "stopPropagation" was called from the "downHandler" - so event triggered on "root"
+    // is not then triggered on "document".
+    // Unfortunately it occurred (during T396917) that on touch devices calling "stopPropagation"
+    // prevents the following "dxclick" event.
+    // Generally I think it would be better to use only (dxpointerdown, dxpointermove, dxpointerup)
+    // events (of course click is then implemented manually).
+    // But for now removing "stopPropagation" will suffice - it can be implemented faster and with
+    // less changes, there are no known drawbacks in it.
+    // We use "stopPropagation" to prevent unexpected scrolling or zooming when widget has some own
+    // scrolling behavior and is located inside another widget
+    // (like dxScrollable) with its own scrolling behavior - dxTreeMap does not have own scrolling
+    // behavior.
+    let isRootDown = false;
+    function downHandler(e) {
+      if (isRootDown) {
+        isRootDown = false;
+      } else {
+        if (parameters.getData(e) !== undefined) {
+          isRootDown = true;
+        }
+        moveHandler(e);
+      }
+    }
+    parameters.root.on(downPointerEventName, downHandler);
+    _events_engine.default.on(document, downPointerEventName, downHandler);
+    _events_engine.default.on(document, movePointerEventName, moveHandler);
+    this._disposeHandlers = function () {
+      parameters.root.off(_click.name, clickHandler);
+      parameters.root.off(downPointerEventName, downHandler);
+      _events_engine.default.off(document, downPointerEventName, downHandler);
+      _events_engine.default.off(document, movePointerEventName, moveHandler);
+    };
+  }
+  dispose() {
+    this._disposeHandlers();
+  }
+}
+exports.Tracker = Tracker;
 
 /***/ },
 
@@ -279704,14 +281006,10 @@ var _plaque = __webpack_require__(16706);
 var _tooltip = __webpack_require__(94371);
 var _utils = __webpack_require__(98013);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const {
@@ -279757,21 +281055,22 @@ function coreAnnotation(options, contentTemplate) {
         x,
         y
       } = _ref;
-      const that = this;
       const {
-        options
-      } = that;
-      if (tooltip.annotation !== that) {
-        tooltip.setTemplate(options.tooltipTemplate);
+        options: annotationOptions
+      } = this;
+      if (tooltip.annotation !== this) {
+        tooltip.setTemplate(annotationOptions.tooltipTemplate);
         const callback = result => {
-          result && (tooltip.annotation = that);
+          if (result) {
+            tooltip.annotation = this;
+          }
         };
-        callback(tooltip.show(options, {
+        callback(tooltip.show(annotationOptions, {
           x,
           y
         }, {
-          target: options
-        }, options.customizeTooltip, callback));
+          target: annotationOptions
+        }, annotationOptions.customizeTooltip, callback));
       } else if (!tooltip.isCursorOnTooltip(x, y)) {
         tooltip.move(x, y);
       }
@@ -279838,7 +281137,9 @@ let createAnnotations = function (widget, items, commonAnnotationSettings, custo
     }, customizedItem);
     const templateFunction = getTemplateFunction(options, widget);
     const annotation = templateFunction && (0, _extend.extend)(true, pullOptions(options), coreAnnotation(options, widget._getTemplate(templateFunction)));
-    annotation && arr.push(annotation);
+    if (annotation) {
+      arr.push(annotation);
+    }
     return arr;
   }, []);
 };
@@ -279865,22 +281166,30 @@ const chartPlugin = {
         var _series;
         [series] = this.series.filter(s => s.name === annotation.series);
         axis = (_series = series) === null || _series === void 0 ? void 0 : _series.getValueAxis();
-        (0, _type.isDefined)(axis) && (pane = axis.pane);
+        if ((0, _type.isDefined)(axis)) {
+          pane = axis.pane;
+        }
       }
       if ((0, _type.isDefined)(argument)) {
         if (series) {
           const center = series.getPointCenterByArg(argument);
-          center && (coords[argCoordName] = center[argCoordName]);
+          if (center) {
+            coords[argCoordName] = center[argCoordName];
+          }
         } else {
           coords[argCoordName] = argAxis.getTranslator().translate(argument);
         }
-        !(0, _type.isDefined)(pane) && (pane = argAxis.pane);
+        if (!(0, _type.isDefined)(pane)) {
+          pane = argAxis.pane;
+        }
       }
       const value = (_axis2 = axis) === null || _axis2 === void 0 ? void 0 : _axis2.validateUnit(annotation.value);
       if ((0, _type.isDefined)(value)) {
         var _axis3;
         coords[valCoordName] = (_axis3 = axis) === null || _axis3 === void 0 ? void 0 : _axis3.getTranslator().translate(value);
-        !(0, _type.isDefined)(pane) && (0, _type.isDefined)(axis) && (pane = axis.pane);
+        if (!(0, _type.isDefined)(pane) && (0, _type.isDefined)(axis)) {
+          pane = axis.pane;
+        }
       }
       coords.canvas = this._getCanvasForPane(pane);
       if ((0, _type.isDefined)(coords[argCoordName]) && !(0, _type.isDefined)(value)) {
@@ -280000,7 +281309,8 @@ const polarChartPlugin = {
         }
       }
       if (annotation.series && !(0, _type.isDefined)(pointCoords)) {
-        coords.x = coords.y = undefined;
+        coords.x = undefined;
+        coords.y = undefined;
       }
       return coords;
     },
@@ -280065,11 +281375,10 @@ const vectorMapPlugin = {
   },
   extenders: {
     _prepareExtraElements() {
-      const that = this;
       const renderElements = () => {
-        that._renderExtraElements();
+        this._renderExtraElements();
       };
-      that._annotations._offTracker = that._tracker.on({
+      this._annotations._offTracker = this._tracker.on({
         move: renderElements,
         zoom: renderElements,
         end: renderElements
@@ -280143,7 +281452,9 @@ const corePlugin = {
     this._annotationsGroup.linkRemove().linkOff();
     _events_engine.default.off(getDocument(), DOT_EVENT_NS);
     this._annotationsGroup.off(DOT_EVENT_NS);
-    this._annotations.tooltip && this._annotations.tooltip.dispose();
+    if (this._annotations.tooltip) {
+      this._annotations.tooltip.dispose();
+    }
   },
   extenders: {
     _createHtmlStructure() {
@@ -280183,7 +281494,8 @@ const corePlugin = {
     },
     _setAnnotationTooltipOptions() {
       const tooltipOptions = (0, _extend.extend)({}, this._getOption('tooltip'));
-      tooltipOptions.contentTemplate = tooltipOptions.customizeTooltip = undefined;
+      tooltipOptions.contentTemplate = undefined;
+      tooltipOptions.customizeTooltip = undefined;
       this._annotations.tooltip.update(tooltipOptions);
     },
     _getAnnotationCoords() {
@@ -280371,12 +281683,8 @@ var _utils = __webpack_require__(98013);
 var _utils2 = __webpack_require__(49143);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/method-signature-style */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable consistent-return */
 /* eslint-disable max-classes-per-file */
 /* eslint-disable max-depth */
-/* eslint-disable no-nested-ternary */
 
 const {
   log
@@ -280707,7 +282015,9 @@ class BaseWidget extends _dom_component.default {
     this._requestChange(['CONTAINER_SIZE']);
     const visible = this._isVisible();
     this._toggleParentsScrollSubscription(visible);
-    !visible && this._stopCurrentHandling();
+    if (!visible) {
+      this._stopCurrentHandling();
+    }
   }
   _toggleParentsScrollSubscription(subscribe) {
     let $parents = (0, _renderer.renderer)(this._renderer.root.element).parents();
@@ -280752,8 +282062,8 @@ class BaseWidget extends _dom_component.default {
     const size = this.option('size') || {};
     const margin = this.option('margin') || {};
     const defaultCanvas = this._getDefaultSize() || {};
-    const getSizeOfSide = (size, side, getter) => {
-      if (sizeIsValid(size[side]) || !(0, _window.hasWindow)()) {
+    const getSizeOfSide = (sizeOption, side, getter) => {
+      if (sizeIsValid(sizeOption[side]) || !(0, _window.hasWindow)()) {
         return 0;
       }
       const elementSize = getter(this._$element);
@@ -280803,7 +282113,10 @@ class BaseWidget extends _dom_component.default {
   _getOption(name, isScalar) {
     const theme = this._themeManager.theme(name);
     const option = this.option(name);
-    return isScalar ? option !== undefined ? option : theme : (0, _extend.extend)(true, {}, theme, option);
+    if (isScalar) {
+      return option !== undefined ? option : theme;
+    }
+    return (0, _extend.extend)(true, {}, theme, option);
   }
   _setupResizeHandler() {
     const redrawOnResize = (0, _utils.parseScalar)(this._getOption('redrawOnResize', true), true);
@@ -280830,7 +282143,9 @@ class BaseWidget extends _dom_component.default {
   }
   endUpdate() {
     super.endUpdate();
-    this._isUpdateAllowed() && this._resumeChanges();
+    if (this._isUpdateAllowed()) {
+      this._resumeChanges();
+    }
     return this;
   }
   option() {
@@ -280845,6 +282160,7 @@ class BaseWidget extends _dom_component.default {
     } else {
       return baseOptionMethod.apply(this, args);
     }
+    return undefined;
   }
   _getActionForUpdating(args) {
     return () => {
@@ -280889,7 +282205,9 @@ class BaseWidget extends _dom_component.default {
         partialChangeOptionsName.push(name);
       } else {
         options.forEach(op => {
-          fullName.indexOf(op) >= 0 && partialChangeOptionsName.push(op);
+          if (fullName.indexOf(op) >= 0) {
+            partialChangeOptionsName.push(op);
+          }
         });
         if (sections.length === 1) {
           if ((0, _type.type)(value) === 'object') {
@@ -280904,7 +282222,7 @@ class BaseWidget extends _dom_component.default {
         }
       }
     }
-    return partialChangeOptionsName.filter((value, index, self) => self.indexOf(value) === index);
+    return partialChangeOptionsName.filter((optionName, index, self) => self.indexOf(optionName) === index);
   }
   _checkOptionsForPartialUpdate(optionObject, options) {
     return !Object.keys(optionObject).some(key => !options.includes(key));
@@ -281064,23 +282382,30 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const {
   ERROR_MESSAGES
 } = _errors_warnings.default;
 function createEventTrigger(eventsMap, callbackGetter) {
+  let events = eventsMap;
+  let getCallback = callbackGetter;
   let triggers = {};
-  (0, _iterator.each)(eventsMap, (name, info) => {
+  function createEvent(name) {
+    const eventInfo = events[name];
+    triggers[eventInfo.name] = getCallback(name, eventInfo.actionSettings);
+  }
+  (0, _iterator.each)(events, (name, info) => {
     if (info.name) {
       createEvent(name);
     }
   });
   let changes;
+  function triggerEvent(name, arg, complete) {
+    triggers[name](arg);
+    complete === null || complete === void 0 || complete();
+  }
   triggerEvent.change = function (name) {
-    const eventInfo = eventsMap[name];
+    const eventInfo = events[name];
     if (eventInfo) {
       (changes = changes || {})[name] = eventInfo;
     }
@@ -281096,17 +282421,13 @@ function createEventTrigger(eventsMap, callbackGetter) {
   };
   triggerEvent.dispose = function () {
     // @ts-expect-error dispose() drops the references
-    eventsMap = callbackGetter = triggers = null;
+    events = null;
+    // @ts-expect-error dispose() drops the references
+    getCallback = null;
+    // @ts-expect-error dispose() drops the references
+    triggers = null;
   };
   return triggerEvent;
-  function createEvent(name) {
-    const eventInfo = eventsMap[name];
-    triggers[eventInfo.name] = callbackGetter(name, eventInfo.actionSettings);
-  }
-  function triggerEvent(name, arg, complete) {
-    triggers[name](arg);
-    complete === null || complete === void 0 || complete();
-  }
 }
 let createIncidentOccurred = function (widgetName, eventTrigger) {
   return function incidentOccurred(id, args) {
@@ -281124,16 +282445,6 @@ let createIncidentOccurred = function (widgetName, eventTrigger) {
   };
 };
 exports.createIncidentOccurred = createIncidentOccurred;
-function getResizeManager(resizeCallback) {
-  return (observe, unsubscribe) => {
-    const {
-      handler,
-      dispose
-    } = createDeferredHandler(resizeCallback, unsubscribe);
-    observe(handler);
-    return dispose;
-  };
-}
 function createDeferredHandler(callback, unsubscribe) {
   let timeout;
   const handler = function () {
@@ -281146,6 +282457,16 @@ function createDeferredHandler(callback, unsubscribe) {
       clearTimeout(timeout);
       unsubscribe(handler);
     }
+  };
+}
+function getResizeManager(resizeCallback) {
+  return (observe, unsubscribe) => {
+    const {
+      handler,
+      dispose
+    } = createDeferredHandler(resizeCallback, unsubscribe);
+    observe(handler);
+    return dispose;
   };
 }
 function createResizeHandler(contentElement, redrawOnResize, resize) {
@@ -281270,13 +282591,13 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports.plugin = void 0;
 var _common = __webpack_require__(42291);
-var _m_data_helper = __webpack_require__(16780);
+var _data_helper = __webpack_require__(5576);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-syntax */
 
 const {
   postCtor
-} = _m_data_helper.DataHelperMixin;
+} = _data_helper.DataHelperMixin;
 let name;
 const members = {
   _dataSourceLoadErrorHandler() {
@@ -281301,9 +282622,9 @@ const members = {
     return (_this$_dataSource = this._dataSource) === null || _this$_dataSource === void 0 ? void 0 : _this$_dataSource.items();
   }
 };
-for (name in _m_data_helper.DataHelperMixin) {
+for (name in _data_helper.DataHelperMixin) {
   if (name !== 'postCtor') {
-    members[name] = _m_data_helper.DataHelperMixin[name];
+    members[name] = _data_helper.DataHelperMixin[name];
   }
 }
 const plugin = exports.plugin = {
@@ -281392,12 +282713,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable no-restricted-globals */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const pointerActions = [_pointer.default.down, _pointer.default.move].join(' ');
 const BUTTON_SIZE = 35;
@@ -281447,13 +282762,13 @@ function getValidFormats() {
   };
 }
 function validateFormat(format, incidentOccurred, validFormats) {
-  validFormats = validFormats || getValidFormats();
-  format = String(format).toUpperCase();
-  if (validFormats.supported.includes(format)) {
-    return format;
+  const formats = validFormats || getValidFormats();
+  const upperFormat = String(format).toUpperCase();
+  if (formats.supported.includes(upperFormat)) {
+    return upperFormat;
   }
-  if (validFormats.unsupported.includes(format)) {
-    incidentOccurred === null || incidentOccurred === void 0 || incidentOccurred('W2108', [format]);
+  if (formats.unsupported.includes(upperFormat)) {
+    incidentOccurred === null || incidentOccurred === void 0 || incidentOccurred('W2108', [upperFormat]);
   }
   return undefined;
 }
@@ -281466,19 +282781,6 @@ function getCreatorFunc(format) {
   }
   return _exporter.image.getData;
 }
-function print(imageSrc, options) {
-  const {
-    document
-  } = (0, _window.getWindow)();
-  const iFrame = document.createElement('iframe');
-  iFrame.onload = setPrint(imageSrc, options);
-  iFrame.style.position = 'fixed';
-  iFrame.style.width = '0';
-  iFrame.style.height = '0';
-  iFrame.style.right = '0';
-  iFrame.style.bottom = '0';
-  document.body.appendChild(iFrame);
-}
 function calculatePrintPageWidth(iFrameBody) {
   iFrameBody.style.width = A4WidthCm;
   const width = (0, _size.getWidth)(iFrameBody);
@@ -281486,6 +282788,7 @@ function calculatePrintPageWidth(iFrameBody) {
   return width;
 }
 function setPrint(imageSrc, options) {
+  let printImageSrc = imageSrc;
   return function () {
     let window = this.contentWindow;
     const img = window.document.createElement('img');
@@ -281506,8 +282809,21 @@ function setPrint(imageSrc, options) {
     window.addEventListener('afterprint', () => {
       setTimeout(removeFrame, 0); // timeout needed for FF
     });
-    img.src = imageSrc;
+    img.src = printImageSrc;
   };
+}
+function print(imageSrc, options) {
+  const {
+    document
+  } = (0, _window.getWindow)();
+  const iFrame = document.createElement('iframe');
+  iFrame.onload = setPrint(imageSrc, options);
+  iFrame.style.position = 'fixed';
+  iFrame.style.width = '0';
+  iFrame.style.height = '0';
+  iFrame.style.right = '0';
+  iFrame.style.bottom = '0';
+  document.body.appendChild(iFrame);
 }
 function getItemAttributes(options, type, itemIndex) {
   const x = BUTTON_SIZE - LIST_WIDTH;
@@ -281618,50 +282934,85 @@ const exportFromMarkup = function (markup, options) {
   (0, _exporter.export)(markup, options, getCreatorFunc(options.format));
 };
 exports.exportFromMarkup = exportFromMarkup;
-const getMarkup = widgets => combineMarkups(widgets).root.outerHTML;
-exports.getMarkup = getMarkup;
-const exportWidgets = function (widgets, options) {
-  options = options || {};
-  const markupInfo = combineMarkups(widgets, {
-    gridLayout: options.gridLayout,
-    verticalAlignment: options.verticalAlignment,
-    horizontalAlignment: options.horizontalAlignment
+function wrapItemsToElement(width, height, backgroundColor, _ref) {
+  let {
+    exportItems,
+    options,
+    compactView
+  } = _ref;
+  const rendererWrapper = getRendererWrapper(width, height, backgroundColor);
+  const getVOffset = item => {
+    const align = options.verticalAlignment;
+    const dy = exportItems.rowHeights[item.r] - item.height;
+    let alignOffset = 0;
+    if (align === 'bottom') {
+      alignOffset = dy;
+    } else if (align === 'center') {
+      alignOffset = dy / 2;
+    }
+    return exportItems.rowOffsets[item.r] + alignOffset;
+  };
+  const getHOffset = item => {
+    if (compactView) {
+      return item.hOffset;
+    }
+    const align = options.horizontalAlignment;
+    const colWidth = exportItems.itemWidth;
+    const dx = colWidth - item.width;
+    let alignOffset = 0;
+    if (align === 'right') {
+      alignOffset = dx;
+    } else if (align === 'center') {
+      alignOffset = dx / 2;
+    }
+    return item.c * colWidth + alignOffset;
+  };
+  exportItems.items.forEach(item => {
+    const container = rendererWrapper.createGroup();
+    container.attr({
+      translateX: getHOffset(item),
+      translateY: getVOffset(item)
+    });
+    container.element.appendChild(item.node);
+    container.append();
   });
-  options.width = markupInfo.width;
-  options.height = markupInfo.height;
-  exportFromMarkup(markupInfo.root, options);
-};
-exports.exportWidgets = exportWidgets;
+  const result = rendererWrapper.getRootContent();
+  rendererWrapper.dispose();
+  return result;
+}
 let combineMarkups = function (widgets) {
   let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-  if (!Array.isArray(widgets)) {
-    widgets = [[widgets]];
-  } else if (!Array.isArray(widgets[0])) {
-    widgets = widgets.map(item => [item]);
+  let widgetRows = widgets;
+  if (!Array.isArray(widgetRows)) {
+    widgetRows = [[widgetRows]];
+  } else if (!Array.isArray(widgetRows[0])) {
+    widgetRows = widgetRows.map(item => [item]);
   }
   const compactView = !options.gridLayout;
-  const exportItems = widgets.reduce((r, row, rowIndex) => {
-    const rowInfo = row.reduce((r, item, colIndex) => {
+  const exportItems = widgetRows.reduce((r, row, rowIndex) => {
+    const rowInfo = row.reduce((rowItems, item, colIndex) => {
       const size = item.getSize();
       const container = (0, _renderer.renderer)(item.element());
       const backgroundColor = (0, _css_variables.resolvedInScope)(item.option('backgroundColor') || (0, _themes.getTheme)(item.option('theme')).backgroundColor, container.get(0));
       const source = container.find('svg').get(0);
       const node = source.cloneNode(true);
       (0, _css_variables.copyResolvedStyles)(source, node);
-      backgroundColor && !r.backgroundColors.includes(backgroundColor) && r.backgroundColors.push(backgroundColor);
-      r.hOffset = r.width;
-      r.width += size.width;
-      r.height = Math.max(r.height, size.height);
-      r.itemWidth = Math.max(r.itemWidth, size.width);
-      r.items.push({
+      if (backgroundColor && !rowItems.backgroundColors.includes(backgroundColor)) {
+        rowItems.backgroundColors.push(backgroundColor);
+      }
+      rowItems.hOffset = rowItems.width;
+      rowItems.width += size.width;
+      rowItems.height = Math.max(rowItems.height, size.height);
+      rowItems.itemWidth = Math.max(rowItems.itemWidth, size.width);
+      rowItems.items.push({
         node,
         width: size.width,
         height: size.height,
         c: colIndex,
         r: rowIndex,
-        hOffset: r.hOffset
+        hOffset: rowItems.hOffset
       });
-      return r;
+      return rowItems;
     }, {
       items: [],
       height: 0,
@@ -281705,43 +283056,26 @@ let combineMarkups = function (widgets) {
   };
 };
 exports.combineMarkups = combineMarkups;
-function wrapItemsToElement(width, height, backgroundColor, _ref) {
-  let {
-    exportItems,
-    options,
-    compactView
-  } = _ref;
-  const rendererWrapper = getRendererWrapper(width, height, backgroundColor);
-  const getVOffset = item => {
-    const align = options.verticalAlignment;
-    const dy = exportItems.rowHeights[item.r] - item.height;
-    return exportItems.rowOffsets[item.r] + (align === 'bottom' ? dy : align === 'center' ? dy / 2 : 0);
-  };
-  const getHOffset = item => {
-    if (compactView) {
-      return item.hOffset;
-    }
-    const align = options.horizontalAlignment;
-    const colWidth = exportItems.itemWidth;
-    const dx = colWidth - item.width;
-    return item.c * colWidth + (align === 'right' ? dx : align === 'center' ? dx / 2 : 0);
-  };
-  exportItems.items.forEach(item => {
-    const container = rendererWrapper.createGroup();
-    container.attr({
-      translateX: getHOffset(item),
-      translateY: getVOffset(item)
-    });
-    container.element.appendChild(item.node);
-    container.append();
+const getMarkup = widgets => combineMarkups(widgets).root.outerHTML;
+exports.getMarkup = getMarkup;
+const exportWidgets = function (widgets, options) {
+  const exportOptions = options || {};
+  const markupInfo = combineMarkups(widgets, {
+    gridLayout: exportOptions.gridLayout,
+    verticalAlignment: exportOptions.verticalAlignment,
+    horizontalAlignment: exportOptions.horizontalAlignment
   });
-  const result = rendererWrapper.getRootContent();
-  rendererWrapper.dispose();
-  return result;
-}
+  exportOptions.width = markupInfo.width;
+  exportOptions.height = markupInfo.height;
+  exportFromMarkup(markupInfo.root, exportOptions);
+};
+exports.exportWidgets = exportWidgets;
 let ExportMenu = exports.ExportMenu = class ExportMenu {
   constructor(params) {
-    const renderer = this._renderer = params.renderer;
+    const {
+      renderer
+    } = params;
+    this._renderer = renderer;
     this._incidentOccurred = params.incidentOccurred;
     this._exportTo = params.exportTo;
     this._print = params.print;
@@ -281820,8 +283154,10 @@ let ExportMenu = exports.ExportMenu = class ExportMenu {
     this._options = options;
     if (options.formats) {
       options.formats = options.formats.reduce((r, format) => {
-        format = validateFormat(format, this._incidentOccurred, this.validFormats);
-        format && r.push(format);
+        const validFormat = validateFormat(format, this._incidentOccurred, this.validFormats);
+        if (validFormat) {
+          r.push(validFormat);
+        }
         return r;
       }, []);
     } else {
@@ -281980,15 +283316,16 @@ let ExportMenu = exports.ExportMenu = class ExportMenu {
 };
 // BaseWidget.js
 function getExportOptions(widget, exportOptions, fileName, format) {
-  if (format || exportOptions.format) {
-    format = validateFormat(format || exportOptions.format, widget._incidentOccurred);
+  let exportFormat = format;
+  if (exportFormat || exportOptions.format) {
+    exportFormat = validateFormat(exportFormat || exportOptions.format, widget._incidentOccurred);
   }
   const {
     width,
     height
   } = widget.getSize();
   return {
-    format: format || DEFAULT_EXPORT_FORMAT,
+    format: exportFormat || DEFAULT_EXPORT_FORMAT,
     fileName: fileName || exportOptions.fileName || 'file',
     backgroundColor: (0, _css_variables.resolvedInScope)(exportOptions.backgroundColor, (0, _renderer.renderer)(widget.element()).get(0)),
     width,
@@ -282115,7 +283452,6 @@ var _window = __webpack_require__(59974);
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable prefer-spread */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/init-declarations */
 
 const isServerSide = !(0, _window.hasWindow)();
@@ -282207,7 +283543,9 @@ function expand(target, name, expander) {
 function addPlugin(plugin) {
   const proto = this.prototype;
   proto._plugins.push(plugin);
-  plugin.fontFields && proto._fontFields.push.apply(proto._fontFields, plugin.fontFields);
+  if (plugin.fontFields) {
+    proto._fontFields.push.apply(proto._fontFields, plugin.fontFields);
+  }
   if (plugin.members) {
     (0, _extend2.extend)(this.prototype, plugin.members);
   }
@@ -282329,8 +283667,6 @@ var _utils = __webpack_require__(98013);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const _min = Math.min;
 const _max = Math.max;
@@ -282367,6 +283703,9 @@ function pickValue(value, map, defaultValue) {
   const val = (0, _utils.normalizeEnum)(value);
   return val in map ? map[val] : defaultValue;
 }
+function bringToEdge(primary) {
+  return primary < 2 ? 0 : 2;
+}
 function normalizeLayoutOptions(options) {
   const side = pickValue(options.side, sideMap, 1);
   const alignment = [pickValue(options.horizontalAlignment, horizontalAlignmentMap, ALIGN_MIDDLE), pickValue(options.verticalAlignment, verticalAlignmentMap, ALIGN_START)];
@@ -282379,9 +283718,6 @@ function normalizeLayoutOptions(options) {
     header: options.header,
     position: options.position
   };
-}
-function bringToEdge(primary) {
-  return primary < 2 ? 0 : 2;
 }
 function getConjugateSide(side) {
   return 1 - side;
@@ -282433,6 +283769,92 @@ function processBackward(item, rect, alignmentRect, fitRect, size, targetRect) {
   } else {
     item.element.move(itemRect, itemFitRect);
   }
+}
+function processBackwardHeaderRect(element, rect) {
+  const rectCopy = rect.slice();
+  const itemRect = processRectBackward(element, rectCopy, rectCopy);
+  itemRect[element.side] = rect[element.side];
+  itemRect[2 + element.side] = rect[2 + element.side];
+  return itemRect;
+}
+function makeHeader(header, weakElement) {
+  const {
+    side,
+    primary,
+    secondary
+  } = header;
+  return {
+    side,
+    primary,
+    secondary,
+    priority: 0,
+    element: {
+      measure(targetSize) {
+        const result = targetSize.slice();
+        const weakSize = weakElement.element.measure(targetSize.slice());
+        targetSize[primary] -= weakSize[primary];
+        const headerSize = header.element.measure(targetSize.slice());
+        headerSize[side] = Math.max(headerSize[side], weakSize[side]);
+        weakSize[side] = headerSize[side];
+        result[side] = weakSize[side];
+        weakElement.size = weakSize;
+        header.size = headerSize;
+        return result;
+      },
+      move(rect, fitRect) {
+        if (fitRect[2] - fitRect[0] < header.size[0] + weakElement.size[0] - BBOX_CEIL_CORRECTION) {
+          this.freeSpace();
+          return;
+        }
+        const weakRect = processBackwardHeaderRect(weakElement, fitRect);
+        fitRect[2 + weakElement.primary] = weakRect[weakElement.primary];
+        const headerFitReact = processBackwardHeaderRect(header, fitRect);
+        if (fitRect[2 + weakElement.primary] < rect[2 + weakElement.primary] && header.size[header.primary] > rect[2 + header.primary] - rect[header.primary]) {
+          rect[2 + weakElement.primary] = fitRect[2 + weakElement.primary];
+        }
+        let headerRect = processBackwardHeaderRect(header, rect);
+        if (headerRect[2 + weakElement.primary] > fitRect[2 + weakElement.primary]) {
+          rect[2 + weakElement.primary] = fitRect[2 + weakElement.primary];
+          headerRect = processBackwardHeaderRect(header, rect);
+        }
+        // @ts-expect-error the weak element (the export menu) ignores fitRect
+        weakElement.element.move(weakRect);
+        header.element.move(headerRect, headerFitReact);
+      },
+      freeSpace() {
+        header.element.freeSpace();
+        weakElement.element.freeSpace();
+      }
+    }
+  };
+}
+function processWeakItems(collection) {
+  const weakItem = collection.filter(item => item.weak === true)[0];
+  let headerItem;
+  if (weakItem) {
+    [headerItem] = collection.filter(item => weakItem.primary === item.primary && item.side === weakItem.side && item !== weakItem);
+  }
+  if (weakItem && headerItem) {
+    return [makeHeader(headerItem, weakItem)].concat(collection.filter(item => !(item === headerItem || item === weakItem)));
+  }
+  return collection;
+}
+function createTargets(targets) {
+  let i;
+  const ii = targets.length;
+  let collection = [];
+  let layout;
+  for (i = 0; i < ii; i += 1) {
+    layout = targets[i].layoutOptions();
+    if (layout) {
+      layout = normalizeLayoutOptions(layout);
+      layout.element = targets[i];
+      collection.push(layout);
+    }
+  }
+  collection.sort((a, b) => b.side - a.side || a.priority - b.priority);
+  collection = processWeakItems(collection);
+  return collection;
 }
 class Layout {
   constructor() {
@@ -282486,91 +283908,6 @@ class Layout {
     }
     return size;
   }
-}
-function createTargets(targets) {
-  let i;
-  const ii = targets.length;
-  let collection = [];
-  let layout;
-  for (i = 0; i < ii; i += 1) {
-    layout = targets[i].layoutOptions();
-    if (layout) {
-      layout = normalizeLayoutOptions(layout);
-      layout.element = targets[i];
-      collection.push(layout);
-    }
-  }
-  collection.sort((a, b) => b.side - a.side || a.priority - b.priority);
-  collection = processWeakItems(collection);
-  return collection;
-}
-function processWeakItems(collection) {
-  const weakItem = collection.filter(item => item.weak === true)[0];
-  let headerItem;
-  if (weakItem) {
-    [headerItem] = collection.filter(item => weakItem.primary === item.primary && item.side === weakItem.side && item !== weakItem);
-  }
-  if (weakItem && headerItem) {
-    return [makeHeader(headerItem, weakItem)].concat(collection.filter(item => !(item === headerItem || item === weakItem)));
-  }
-  return collection;
-}
-function processBackwardHeaderRect(element, rect) {
-  const rectCopy = rect.slice();
-  const itemRect = processRectBackward(element, rectCopy, rectCopy);
-  itemRect[element.side] = rect[element.side];
-  itemRect[2 + element.side] = rect[2 + element.side];
-  return itemRect;
-}
-function makeHeader(header, weakElement) {
-  const {
-    side,
-    primary,
-    secondary
-  } = header;
-  return {
-    side,
-    primary,
-    secondary,
-    priority: 0,
-    element: {
-      measure(targetSize) {
-        const result = targetSize.slice();
-        const weakSize = weakElement.element.measure(targetSize.slice());
-        targetSize[primary] -= weakSize[primary];
-        const headerSize = header.element.measure(targetSize.slice());
-        headerSize[side] = Math.max(headerSize[side], weakSize[side]);
-        result[side] = weakSize[side] = headerSize[side];
-        weakElement.size = weakSize;
-        header.size = headerSize;
-        return result;
-      },
-      move(rect, fitRect) {
-        if (fitRect[2] - fitRect[0] < header.size[0] + weakElement.size[0] - BBOX_CEIL_CORRECTION) {
-          this.freeSpace();
-          return;
-        }
-        const weakRect = processBackwardHeaderRect(weakElement, fitRect);
-        fitRect[2 + weakElement.primary] = weakRect[weakElement.primary];
-        const headerFitReact = processBackwardHeaderRect(header, fitRect);
-        if (fitRect[2 + weakElement.primary] < rect[2 + weakElement.primary] && header.size[header.primary] > rect[2 + header.primary] - rect[header.primary]) {
-          rect[2 + weakElement.primary] = fitRect[2 + weakElement.primary];
-        }
-        let headerRect = processBackwardHeaderRect(header, rect);
-        if (headerRect[2 + weakElement.primary] > fitRect[2 + weakElement.primary]) {
-          rect[2 + weakElement.primary] = fitRect[2 + weakElement.primary];
-          headerRect = processBackwardHeaderRect(header, rect);
-        }
-        // @ts-expect-error the weak element (the export menu) ignores fitRect
-        weakElement.element.move(weakRect);
-        header.element.move(headerRect, headerFitReact);
-      },
-      freeSpace() {
-        header.element.freeSpace();
-        weakElement.element.freeSpace();
-      }
-    }
-  };
 }
 var _default = exports["default"] = Layout;
 
@@ -282656,13 +283993,10 @@ exports.plugin = exports.LoadingIndicator = void 0;
 var _utils = __webpack_require__(98013);
 /* eslint-disable import/no-import-module-exports */
 /* eslint-disable prefer-rest-params */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const STATE_HIDDEN = 0;
@@ -282743,8 +284077,11 @@ let LoadingIndicator = exports.LoadingIndicator = class LoadingIndicator {
   }
   dispose() {
     this._group.linkRemove().linkOff();
+    this._group = null;
+    this._rect = null;
+    this._text = null;
     // @ts-expect-error dispose drops the references kept in non-nullable fields
-    this._group = this._rect = this._text = this._states = null;
+    this._states = null;
   }
   _transit(stateId) {
     let state;
@@ -282785,26 +284122,25 @@ let LoadingIndicator = exports.LoadingIndicator = class LoadingIndicator {
 const plugin = exports.plugin = {
   name: 'loading_indicator',
   init() {
-    const that = this;
-    that._loadingIndicator = new LoadingIndicator({
-      eventTrigger: that._eventTrigger,
-      renderer: that._renderer,
-      notify
-    });
-    that._scheduleLoadingIndicatorHiding();
-    function notify(state) {
+    const notify = state => {
       // This flag is used to suppress redundant `_optionChanged` notifications caused by the
       // mechanism that synchronizes the `loadingIndicator.show` option and the loading indicator
       // visibility
-      that._skipLoadingIndicatorOptions = true;
-      that.option('loadingIndicator', {
+      this._skipLoadingIndicatorOptions = true;
+      this.option('loadingIndicator', {
         show: state
       });
-      that._skipLoadingIndicatorOptions = false;
+      this._skipLoadingIndicatorOptions = false;
       if (state) {
-        that._stopCurrentHandling();
+        this._stopCurrentHandling();
       }
-    }
+    };
+    this._loadingIndicator = new LoadingIndicator({
+      eventTrigger: this._eventTrigger,
+      renderer: this._renderer,
+      notify
+    });
+    this._scheduleLoadingIndicatorHiding();
   },
   dispose() {
     this._loadingIndicator.dispose();
@@ -282902,9 +284238,6 @@ var _type = __webpack_require__(71374);
 const _excluded = ["x", "y", "canvas", "offsetX", "offsetY", "offset"];
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 const math = Math;
 const {
@@ -282994,79 +284327,89 @@ function getCloudPoints(_ref2, x, y, anchorX, anchorY, _ref3, bounded) {
   const rightTopCorner = [xr, yt];
   const rightBottomCorner = [xr, yb];
   const leftBottomCorner = [xl, yb];
-  const arrowX = anchorX <= xl ? xl : xr <= anchorX ? xr : anchorX;
-  const arrowY = anchorY <= yt ? yt : yb <= anchorY ? yb : anchorY;
+  let arrowX = anchorX;
+  if (anchorX <= xl) {
+    arrowX = xl;
+  } else if (xr <= anchorX) {
+    arrowX = xr;
+  }
+  let arrowY = anchorY;
+  if (anchorY <= yt) {
+    arrowY = yt;
+  } else if (yb <= anchorY) {
+    arrowY = yb;
+  }
   const arrowBaseBottom = min(arrowY + halfArrowWidth, yb);
   const arrowBaseTop = max(arrowY - halfArrowWidth, yt);
   const arrowBaseLeft = max(arrowX - halfArrowWidth, xl);
-  cornerRadius = Math.min(width / 2, height / 2, cornerRadius);
+  const radius = Math.min(width / 2, height / 2, cornerRadius);
   let points;
-  leftTopCorner[1] += cornerRadius;
-  rightTopCorner[0] -= cornerRadius;
-  rightBottomCorner[1] -= cornerRadius;
-  leftBottomCorner[0] += cornerRadius;
+  leftTopCorner[1] += radius;
+  rightTopCorner[0] -= radius;
+  rightBottomCorner[1] -= radius;
+  leftBottomCorner[0] += radius;
   // 1 | 2 | 3
   // 8 | 0 | 4
   // 7 | 6 | 5
   if (!bounded || xl <= anchorX && anchorX <= xr && yt <= anchorY && anchorY <= yb) {
     // 0
-    points = buildPath(leftTopCorner, getArc(cornerRadius, 1, -1), 'L', rightTopCorner, getArc(cornerRadius, 1, 1), 'L', rightBottomCorner, getArc(cornerRadius, -1, 1), 'L', leftBottomCorner, getArc(cornerRadius, -1, -1));
+    points = buildPath(leftTopCorner, getArc(radius, 1, -1), 'L', rightTopCorner, getArc(radius, 1, 1), 'L', rightBottomCorner, getArc(radius, -1, 1), 'L', leftBottomCorner, getArc(radius, -1, -1));
   } else if (anchorX > xr && anchorY < yt) {
     // 3
-    const arrowAngle = arrowWidth / cornerRadius || 0;
+    const arrowAngle = arrowWidth / radius || 0;
     const angle = PI / 4 + arrowAngle / 2;
     const endAngle = PI / 4 - arrowAngle / 2;
-    const arrowEndPointX = rightTopCorner[0] + cos(endAngle) * cornerRadius;
-    const arrowEndPointY = rightTopCorner[1] + (1 - sin(endAngle)) * cornerRadius;
-    let arrowArc = buildPath('L', rightTopCorner, getArc(cornerRadius, cos(angle), 1 - sin(angle)), 'L', [anchorX, anchorY, arrowEndPointX, arrowEndPointY], getAbsoluteArc(cornerRadius, rightTopCorner[0] + cornerRadius, rightTopCorner[1] + cornerRadius));
+    const arrowEndPointX = rightTopCorner[0] + cos(endAngle) * radius;
+    const arrowEndPointY = rightTopCorner[1] + (1 - sin(endAngle)) * radius;
+    let arrowArc = buildPath('L', rightTopCorner, getArc(radius, cos(angle), 1 - sin(angle)), 'L', [anchorX, anchorY, arrowEndPointX, arrowEndPointY], getAbsoluteArc(radius, rightTopCorner[0] + radius, rightTopCorner[1] + radius));
     if (Math.abs(angle) > PI / 2) {
       arrowArc = buildPath('L', [arrowBaseLeft, yt, anchorX, anchorY, xr, arrowBaseBottom]);
     }
-    points = buildPath(leftTopCorner, getArc(cornerRadius, 1, -1), arrowArc, 'L', rightBottomCorner, getArc(cornerRadius, -1, 1), 'L', leftBottomCorner, getArc(cornerRadius, -1, -1));
+    points = buildPath(leftTopCorner, getArc(radius, 1, -1), arrowArc, 'L', rightBottomCorner, getArc(radius, -1, 1), 'L', leftBottomCorner, getArc(radius, -1, -1));
   } else if (anchorX > xr && anchorY >= yt && anchorY <= yb) {
     // 4
     let arrowArc;
-    if (arrowBaseTop >= rightTopCorner[1] + cornerRadius && arrowBaseBottom <= rightBottomCorner[1]) {
-      arrowArc = buildPath(getArc(cornerRadius, 1, 1), 'L', [xr, arrowBaseTop, anchorX, anchorY, xr, arrowBaseBottom], 'L', rightBottomCorner, getArc(cornerRadius, -1, 1));
-    } else if (arrowBaseTop < rightTopCorner[1] + cornerRadius && arrowBaseBottom >= rightTopCorner[1] + cornerRadius && arrowBaseBottom <= rightBottomCorner[1]) {
-      const arrowWidthRest = rightTopCorner[1] + cornerRadius - arrowBaseTop;
-      const angle = arrowWidthRest / cornerRadius;
-      const arrowBaseTopX = rightTopCorner[0] + cos(angle) * cornerRadius;
-      const arrowBaseTopY = rightTopCorner[1] + (1 - sin(angle)) * cornerRadius;
-      arrowArc = buildPath(getArc(cornerRadius, cos(angle), 1 - sin(angle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, xr, arrowBaseBottom], 'L', rightBottomCorner, getArc(cornerRadius, -1, 1));
-    } else if (arrowBaseTop < rightTopCorner[1] + cornerRadius && arrowBaseBottom < rightTopCorner[1] + cornerRadius) {
-      const arrowWidthRest = rightTopCorner[1] + cornerRadius - arrowBaseTop;
-      const arrowAngle = arrowWidthRest / cornerRadius;
+    if (arrowBaseTop >= rightTopCorner[1] + radius && arrowBaseBottom <= rightBottomCorner[1]) {
+      arrowArc = buildPath(getArc(radius, 1, 1), 'L', [xr, arrowBaseTop, anchorX, anchorY, xr, arrowBaseBottom], 'L', rightBottomCorner, getArc(radius, -1, 1));
+    } else if (arrowBaseTop < rightTopCorner[1] + radius && arrowBaseBottom >= rightTopCorner[1] + radius && arrowBaseBottom <= rightBottomCorner[1]) {
+      const arrowWidthRest = rightTopCorner[1] + radius - arrowBaseTop;
+      const angle = arrowWidthRest / radius;
+      const arrowBaseTopX = rightTopCorner[0] + cos(angle) * radius;
+      const arrowBaseTopY = rightTopCorner[1] + (1 - sin(angle)) * radius;
+      arrowArc = buildPath(getArc(radius, cos(angle), 1 - sin(angle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, xr, arrowBaseBottom], 'L', rightBottomCorner, getArc(radius, -1, 1));
+    } else if (arrowBaseTop < rightTopCorner[1] + radius && arrowBaseBottom < rightTopCorner[1] + radius) {
+      const arrowWidthRest = rightTopCorner[1] + radius - arrowBaseTop;
+      const arrowAngle = arrowWidthRest / radius;
       const angle = arrowAngle;
-      const arrowBaseTopX = rightTopCorner[0] + cos(angle) * cornerRadius;
-      const arrowBaseTopY = rightTopCorner[1] + (1 - sin(angle)) * cornerRadius;
-      const bottomAngle = Math.sin((rightTopCorner[1] + cornerRadius - arrowBaseBottom) / cornerRadius);
-      const arrowBaseBottomX = rightTopCorner[0] + cornerRadius * cos(bottomAngle);
-      const arrowBaseBottomY = rightTopCorner[1] + cornerRadius * (1 - sin(bottomAngle));
-      arrowArc = buildPath(getArc(cornerRadius, cos(angle), 1 - sin(angle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(cornerRadius, rightTopCorner[0] + cornerRadius, rightTopCorner[1] + cornerRadius), 'L', rightBottomCorner, getArc(cornerRadius, -1, 1));
-    } else if (arrowBaseTop <= rightTopCorner[1] + cornerRadius && arrowBaseBottom >= rightBottomCorner[1]) {
-      const topAngle = asin((rightTopCorner[1] + cornerRadius - arrowBaseTop) / cornerRadius);
-      const arrowBaseTopX = rightTopCorner[0] + cornerRadius * cos(topAngle);
-      const arrowBaseTopY = rightTopCorner[1] + cornerRadius * (1 - sin(topAngle));
-      const bottomAngle = asin((arrowBaseBottom - rightBottomCorner[1]) / cornerRadius);
-      const arrowBaseBottomX = rightBottomCorner[0] + cornerRadius * (cos(bottomAngle) - 1);
-      const arrowBaseBottomY = rightBottomCorner[1] + cornerRadius * sin(bottomAngle);
-      arrowArc = buildPath(getArc(cornerRadius, cos(topAngle), 1 - sin(topAngle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(cornerRadius, rightBottomCorner[0] - cornerRadius, rightBottomCorner[1] + cornerRadius));
-    } else if (arrowBaseTop > rightTopCorner[1] + cornerRadius && arrowBaseTop <= rightBottomCorner[1] && arrowBaseBottom > rightBottomCorner[1]) {
-      const bottomAngle = asin((arrowBaseBottom - rightBottomCorner[1]) / cornerRadius);
-      const arrowBaseBottomX = rightBottomCorner[0] + cornerRadius * (cos(bottomAngle) - 1);
-      const arrowBaseBottomY = rightBottomCorner[1] + cornerRadius * sin(bottomAngle);
-      arrowArc = buildPath(getArc(cornerRadius, 1, 1), 'L', [xr, arrowBaseTop, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(cornerRadius, rightBottomCorner[0] - cornerRadius, rightBottomCorner[1] + cornerRadius));
-    } else if (arrowBaseTop > rightTopCorner[1] + cornerRadius && arrowBaseBottom > rightBottomCorner[1]) {
-      const bottomAngle = asin((arrowBaseBottom - rightBottomCorner[1]) / cornerRadius);
-      const arrowBaseBottomX = rightBottomCorner[0] + cornerRadius * (cos(bottomAngle) - 1);
-      const arrowBaseBottomY = rightBottomCorner[1] + cornerRadius * sin(bottomAngle);
-      const topAngle = asin((arrowBaseTop - rightBottomCorner[1]) / cornerRadius);
-      const arrowBaseTopX = rightBottomCorner[0] + cornerRadius * (cos(topAngle) - 1);
-      const arrowBaseTopY = rightBottomCorner[1] + cornerRadius * sin(topAngle);
-      arrowArc = buildPath(getArc(cornerRadius, 1, 1), 'L', rightBottomCorner, getArc(cornerRadius, cos(topAngle) - 1, sin(topAngle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(cornerRadius, rightBottomCorner[0] - cornerRadius, rightBottomCorner[1] + cornerRadius));
+      const arrowBaseTopX = rightTopCorner[0] + cos(angle) * radius;
+      const arrowBaseTopY = rightTopCorner[1] + (1 - sin(angle)) * radius;
+      const bottomAngle = Math.sin((rightTopCorner[1] + radius - arrowBaseBottom) / radius);
+      const arrowBaseBottomX = rightTopCorner[0] + radius * cos(bottomAngle);
+      const arrowBaseBottomY = rightTopCorner[1] + radius * (1 - sin(bottomAngle));
+      arrowArc = buildPath(getArc(radius, cos(angle), 1 - sin(angle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(radius, rightTopCorner[0] + radius, rightTopCorner[1] + radius), 'L', rightBottomCorner, getArc(radius, -1, 1));
+    } else if (arrowBaseTop <= rightTopCorner[1] + radius && arrowBaseBottom >= rightBottomCorner[1]) {
+      const topAngle = asin((rightTopCorner[1] + radius - arrowBaseTop) / radius);
+      const arrowBaseTopX = rightTopCorner[0] + radius * cos(topAngle);
+      const arrowBaseTopY = rightTopCorner[1] + radius * (1 - sin(topAngle));
+      const bottomAngle = asin((arrowBaseBottom - rightBottomCorner[1]) / radius);
+      const arrowBaseBottomX = rightBottomCorner[0] + radius * (cos(bottomAngle) - 1);
+      const arrowBaseBottomY = rightBottomCorner[1] + radius * sin(bottomAngle);
+      arrowArc = buildPath(getArc(radius, cos(topAngle), 1 - sin(topAngle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(radius, rightBottomCorner[0] - radius, rightBottomCorner[1] + radius));
+    } else if (arrowBaseTop > rightTopCorner[1] + radius && arrowBaseTop <= rightBottomCorner[1] && arrowBaseBottom > rightBottomCorner[1]) {
+      const bottomAngle = asin((arrowBaseBottom - rightBottomCorner[1]) / radius);
+      const arrowBaseBottomX = rightBottomCorner[0] + radius * (cos(bottomAngle) - 1);
+      const arrowBaseBottomY = rightBottomCorner[1] + radius * sin(bottomAngle);
+      arrowArc = buildPath(getArc(radius, 1, 1), 'L', [xr, arrowBaseTop, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(radius, rightBottomCorner[0] - radius, rightBottomCorner[1] + radius));
+    } else if (arrowBaseTop > rightTopCorner[1] + radius && arrowBaseBottom > rightBottomCorner[1]) {
+      const bottomAngle = asin((arrowBaseBottom - rightBottomCorner[1]) / radius);
+      const arrowBaseBottomX = rightBottomCorner[0] + radius * (cos(bottomAngle) - 1);
+      const arrowBaseBottomY = rightBottomCorner[1] + radius * sin(bottomAngle);
+      const topAngle = asin((arrowBaseTop - rightBottomCorner[1]) / radius);
+      const arrowBaseTopX = rightBottomCorner[0] + radius * (cos(topAngle) - 1);
+      const arrowBaseTopY = rightBottomCorner[1] + radius * sin(topAngle);
+      arrowArc = buildPath(getArc(radius, 1, 1), 'L', rightBottomCorner, getArc(radius, cos(topAngle) - 1, sin(topAngle)), 'L', [arrowBaseTopX, arrowBaseTopY, anchorX, anchorY, arrowBaseBottomX, arrowBaseBottomY], getAbsoluteArc(radius, rightBottomCorner[0] - radius, rightBottomCorner[1] + radius));
     }
-    points = buildPath(leftTopCorner, getArc(cornerRadius, 1, -1), 'L', rightTopCorner, arrowArc, 'L', leftBottomCorner, getArc(cornerRadius, -1, -1));
+    points = buildPath(leftTopCorner, getArc(radius, 1, -1), 'L', rightTopCorner, arrowArc, 'L', leftBottomCorner, getArc(radius, -1, -1));
   }
   return buildPath('M', points, 'Z');
 }
@@ -283094,6 +284437,8 @@ let Plaque = class {
         offset = 0
       } = _ref4,
       restProps = _objectWithoutPropertiesLoose(_ref4, _excluded);
+    let arrowAnchorX = anchorX;
+    let arrowAnchorY = anchorY;
     const {
       options
     } = this;
@@ -283109,10 +284454,10 @@ let Plaque = class {
       yb: canvas.height - canvas.bottom,
       height: canvas.height - canvas.bottom - canvas.top
     };
-    if (!((0, _type.isDefined)(anchorX) && (0, _type.isDefined)(anchorY)) && !((0, _type.isDefined)(x) && (0, _type.isDefined)(y))) {
+    if (!((0, _type.isDefined)(arrowAnchorX) && (0, _type.isDefined)(arrowAnchorY)) && !((0, _type.isDefined)(x) && (0, _type.isDefined)(y))) {
       return false;
     }
-    if ((0, _type.isDefined)(anchorX) && (anchorX < bounds.xl || bounds.xr < anchorX || anchorY < bounds.yt || bounds.yb < anchorY)) {
+    if ((0, _type.isDefined)(arrowAnchorX) && (arrowAnchorX < bounds.xl || bounds.xr < arrowAnchorX || arrowAnchorY < bounds.yt || bounds.yb < arrowAnchorY)) {
       return false;
     }
     if (!this._root) {
@@ -283128,12 +284473,14 @@ let Plaque = class {
     const contentHeight = options.height > 0 ? options.height : null;
     const onRender = () => {
       var _this$_root;
-      const bBox = this._contentBBox = this.measureContent(this.widget, this._contentGroup);
-      const size = this._size = {
+      const bBox = this.measureContent(this.widget, this._contentGroup);
+      this._contentBBox = bBox;
+      const size = {
         width: max(contentWidth, bBox.width) + options.paddingLeftRight * 2,
         height: max(contentHeight, bBox.height) + options.paddingTopBottom * 2,
         offset
       };
+      this._size = size;
       const xOff = shadowSettings.offsetX;
       const yOff = shadowSettings.offsetY;
       const blur = shadowSettings.blur * 2 + 1;
@@ -283149,45 +284496,45 @@ let Plaque = class {
       };
       if (!(0, _type.isDefined)(x)) {
         if ((0, _type.isDefined)(offsetX)) {
-          x = anchorX + offsetX;
+          x = arrowAnchorX + offsetX;
         } else if (bounds.width < size.width) {
           x = round(bounds.xl + bounds.width / 2);
         } else {
-          x = min(max(anchorX, Math.ceil(bounds.xl + size.width / 2 + lm)), Math.floor(bounds.xr - size.width / 2 - rm));
+          x = min(max(arrowAnchorX, Math.ceil(bounds.xl + size.width / 2 + lm)), Math.floor(bounds.xr - size.width / 2 - rm));
         }
       } else {
         x += offsetX || 0;
-        if (!(0, _type.isDefined)(anchorX)) {
-          anchorX = x;
+        if (!(0, _type.isDefined)(arrowAnchorX)) {
+          arrowAnchorX = x;
         }
       }
       if (!(0, _type.isDefined)(y)) {
         if ((0, _type.isDefined)(offsetY)) {
-          y = anchorY + offsetY;
+          y = arrowAnchorY + offsetY;
         } else {
-          const y_top = anchorY - options.arrowLength - size.height / 2 - offset;
-          const y_bottom = anchorY + options.arrowLength + size.height / 2 + offset;
+          const y_top = arrowAnchorY - options.arrowLength - size.height / 2 - offset;
+          const y_bottom = arrowAnchorY + options.arrowLength + size.height / 2 + offset;
           const topOverflows = y_top - size.height / 2 - tm < bounds.yt;
           if (bounds.height < size.height + options.arrowLength) {
             y = round(bounds.yt + size.height / 2);
           } else if (topOverflows && y_bottom + size.height / 2 + bm < bounds.yb) {
             y = y_bottom;
-            anchorY += offset;
+            arrowAnchorY += offset;
           } else if (topOverflows) {
             y = round(bounds.yt + size.height / 2);
           } else {
             y = y_top;
-            anchorY -= offset;
+            arrowAnchorY -= offset;
           }
         }
       } else {
         y += offsetY || 0;
-        if (!(0, _type.isDefined)(anchorY)) {
-          anchorY = y + size.height / 2;
+        if (!(0, _type.isDefined)(arrowAnchorY)) {
+          arrowAnchorY = y + size.height / 2;
         }
       }
-      this.anchorX = anchorX;
-      this.anchorY = anchorY;
+      this.anchorX = arrowAnchorX;
+      this.anchorY = arrowAnchorY;
       this.move(x, y);
       (_this$_root = this._root) === null || _this$_root === void 0 || _this$_root.append(this.root);
     };
@@ -283216,7 +284563,8 @@ let Plaque = class {
       width: '200%',
       height: '200%'
     }, options.shadow);
-    const shadow = this._shadow = renderer.shadowFilter().attr(shadowSettings);
+    const shadow = renderer.shadowFilter().attr(shadowSettings);
+    this._shadow = shadow;
     const cloudSettings = {
       opacity: options.opacity,
       'stroke-width': 0,
@@ -283231,7 +284579,8 @@ let Plaque = class {
         dashStyle: borderOptions.dashStyle
       });
     }
-    const group = this._root = renderer.g().append(this.root);
+    const group = renderer.g().append(this.root);
+    this._root = group;
     if (options.type) {
       group.attr({
         class: `dxc-${options.type}-annotation`
@@ -283273,16 +284622,16 @@ let Plaque = class {
     }
   }
   move(x, y) {
-    x = round(x);
-    y = round(y);
-    this.x = x;
-    this.y = y;
-    const rotationAngle = getCloudAngle(this._size, x, y, this.anchorX, this.anchorY);
+    const roundedX = round(x);
+    const roundedY = round(y);
+    this.x = roundedX;
+    this.y = roundedY;
+    const rotationAngle = getCloudAngle(this._size, roundedX, roundedY, this.anchorX, this.anchorY);
     const radRotationAngle = rotationAngle * PI / 180;
     this._cloud.attr({
-      d: getCloudPoints(rotateSize(this._size, rotationAngle), x, y, rotateX(this.anchorX, this.anchorY, radRotationAngle, x, y), rotateY(this.anchorX, this.anchorY, radRotationAngle, x, y), this.options, this.bonded)
-    }).rotate(rotationAngle, x, y);
-    this.moveContentGroup(this.widget, this._contentGroup, x - this._contentBBox.x - this._contentBBox.width / 2, y - this._contentBBox.y - this._contentBBox.height / 2);
+      d: getCloudPoints(rotateSize(this._size, rotationAngle), roundedX, roundedY, rotateX(this.anchorX, this.anchorY, radRotationAngle, roundedX, roundedY), rotateY(this.anchorX, this.anchorY, radRotationAngle, roundedX, roundedY), this.options, this.bonded)
+    }).rotate(rotationAngle, roundedX, roundedY);
+    this.moveContentGroup(this.widget, this._contentGroup, roundedX - this._contentBBox.x - this._contentBBox.width / 2, roundedY - this._contentBBox.y - this._contentBBox.height / 2);
   }
   hitTest(x, y) {
     const {
@@ -283307,13 +284656,8 @@ Object.defineProperty(exports, "__esModule", ({
 exports.noop = exports.easingFunctions = exports.animationSvgStep = exports.AnimationController = exports.Animation = void 0;
 var _frame = __webpack_require__(26106);
 /* eslint-disable max-classes-per-file */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable no-restricted-globals */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-this-alias */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable guard-for-in */
@@ -283321,11 +284665,11 @@ var _frame = __webpack_require__(26106);
 const noop = function () {};
 exports.noop = noop;
 const easingFunctions = exports.easingFunctions = {
-  easeOutCubic(pos, start, end) {
-    return pos === 1 ? end : (1 - (1 - pos) ** 3) * (end - start) + +start;
+  easeOutCubic(pos, startValue, end) {
+    return pos === 1 ? end : (1 - (1 - pos) ** 3) * (end - startValue) + +startValue;
   },
-  linear(pos, start, end) {
-    return pos === 1 ? end : pos * (end - start) + +start;
+  linear(pos, startValue, end) {
+    return pos === 1 ? end : pos * (end - startValue) + +startValue;
   }
 };
 const animationSvgStep = exports.animationSvgStep = {
@@ -283378,13 +284722,15 @@ const animationSvgStep = exports.animationSvgStep = {
     } = params;
     const current = {};
     for (const i in from) {
-      current[i] = currentParams[i] = easing(progress, from[i], to[i]);
+      currentParams[i] = easing(progress, from[i], to[i]);
+      current[i] = currentParams[i];
     }
     elem.attr(current);
   },
   base(elem, params, progress, easing, currentParams, attributeName) {
     const obj = {};
-    obj[attributeName] = currentParams[attributeName] = easing(progress, params.from, params.to);
+    currentParams[attributeName] = easing(progress, params.from, params.to);
+    obj[attributeName] = currentParams[attributeName];
     elem.attr(obj);
   },
   _: noop,
@@ -283393,16 +284739,17 @@ const animationSvgStep = exports.animationSvgStep = {
   }
 };
 function step(now) {
-  const that = this;
-  const animateStep = that._animateStep;
+  const animateStep = this._animateStep;
   let attrName;
-  that._progress = that._calcProgress(now);
-  for (attrName in that.params) {
+  this._progress = this._calcProgress(now);
+  for (attrName in this.params) {
     const anim = animateStep[attrName] || animateStep.base;
-    anim(that.element, that.params[attrName], that._progress, that._easing, that._currentParams, attrName);
+    anim(this.element, this.params[attrName], this._progress, this._easing, this._currentParams, attrName);
   }
-  that.options.step && that.options.step(that._easing(that._progress, 0, 1), that._progress);
-  if (that._progress === 1) return that.stop();
+  if (this.options.step) {
+    this.options.step(this._easing(this._progress, 0, 1), this._progress);
+  }
+  if (this._progress === 1) return this.stop();
   return true;
 }
 function delayTick(now) {
@@ -283437,9 +284784,14 @@ class Animation {
       options
     } = this;
     const animateStep = this._animateStep;
-    this.stop = this.tick = noop;
-    animateStep.complete && animateStep.complete(this.element, this._currentParams);
-    options.complete && !disableComplete && options.complete();
+    this.stop = noop;
+    this.tick = noop;
+    if (animateStep.complete) {
+      animateStep.complete(this.element, this._currentParams);
+    }
+    if (options.complete && !disableComplete) {
+      options.complete();
+    }
   }
 }
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
@@ -283492,12 +284844,18 @@ let AnimationController = exports.AnimationController = class AnimationControlle
   }
   animateElement(elem, params, options) {
     if (elem && params && options) {
-      elem.animation && elem.animation.stop();
+      if (elem.animation) {
+        elem.animation.stop();
+      }
       this.addAnimation(elem.animation = new Animation(elem, params, options));
     }
   }
   onEndAnimation(endAnimation) {
-    this._animationCount ? this._endAnimation = endAnimation : endAnimation();
+    if (this._animationCount) {
+      this._endAnimation = endAnimation;
+    } else {
+      endAnimation();
+    }
   }
   dispose() {
     this.stop();
@@ -283527,7 +284885,9 @@ let AnimationController = exports.AnimationController = class AnimationControlle
         delete animations[an];
       }
     }
-    !hasUnstoppableInAnimations && this.stop();
+    if (!hasUnstoppableInAnimations) {
+      this.stop();
+    }
   }
 };
 
@@ -283557,7 +284917,7 @@ var _utils = __webpack_require__(98013);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); } /* eslint-disable max-classes-per-file */ /* eslint-disable import/no-import-module-exports */ /* eslint-disable @typescript-eslint/prefer-optional-chain */ /* eslint-disable no-cond-assign */ /* eslint-disable func-names */ /* eslint-disable import/no-mutable-exports */ /* eslint-disable no-return-assign */ /* eslint-disable @typescript-eslint/naming-convention */ /* eslint-disable no-nested-ternary */ /* eslint-disable @typescript-eslint/no-shadow */ /* eslint-disable max-depth */ /* eslint-disable no-bitwise */ /* eslint-disable prefer-spread */ /* eslint-disable @typescript-eslint/no-this-alias */ /* eslint-disable no-param-reassign */ /* eslint-disable no-multi-assign */ /* eslint-disable @typescript-eslint/no-unused-expressions */ /* eslint-disable @typescript-eslint/init-declarations */ /* eslint-disable no-restricted-syntax */ /* eslint-disable guard-for-in */ /* eslint-disable @typescript-eslint/no-use-before-define */
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); } /* eslint-disable max-classes-per-file */ /* eslint-disable import/no-import-module-exports */ /* eslint-disable @typescript-eslint/prefer-optional-chain */ /* eslint-disable func-names */ /* eslint-disable import/no-mutable-exports */ /* eslint-disable @typescript-eslint/naming-convention */ /* eslint-disable max-depth */ /* eslint-disable no-bitwise */ /* eslint-disable prefer-spread */ /* eslint-disable @typescript-eslint/init-declarations */ /* eslint-disable no-restricted-syntax */ /* eslint-disable guard-for-in */
 const window = (0, _window.getWindow)();
 const {
   max,
@@ -283663,26 +285023,29 @@ const preserveAspectRatioMap = {
   rightbottom: 'xMaxYMax'
 };
 function processHatchingAttrs(element, attrs) {
-  if (attrs.hatching && (0, _utils.normalizeEnum)(attrs.hatching.direction) !== 'none') {
-    attrs = extend({}, attrs);
-    attrs.fill = element._hatching = element.renderer.lockDefsElements({
-      color: attrs.fill,
-      hatching: attrs.hatching
+  let processedAttrs = attrs;
+  if (processedAttrs.hatching && (0, _utils.normalizeEnum)(processedAttrs.hatching.direction) !== 'none') {
+    processedAttrs = extend({}, processedAttrs);
+    element._hatching = element.renderer.lockDefsElements({
+      color: processedAttrs.fill,
+      hatching: processedAttrs.hatching
     }, element._hatching, 'pattern');
-    delete attrs.filter;
+    processedAttrs.fill = element._hatching;
+    delete processedAttrs.filter;
   } else if (element._hatching) {
     element.renderer.releaseDefsElements(element._hatching);
     element._hatching = null;
-    delete attrs.filter;
-  } else if (attrs.filter) {
-    attrs = extend({}, attrs);
-    attrs.filter = element._filter = element.renderer.lockDefsElements({}, element._filter, 'filter');
+    delete processedAttrs.filter;
+  } else if (processedAttrs.filter) {
+    processedAttrs = extend({}, processedAttrs);
+    element._filter = element.renderer.lockDefsElements({}, element._filter, 'filter');
+    processedAttrs.filter = element._filter;
   } else if (element._filter) {
     element.renderer.releaseDefsElements(element._filter);
     element._filter = null;
   }
-  delete attrs.hatching;
-  return attrs;
+  delete processedAttrs.hatching;
+  return processedAttrs;
 }
 //
 // Build path segments
@@ -283690,32 +285053,6 @@ function processHatchingAttrs(element, attrs) {
 const buildArcPath = function (x, y, innerR, outerR, startAngleCos, startAngleSin, endAngleCos, endAngleSin, isCircle, longFlag) {
   return ['M', (x + outerR * startAngleCos).toFixed(ARC_COORD_PREC), (y - outerR * startAngleSin).toFixed(ARC_COORD_PREC), 'A', outerR.toFixed(ARC_COORD_PREC), outerR.toFixed(ARC_COORD_PREC), 0, longFlag, 0, (x + outerR * endAngleCos).toFixed(ARC_COORD_PREC), (y - outerR * endAngleSin).toFixed(ARC_COORD_PREC), isCircle ? 'M' : 'L', (x + innerR * endAngleCos).toFixed(5), (y - innerR * endAngleSin).toFixed(ARC_COORD_PREC), 'A', innerR.toFixed(ARC_COORD_PREC), innerR.toFixed(ARC_COORD_PREC), 0, longFlag, 1, (x + innerR * startAngleCos).toFixed(ARC_COORD_PREC), (y - innerR * startAngleSin).toFixed(ARC_COORD_PREC), 'Z'].join(' ');
 };
-function buildPathSegments(points, type) {
-  let list = [['M', 0, 0]];
-  switch (type) {
-    case 'line':
-      list = buildLineSegments(points);
-      break;
-    case 'area':
-      list = buildLineSegments(points, true);
-      break;
-    case 'bezier':
-      list = buildCurveSegments(points);
-      break;
-    case 'bezierarea':
-      list = buildCurveSegments(points, true);
-      break;
-    default:
-      break;
-  }
-  return list;
-}
-function buildLineSegments(points, close) {
-  return buildSegments(points, buildSimpleLineSegment, close);
-}
-function buildCurveSegments(points, close) {
-  return buildSegments(points, buildSimpleCurveSegment, close);
-}
 function buildSegments(points, buildSimpleSegment, close) {
   var _points$;
   let i;
@@ -283752,8 +285089,13 @@ function buildSimpleLineSegment(points, close, list) {
   } else {
     list[k] = ['M', 0, 0];
   }
-  close && list.push(['Z']);
+  if (close) {
+    list.push(['Z']);
+  }
   return list;
+}
+function buildLineSegments(points, close) {
+  return buildSegments(points, buildSimpleLineSegment, close);
 }
 function buildSimpleCurveSegment(points, close, list) {
   let i;
@@ -283779,7 +285121,32 @@ function buildSimpleCurveSegment(points, close, list) {
   } else {
     list[k] = ['M', 0, 0];
   }
-  close && list.push(['Z']);
+  if (close) {
+    list.push(['Z']);
+  }
+  return list;
+}
+function buildCurveSegments(points, close) {
+  return buildSegments(points, buildSimpleCurveSegment, close);
+}
+function buildPathSegments(points, type) {
+  let list = [['M', 0, 0]];
+  switch (type) {
+    case 'line':
+      list = buildLineSegments(points);
+      break;
+    case 'area':
+      list = buildLineSegments(points, true);
+      break;
+    case 'bezier':
+      list = buildCurveSegments(points);
+      break;
+    case 'bezierarea':
+      list = buildCurveSegments(points, true);
+      break;
+    default:
+      break;
+  }
   return list;
 }
 function combinePathParam(segments) {
@@ -283799,25 +285166,6 @@ function combinePathParam(segments) {
   }
   return d.join(' ');
 }
-function compensateSegments(oldSegments, newSegments, type) {
-  const oldLength = oldSegments.length;
-  const newLength = newSegments.length;
-  let i;
-  let originalNewSegments;
-  // eslint-disable-next-line @typescript-eslint/prefer-includes
-  const makeEqualSegments = type.indexOf('area') !== -1 ? makeEqualAreaSegments : makeEqualLineSegments;
-  if (oldLength === 0) {
-    for (i = 0; i < newLength; i += 1) {
-      oldSegments.push(newSegments[i].slice(0));
-    }
-  } else if (oldLength < newLength) {
-    makeEqualSegments(oldSegments, newSegments, type);
-  } else if (oldLength > newLength) {
-    originalNewSegments = newSegments.slice(0);
-    makeEqualSegments(newSegments, oldSegments, type);
-  }
-  return originalNewSegments;
-}
 function prepareConstSegment(constSeg, type) {
   const x = constSeg[constSeg.length - 2];
   const y = constSeg[constSeg.length - 1];
@@ -283829,8 +285177,12 @@ function prepareConstSegment(constSeg, type) {
     case 'bezier':
     case 'bezierarea':
       constSeg[0] = 'C';
-      constSeg[1] = constSeg[3] = constSeg[5] = x;
-      constSeg[2] = constSeg[4] = constSeg[6] = y;
+      constSeg[1] = x;
+      constSeg[3] = x;
+      constSeg[5] = x;
+      constSeg[2] = y;
+      constSeg[4] = y;
+      constSeg[6] = y;
       break;
     default:
       break;
@@ -283864,13 +285216,32 @@ function makeEqualAreaSegments(short, long, type) {
     }
   }
 }
+function compensateSegments(oldSegments, newSegments, type) {
+  const oldLength = oldSegments.length;
+  const newLength = newSegments.length;
+  let i;
+  let originalNewSegments;
+  // eslint-disable-next-line @typescript-eslint/prefer-includes
+  const makeEqualSegments = type.indexOf('area') !== -1 ? makeEqualAreaSegments : makeEqualLineSegments;
+  if (oldLength === 0) {
+    for (i = 0; i < newLength; i += 1) {
+      oldSegments.push(newSegments[i].slice(0));
+    }
+  } else if (oldLength < newLength) {
+    makeEqualSegments(oldSegments, newSegments, type);
+  } else if (oldLength > newLength) {
+    originalNewSegments = newSegments.slice(0);
+    makeEqualSegments(newSegments, oldSegments, type);
+  }
+  return originalNewSegments;
+}
 function baseCss(that, styles) {
   const elemStyles = that._styles;
   let key;
   let value;
-  styles = styles || {};
-  for (key in styles) {
-    value = styles[key];
+  const cssStyles = styles || {};
+  for (key in cssStyles) {
+    value = cssStyles[key];
     if ((0, _type.isDefined)(value)) {
       value += typeof value === 'number' && !pxAddingExceptions[key] ? 'px' : '';
       elemStyles[key] = value !== '' ? value : null;
@@ -283900,7 +285271,7 @@ function fixFuncIri(wrapper, attribute) {
   }
 }
 function baseAttr(that, attrs) {
-  attrs = attrs || {};
+  const attrsToSet = attrs || {};
   const settings = that._settings;
   const attributes = {};
   let key;
@@ -283916,16 +285287,16 @@ function baseAttr(that, attrs) {
   let recalculateDashStyle;
   let sw;
   let i;
-  if (!isObjectArgument(attrs)) {
-    if (attrs in settings) {
-      return settings[attrs];
+  if (!isObjectArgument(attrsToSet)) {
+    if (attrsToSet in settings) {
+      return settings[attrsToSet];
     }
-    if (attrs in DEFAULTS) {
-      return DEFAULTS[attrs];
+    if (attrsToSet in DEFAULTS) {
+      return DEFAULTS[attrsToSet];
     }
     return 0;
   }
-  extend(attributes, attrs);
+  extend(attributes, attrsToSet);
   for (key in attributes) {
     value = attributes[key];
     if (value !== undefined) {
@@ -283986,6 +285357,7 @@ function baseAttr(that, attrs) {
   return that;
 }
 function orderHtmlTree(list, line, node, parentStyle, parentClassName) {
+  let lineIndex = line;
   let style;
   let realStyle;
   let i;
@@ -283996,11 +285368,11 @@ function orderHtmlTree(list, line, node, parentStyle, parentClassName) {
       value: node.wholeText,
       style: parentStyle,
       className: parentClassName /* EXPERIMENTAL */,
-      line,
+      line: lineIndex,
       height: parentStyle[KEY_FONT_SIZE] || 0
     });
   } else if (node.tagName === 'BR') {
-    line += 1;
+    lineIndex += 1;
   } else if (_dom_adapter.domAdapter.isElementNode(node)) {
     extend(style = {}, parentStyle);
     switch (node.tagName) {
@@ -284019,16 +285391,36 @@ function orderHtmlTree(list, line, node, parentStyle, parentClassName) {
         break;
     }
     realStyle = node.style;
-    realStyle.color && (style.fill = realStyle.color);
-    realStyle.fontSize && (style[KEY_FONT_SIZE] = realStyle.fontSize);
-    realStyle.fontStyle && (style[KEY_FONT_STYLE] = realStyle.fontStyle);
-    realStyle.fontWeight && (style[KEY_FONT_WEIGHT] = realStyle.fontWeight);
-    realStyle.textDecoration && (style[KEY_TEXT_DECORATION] = realStyle.textDecoration);
+    if (realStyle.color) {
+      style.fill = realStyle.color;
+    }
+    if (realStyle.fontSize) {
+      style[KEY_FONT_SIZE] = realStyle.fontSize;
+    }
+    if (realStyle.fontStyle) {
+      style[KEY_FONT_STYLE] = realStyle.fontStyle;
+    }
+    if (realStyle.fontWeight) {
+      style[KEY_FONT_WEIGHT] = realStyle.fontWeight;
+    }
+    if (realStyle.textDecoration) {
+      style[KEY_TEXT_DECORATION] = realStyle.textDecoration;
+    }
     for (i = 0, nodes = node.childNodes, ii = nodes.length; i < ii; i += 1) {
-      line = orderHtmlTree(list, line, nodes[i], style, node.className || parentClassName);
+      lineIndex = orderHtmlTree(list, lineIndex, nodes[i], style, node.className || parentClassName);
     }
   }
-  return line;
+  return lineIndex;
+}
+function maxLengthFontSize(fontSize1, fontSize2) {
+  const parsedHeight1 = parseFloat(fontSize1);
+  const parsedHeight2 = parseFloat(fontSize2);
+  const height1 = parsedHeight1 || DEFAULT_FONT_SIZE;
+  const height2 = parsedHeight2 || DEFAULT_FONT_SIZE;
+  if (height1 > height2) {
+    return !isNaN(parsedHeight1) ? fontSize1 : height1;
+  }
+  return !isNaN(parsedHeight2) ? fontSize2 : height2;
 }
 function adjustLineHeights(items) {
   let i;
@@ -284051,8 +285443,8 @@ function removeExtraAttrs(html) {
   const findTagAttrs = /(?:(<[a-z0-9]+\s*))([\s\S]*?)(>|\/>)/gi;
   const findStyleAndClassAttrs = /(style|class)\s*=\s*(["'])(?:(?!\2).)*\2\s?/gi;
   return html.replace(findTagAttrs, (allTagAttrs, p1, p2, p3) => {
-    p2 = (p2 && p2.match(findStyleAndClassAttrs) || []).map(str => str).join(' ');
-    return p1 + p2 + p3;
+    const styleAndClassAttrs = (p2 && p2.match(findStyleAndClassAttrs) || []).map(str => str).join(' ');
+    return p1 + styleAndClassAttrs + p3;
   });
 }
 function parseHTML(text) {
@@ -284090,11 +285482,15 @@ function createTspans(items, element, fieldName) {
     item = items[i];
     item[fieldName] = createElement('tspan');
     item[fieldName].appendChild(_dom_adapter.domAdapter.createTextNode(item.value));
-    item.style && baseCss({
-      element: item[fieldName],
-      _styles: {}
-    }, item.style);
-    item.className && item[fieldName].setAttribute('class', item.className); // EXPERIMENTAL
+    if (item.style) {
+      baseCss({
+        element: item[fieldName],
+        _styles: {}
+      }, item.style);
+    }
+    if (item.className) {
+      item[fieldName].setAttribute('class', item.className);
+    } // EXPERIMENTAL
     element.appendChild(item[fieldName]);
   }
 }
@@ -284148,7 +285544,8 @@ function prepareLines(element, texts, maxWidth) {
     for (i = 0, ii = texts.length; i < ii; i += 1) {
       text = texts[i];
       if (!lines[text.line]) {
-        text.startBox = startBox = 0;
+        text.startBox = 0;
+        startBox = 0;
         lines.push({
           commonLength: text.value.length,
           parts: [text]
@@ -284167,7 +285564,8 @@ function prepareLines(element, texts, maxWidth) {
       value: element.textContent,
       tspan: element
     };
-    text.startBox = startBox = 0;
+    text.startBox = 0;
+    startBox = 0;
     endBox = startBox + getTextWidth(text);
     text.endIndex = getIndexForEllipsis(text, maxWidth, startBox, endBox);
     lines = [{
@@ -284204,6 +285602,18 @@ function getEllipsisString(ellipsisMaxWidth, _ref) {
     hideOverflowEllipsis
   } = _ref;
   return hideOverflowEllipsis && ellipsisMaxWidth === 0 ? '' : ELLIPSIS;
+}
+function setNewText(text, index) {
+  let insertString = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : ELLIPSIS;
+  const newText = text.value.substr(0, index) + insertString;
+  text.value = newText;
+  text.tspan.textContent = newText;
+  if (text.stroke) {
+    text.stroke.textContent = newText;
+  }
+  if (insertString === ELLIPSIS) {
+    text.hasEllipsis = true;
+  }
 }
 function setEllipsis(text, ellipsisMaxWidth, options) {
   const ellipsis = getEllipsisString(ellipsisMaxWidth, options);
@@ -284242,7 +285652,9 @@ function wordWrap(text, maxWidth, ellipsisMaxWidth, options, lastStepBreakIndex)
         stroke: cloneAndRemoveAttrs(text.stroke),
         endBox: restTspan.getSubStringLength(0, restString.length)
       });
-      restText.stroke && (restText.stroke.textContent = restString);
+      if (restText.stroke) {
+        restText.stroke.textContent = restString;
+      }
       if (restText.endBox > maxWidth) {
         restLines = wordWrap(restText, maxWidth, ellipsisMaxWidth, options, breakIndex);
         if (!restLines.length) {
@@ -284270,8 +285682,19 @@ function wordWrap(text, maxWidth, ellipsisMaxWidth, options, lastStepBreakIndex)
     parts
   }].concat(restLines);
 }
+function getItemLineHeight(item, defaultValue) {
+  return item.inherits ? maxLengthFontSize(item.height, defaultValue) : item.height || defaultValue;
+}
 function calculateLineHeight(line, lineHeight) {
   return line.parts.reduce((height, text) => max(height, getItemLineHeight(text, lineHeight)), 0);
+}
+function removeTextSpan(text) {
+  if (text.tspan.parentNode) {
+    text.tspan.parentNode.removeChild(text.tspan);
+  }
+  if (text.stroke && text.stroke.parentNode) {
+    text.stroke.parentNode.removeChild(text.stroke);
+  }
 }
 function setMaxHeight(lines, ellipsisMaxWidth, options, maxHeight, lineHeight) {
   const {
@@ -284281,11 +285704,12 @@ function setMaxHeight(lines, ellipsisMaxWidth, options, maxHeight, lineHeight) {
     return lines;
   }
   const result = lines.reduce((_ref2, l, index, arr) => {
-    let [lines, commonHeight] = _ref2;
+    let [keptLines, commonHeight] = _ref2;
+    let totalHeight = commonHeight;
     const height = calculateLineHeight(l, lineHeight);
-    commonHeight += height;
-    if (commonHeight < maxHeight) {
-      lines.push(l);
+    totalHeight += height;
+    if (totalHeight < maxHeight) {
+      keptLines.push(l);
     } else {
       l.parts.forEach(item => {
         removeTextSpan(item);
@@ -284304,7 +285728,7 @@ function setMaxHeight(lines, ellipsisMaxWidth, options, maxHeight, lineHeight) {
         }
       }
     }
-    return [lines, commonHeight];
+    return [keptLines, totalHeight];
   }, [[], 0]);
   if (textOverflow === 'hide' && result[1] > maxHeight) {
     result[0].forEach(l => {
@@ -284317,7 +285741,8 @@ function setMaxHeight(lines, ellipsisMaxWidth, options, maxHeight, lineHeight) {
   return result[0];
 }
 function applyOverflowRules(element, texts, maxWidth, ellipsisMaxWidth, options) {
-  if (!texts) {
+  let textItems = texts;
+  if (!textItems) {
     const textValue = element.textContent;
     const text = {
       value: textValue,
@@ -284326,55 +285751,47 @@ function applyOverflowRules(element, texts, maxWidth, ellipsisMaxWidth, options)
     };
     element.textContent = '';
     createTspans([text], element, 'tspan');
-    texts = [text];
+    textItems = [text];
   }
-  return texts.reduce((_ref3, text) => {
+  return textItems.reduce((_ref3, text) => {
     let [lines, startBox, endBox, stop, lineNumber] = _ref3;
-    const line = lines[lines.length - 1];
-    if (stop) {
-      return [lines, startBox, endBox, stop];
+    let wrappedLines = lines;
+    let lineStartBox = startBox;
+    let isStopped = stop;
+    const line = wrappedLines[wrappedLines.length - 1];
+    if (isStopped) {
+      return [wrappedLines, lineStartBox, endBox, isStopped];
     }
     if (!line || text.line !== lineNumber) {
-      text.startBox = startBox = 0;
-      lines.push({
+      text.startBox = 0;
+      lineStartBox = 0;
+      wrappedLines.push({
         commonLength: text.value.length,
         parts: [text]
       });
     } else {
-      text.startBox = startBox;
-      if (startBox > ellipsisMaxWidth && options.wordWrap === 'none' && options.textOverflow === 'ellipsis') {
+      text.startBox = lineStartBox;
+      if (lineStartBox > ellipsisMaxWidth && options.wordWrap === 'none' && options.textOverflow === 'ellipsis') {
         removeTextSpan(text);
-        return [lines, startBox, endBox, stop, lineNumber];
+        return [wrappedLines, lineStartBox, endBox, isStopped, lineNumber];
       }
       line.parts.push(text);
       line.commonLength += text.value.length;
     }
-    text.endBox = endBox = startBox + getTextWidth(text);
-    startBox = endBox;
-    if ((0, _type.isDefined)(maxWidth) && endBox > maxWidth) {
+    const lineEndBox = lineStartBox + getTextWidth(text);
+    text.endBox = lineEndBox;
+    lineStartBox = lineEndBox;
+    if ((0, _type.isDefined)(maxWidth) && lineEndBox > maxWidth) {
       const wordWrapLines = wordWrap(text, maxWidth, ellipsisMaxWidth, options);
       if (!wordWrapLines.length) {
-        lines = [];
-        stop = true;
+        wrappedLines = [];
+        isStopped = true;
       } else {
-        lines = lines.concat(wordWrapLines.filter(l => l.parts.length > 0));
+        wrappedLines = wrappedLines.concat(wordWrapLines.filter(l => l.parts.length > 0));
       }
     }
-    return [lines, startBox, endBox, stop, text.line];
+    return [wrappedLines, lineStartBox, lineEndBox, isStopped, text.line];
   }, [[], 0, 0, false, 0])[0];
-}
-function setNewText(text, index) {
-  let insertString = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : ELLIPSIS;
-  const newText = text.value.substr(0, index) + insertString;
-  text.value = text.tspan.textContent = newText;
-  text.stroke && (text.stroke.textContent = newText);
-  if (insertString === ELLIPSIS) {
-    text.hasEllipsis = true;
-  }
-}
-function removeTextSpan(text) {
-  text.tspan.parentNode && text.tspan.parentNode.removeChild(text.tspan);
-  text.stroke && text.stroke.parentNode && text.stroke.parentNode.removeChild(text.stroke);
 }
 function createTextNodes(wrapper, text, isStroked) {
   let items;
@@ -284382,15 +285799,15 @@ function createTextNodes(wrapper, text, isStroked) {
   wrapper._texts = null;
   wrapper.clear();
   if (text === null) return;
-  text = `${text}`;
-  if (!wrapper.renderer.encodeHtml && (/<[a-z][\s\S]*>/i.test(text) || text.indexOf('&') !== -1)) {
-    parsedHtml = removeExtraAttrs(text);
+  const textValue = `${text}`;
+  if (!wrapper.renderer.encodeHtml && (/<[a-z][\s\S]*>/i.test(textValue) || textValue.includes('&'))) {
+    parsedHtml = removeExtraAttrs(textValue);
     items = parseHTML(parsedHtml);
-  } else if (/\n/g.test(text)) {
-    items = parseMultiline(text);
+  } else if (/\n/g.test(textValue)) {
+    items = parseMultiline(textValue);
   } else if (isStroked) {
     items = [{
-      value: text.trim(),
+      value: textValue.trim(),
       height: 0
     }];
   }
@@ -284404,15 +285821,14 @@ function createTextNodes(wrapper, text, isStroked) {
       createTspans(items, wrapper.element, 'tspan');
     }
   } else {
-    wrapper.element.appendChild(_dom_adapter.domAdapter.createTextNode(text));
+    wrapper.element.appendChild(_dom_adapter.domAdapter.createTextNode(textValue));
   }
 }
 function setTextNodeAttribute(item, name, value) {
   item.tspan.setAttribute(name, value);
-  item.stroke && item.stroke.setAttribute(name, value);
-}
-function getItemLineHeight(item, defaultValue) {
-  return item.inherits ? maxLengthFontSize(item.height, defaultValue) : item.height || defaultValue;
+  if (item.stroke) {
+    item.stroke.setAttribute(name, value);
+  }
 }
 function locateTextNodes(wrapper) {
   if (!wrapper._texts) return;
@@ -284449,13 +285865,6 @@ function alignTextNodes(wrapper, alignment) {
     }
   }
 }
-function maxLengthFontSize(fontSize1, fontSize2) {
-  const parsedHeight1 = parseFloat(fontSize1);
-  const parsedHeight2 = parseFloat(fontSize2);
-  const height1 = parsedHeight1 || DEFAULT_FONT_SIZE;
-  const height2 = parsedHeight2 || DEFAULT_FONT_SIZE;
-  return height1 > height2 ? !isNaN(parsedHeight1) ? fontSize1 : height1 : !isNaN(parsedHeight2) ? fontSize2 : height2;
-}
 function strokeTextNodes(wrapper) {
   if (!wrapper._texts) return;
   const items = wrapper._texts;
@@ -284474,7 +285883,7 @@ function strokeTextNodes(wrapper) {
   }
 }
 function baseAnimate(that, params, options, complete) {
-  options = options || {};
+  const animationOptions = options || {};
   let key;
   let value;
   const {
@@ -284492,7 +285901,7 @@ function baseAnimate(that, params, options, complete) {
     rotateY: 0
   };
   if (complete) {
-    options.complete = complete;
+    animationOptions.complete = complete;
   }
   if (renderer.animationEnabled()) {
     for (key in params) {
@@ -284513,10 +285922,14 @@ function baseAnimate(that, params, options, complete) {
         };
       }
     }
-    renderer.animateElement(that, animationParams, extend(extend({}, renderer._animation), options));
+    renderer.animateElement(that, animationParams, extend(extend({}, renderer._animation), animationOptions));
   } else {
-    options.step && options.step.call(that, 1, 1);
-    options.complete && options.complete.call(that);
+    if (animationOptions.step) {
+      animationOptions.step.call(that, 1, 1);
+    }
+    if (animationOptions.complete) {
+      animationOptions.complete.call(that);
+    }
     that.attr(params);
   }
   return that;
@@ -284541,6 +285954,75 @@ function buildLink(target, parameters) {
     virtual: true
   };
 }
+// paths modifier
+const fixFuncIriCallbacks = function () {
+  let callbacks = [];
+  return {
+    add(fn) {
+      callbacks.push(fn);
+    },
+    remove(fn) {
+      callbacks = callbacks.filter(el => el !== fn);
+    },
+    removeByRenderer(renderer) {
+      callbacks = callbacks.filter(el => el.renderer !== renderer);
+    },
+    fire() {
+      callbacks.forEach(fn => {
+        fn();
+      });
+    }
+  };
+}();
+function removeFuncIriCallback(callback) {
+  fixFuncIriCallbacks.remove(callback);
+}
+// TextSvgElement
+function updateIndexes(items, k) {
+  let i;
+  let item;
+  i = k;
+  item = items[i];
+  while (item) {
+    item._link.i = i;
+    i += 1;
+    item = items[i];
+  }
+}
+function linkItem(target, container) {
+  const items = container._links;
+  const key = target._link.after || container._linkAfter;
+  target._link.after = key;
+  let i;
+  let item;
+  if (key) {
+    i = 0;
+    item = items[i];
+    while (item && item._link.name !== key) {
+      i += 1;
+      item = items[i];
+    }
+    if (item) {
+      i += 1;
+      item = items[i];
+      while (item && item._link.after === key) {
+        i += 1;
+        item = items[i];
+      }
+    }
+  } else {
+    i = items.length;
+  }
+  items.splice(i, 0, target);
+  updateIndexes(items, i);
+}
+function unlinkItem(target) {
+  let i;
+  const items = target._link.to._links;
+  for (i = 0; items[i] !== target; i += 1);
+  items.splice(i, 1);
+  updateIndexes(items, i);
+}
 // SvgElement
 let SvgElement = exports.SvgElement = class SvgElement {
   constructor(renderer, tagName, type) {
@@ -284553,19 +286035,21 @@ let SvgElement = exports.SvgElement = class SvgElement {
     }
   }
   _getJQElement() {
-    return this._$element || (this._$element = (0, _renderer.renderer)(this.element));
+    if (!this._$element) {
+      this._$element = (0, _renderer.renderer)(this.element);
+    }
+    return this._$element;
   }
   _addFixIRICallback() {
-    const that = this;
-    const fn = function () {
-      fixFuncIri(that, 'fill');
-      fixFuncIri(that, 'clip-path');
-      fixFuncIri(that, 'filter');
+    const fn = () => {
+      fixFuncIri(this, 'fill');
+      fixFuncIri(this, 'clip-path');
+      fixFuncIri(this, 'filter');
     };
-    that.element._fixFuncIri = fn;
-    fn.renderer = that.renderer;
+    this.element._fixFuncIri = fn;
+    fn.renderer = this.renderer;
     fixFuncIriCallbacks.add(fn);
-    that._addFixIRICallback = function () {};
+    this._addFixIRICallback = function () {};
   }
   _clearChildrenFuncIri() {
     const clearChildren = function (element) {
@@ -284591,7 +286075,9 @@ let SvgElement = exports.SvgElement = class SvgElement {
     const {
       element
     } = this;
-    element.parentNode && element.parentNode.removeChild(element);
+    if (element.parentNode) {
+      element.parentNode.removeChild(element);
+    }
     return this;
   }
   // NOTE: Though it is not actually required I think it would be better to explicitly declare usage
@@ -284628,7 +286114,12 @@ let SvgElement = exports.SvgElement = class SvgElement {
     const items = link.to._links;
     let i;
     let next;
-    for (i = Number(link.i) + 1; (next = items[i]) && !next._link.is; i += 1);
+    i = Number(link.i) + 1;
+    next = items[i];
+    while (next && !next._link.is) {
+      i += 1;
+      next = items[i];
+    }
     this._insert(link.to, next);
     link.is = true;
     return this;
@@ -284712,8 +286203,12 @@ let SvgElement = exports.SvgElement = class SvgElement {
   }
   move(x, y, animate, animOptions) {
     const obj = {};
-    (0, _type.isDefined)(x) && (obj.translateX = x);
-    (0, _type.isDefined)(y) && (obj.translateY = y);
+    if ((0, _type.isDefined)(x)) {
+      obj.translateX = x;
+    }
+    if ((0, _type.isDefined)(y)) {
+      obj.translateY = y;
+    }
     if (!animate) {
       this.attr(obj);
     } else {
@@ -284725,8 +286220,12 @@ let SvgElement = exports.SvgElement = class SvgElement {
     const obj = {
       rotate: angle || 0
     };
-    (0, _type.isDefined)(x) && (obj.rotateX = x);
-    (0, _type.isDefined)(y) && (obj.rotateY = y);
+    if ((0, _type.isDefined)(x)) {
+      obj.rotateX = x;
+    }
+    if ((0, _type.isDefined)(y)) {
+      obj.rotateY = y;
+    }
     if (!animate) {
       this.attr(obj);
     } else {
@@ -284818,9 +286317,6 @@ let SvgElement = exports.SvgElement = class SvgElement {
     return this;
   }
 };
-function removeFuncIriCallback(callback) {
-  fixFuncIriCallbacks.remove(callback);
-}
 // SvgElement
 // PathSvgElement
 let PathSvgElement = exports.PathSvgElement = class PathSvgElement extends SvgElement {
@@ -284828,21 +286324,22 @@ let PathSvgElement = exports.PathSvgElement = class PathSvgElement extends SvgEl
     super(renderer, 'path', type);
   }
   attr(attrs) {
+    let newAttrs = attrs;
     let segments;
-    if (isObjectArgument(attrs)) {
-      attrs = extend({}, attrs);
-      segments = attrs.segments;
-      if ('points' in attrs) {
-        segments = buildPathSegments(attrs.points, this.type);
-        delete attrs.points;
+    if (isObjectArgument(newAttrs)) {
+      newAttrs = extend({}, newAttrs);
+      segments = newAttrs.segments;
+      if ('points' in newAttrs) {
+        segments = buildPathSegments(newAttrs.points, this.type);
+        delete newAttrs.points;
       }
       if (segments) {
-        attrs.d = combinePathParam(segments);
+        newAttrs.d = combinePathParam(segments);
         this.segments = segments;
-        delete attrs.segments;
+        delete newAttrs.segments;
       }
     }
-    return baseAttr(this, attrs);
+    return baseAttr(this, newAttrs);
   }
   animate(params, options, complete) {
     const curSegments = this.segments || [];
@@ -284868,6 +286365,7 @@ let ArcSvgElement = exports.ArcSvgElement = class ArcSvgElement extends SvgEleme
     super(renderer, 'path', 'arc');
   }
   attr(attrs) {
+    let newAttrs = attrs;
     const settings = this._settings;
     let x;
     let y;
@@ -284875,25 +286373,31 @@ let ArcSvgElement = exports.ArcSvgElement = class ArcSvgElement extends SvgEleme
     let outerRadius;
     let startAngle;
     let endAngle;
-    if (isObjectArgument(attrs)) {
-      attrs = extend({}, attrs);
-      if ('x' in attrs || 'y' in attrs || 'innerRadius' in attrs || 'outerRadius' in attrs || 'startAngle' in attrs || 'endAngle' in attrs) {
-        settings.x = x = 'x' in attrs ? attrs.x : settings.x;
-        delete attrs.x;
-        settings.y = y = 'y' in attrs ? attrs.y : settings.y;
-        delete attrs.y;
-        settings.innerRadius = innerRadius = 'innerRadius' in attrs ? attrs.innerRadius : settings.innerRadius;
-        delete attrs.innerRadius;
-        settings.outerRadius = outerRadius = 'outerRadius' in attrs ? attrs.outerRadius : settings.outerRadius;
-        delete attrs.outerRadius;
-        settings.startAngle = startAngle = 'startAngle' in attrs ? attrs.startAngle : settings.startAngle;
-        delete attrs.startAngle;
-        settings.endAngle = endAngle = 'endAngle' in attrs ? attrs.endAngle : settings.endAngle;
-        delete attrs.endAngle;
-        attrs.d = buildArcPath.apply(null, (0, _utils.normalizeArcParams)(x, y, innerRadius, outerRadius, startAngle, endAngle));
+    if (isObjectArgument(newAttrs)) {
+      newAttrs = extend({}, newAttrs);
+      if ('x' in newAttrs || 'y' in newAttrs || 'innerRadius' in newAttrs || 'outerRadius' in newAttrs || 'startAngle' in newAttrs || 'endAngle' in newAttrs) {
+        x = 'x' in newAttrs ? newAttrs.x : settings.x;
+        settings.x = x;
+        delete newAttrs.x;
+        y = 'y' in newAttrs ? newAttrs.y : settings.y;
+        settings.y = y;
+        delete newAttrs.y;
+        innerRadius = 'innerRadius' in newAttrs ? newAttrs.innerRadius : settings.innerRadius;
+        settings.innerRadius = innerRadius;
+        delete newAttrs.innerRadius;
+        outerRadius = 'outerRadius' in newAttrs ? newAttrs.outerRadius : settings.outerRadius;
+        settings.outerRadius = outerRadius;
+        delete newAttrs.outerRadius;
+        startAngle = 'startAngle' in newAttrs ? newAttrs.startAngle : settings.startAngle;
+        settings.startAngle = startAngle;
+        delete newAttrs.startAngle;
+        endAngle = 'endAngle' in newAttrs ? newAttrs.endAngle : settings.endAngle;
+        settings.endAngle = endAngle;
+        delete newAttrs.endAngle;
+        newAttrs.d = buildArcPath.apply(null, (0, _utils.normalizeArcParams)(x, y, innerRadius, outerRadius, startAngle, endAngle));
       }
     }
-    return baseAttr(this, attrs);
+    return baseAttr(this, newAttrs);
   }
   animate(params, options, complete) {
     const settings = this._settings;
@@ -284932,6 +286436,7 @@ let RectSvgElement = exports.RectSvgElement = class RectSvgElement extends SvgEl
     super(renderer, 'rect');
   }
   attr(attrs) {
+    let newAttrs = attrs;
     let x;
     let y;
     let width;
@@ -284939,27 +286444,54 @@ let RectSvgElement = exports.RectSvgElement = class RectSvgElement extends SvgEl
     let sw;
     let maxSW;
     let newSW;
-    if (isObjectArgument(attrs)) {
-      attrs = extend({}, attrs);
-      if (attrs.x !== undefined || attrs.y !== undefined || attrs.width !== undefined || attrs.height !== undefined || attrs[KEY_STROKE_WIDTH] !== undefined) {
-        attrs.x !== undefined ? x = this._originalX = attrs.x : x = this._originalX || 0;
-        attrs.y !== undefined ? y = this._originalY = attrs.y : y = this._originalY || 0;
-        attrs.width !== undefined ? width = this._originalWidth = attrs.width : width = this._originalWidth || 0;
-        attrs.height !== undefined ? height = this._originalHeight = attrs.height : height = this._originalHeight || 0;
-        attrs[KEY_STROKE_WIDTH] !== undefined ? sw = this._originalSW = attrs[KEY_STROKE_WIDTH] : sw = this._originalSW;
+    if (isObjectArgument(newAttrs)) {
+      newAttrs = extend({}, newAttrs);
+      if (newAttrs.x !== undefined || newAttrs.y !== undefined || newAttrs.width !== undefined || newAttrs.height !== undefined || newAttrs[KEY_STROKE_WIDTH] !== undefined) {
+        if (newAttrs.x !== undefined) {
+          x = newAttrs.x;
+          this._originalX = x;
+        } else {
+          x = this._originalX || 0;
+        }
+        if (newAttrs.y !== undefined) {
+          y = newAttrs.y;
+          this._originalY = y;
+        } else {
+          y = this._originalY || 0;
+        }
+        if (newAttrs.width !== undefined) {
+          width = newAttrs.width;
+          this._originalWidth = width;
+        } else {
+          width = this._originalWidth || 0;
+        }
+        if (newAttrs.height !== undefined) {
+          height = newAttrs.height;
+          this._originalHeight = height;
+        } else {
+          height = this._originalHeight || 0;
+        }
+        if (newAttrs[KEY_STROKE_WIDTH] !== undefined) {
+          sw = newAttrs[KEY_STROKE_WIDTH];
+          this._originalSW = sw;
+        } else {
+          sw = this._originalSW;
+        }
         maxSW = ~~((width < height ? width : height) / 2);
         newSW = (sw || 0) < maxSW ? sw || 0 : maxSW;
-        attrs.x = x + newSW / 2;
-        attrs.y = y + newSW / 2;
-        attrs.width = width - newSW;
-        attrs.height = height - newSW;
-        ((sw || 0) !== newSW || !(newSW === 0 && sw === undefined)) && (attrs[KEY_STROKE_WIDTH] = newSW);
+        newAttrs.x = x + newSW / 2;
+        newAttrs.y = y + newSW / 2;
+        newAttrs.width = width - newSW;
+        newAttrs.height = height - newSW;
+        if ((sw || 0) !== newSW || !(newSW === 0 && sw === undefined)) {
+          newAttrs[KEY_STROKE_WIDTH] = newSW;
+        }
       }
-      if ('sharp' in attrs) {
-        delete attrs.sharp;
+      if ('sharp' in newAttrs) {
+        delete newAttrs.sharp;
       }
     }
-    return baseAttr(this, attrs);
+    return baseAttr(this, newAttrs);
   }
 };
 // RectSvgElement
@@ -284985,7 +286517,7 @@ let TextSvgElement = exports.TextSvgElement = class TextSvgElement extends SvgEl
         [KEY_TEXTS_ALIGNMENT]: textsAlignment
       } = _extend,
       restAttrs = _objectWithoutPropertiesLoose(_extend, [KEY_TEXT, KEY_STROKE, KEY_STROKE_WIDTH, KEY_STROKE_OPACITY, KEY_TEXTS_ALIGNMENT].map(_toPropertyKey));
-    attrs = restAttrs;
+    const newAttrs = restAttrs;
     const settings = this._settings;
     const wasStroked = (0, _type.isDefined)(settings[KEY_STROKE]) && (0, _type.isDefined)(settings[KEY_STROKE_WIDTH]);
     if (text !== undefined) {
@@ -285005,13 +286537,13 @@ let TextSvgElement = exports.TextSvgElement = class TextSvgElement extends SvgEl
       alignTextNodes(this, textsAlignment);
     }
     const isStroked = (0, _type.isDefined)(settings[KEY_STROKE]) && (0, _type.isDefined)(settings[KEY_STROKE_WIDTH]);
-    baseAttr(this, attrs);
+    baseAttr(this, newAttrs);
     isResetRequired = isResetRequired || isStroked !== wasStroked && settings[KEY_TEXT];
     if (isResetRequired) {
       createTextNodes(this, settings.text, isStroked);
       this._hasEllipsis = false;
     }
-    if (isResetRequired || attrs.x !== undefined || attrs.y !== undefined) {
+    if (isResetRequired || newAttrs.x !== undefined || newAttrs.y !== undefined) {
       locateTextNodes(this);
     }
     if (isStroked) {
@@ -285020,14 +286552,15 @@ let TextSvgElement = exports.TextSvgElement = class TextSvgElement extends SvgEl
     return this;
   }
   css(styles) {
-    styles = styles || {};
-    baseCss(this, styles);
-    if (KEY_FONT_SIZE in styles) {
+    const cssStyles = styles || {};
+    baseCss(this, cssStyles);
+    if (KEY_FONT_SIZE in cssStyles) {
       locateTextNodes(this);
     }
     return this;
   }
   applyEllipsis(maxWidth) {
+    let availableWidth = maxWidth;
     let lines;
     let hasEllipsis = false;
     let i;
@@ -285039,13 +286572,13 @@ let TextSvgElement = exports.TextSvgElement = class TextSvgElement extends SvgEl
     this.restoreText();
     const ellipsis = this.renderer.text(ELLIPSIS).attr(this._styles).append(this.renderer.root);
     const ellipsisWidth = ellipsis.getBBox().width;
-    if (this._getElementBBox().width > maxWidth) {
-      if (maxWidth - ellipsisWidth < 0) {
-        maxWidth = 0;
+    if (this._getElementBBox().width > availableWidth) {
+      if (availableWidth - ellipsisWidth < 0) {
+        availableWidth = 0;
       } else {
-        maxWidth -= ellipsisWidth;
+        availableWidth -= ellipsisWidth;
       }
-      lines = prepareLines(this.element, this._texts, maxWidth);
+      lines = prepareLines(this.element, this._texts, availableWidth);
       for (i = 0, ii = lines.length; i < ii; i += 1) {
         lineParts = lines[i].parts;
         if (lines[i].commonLength !== 1) {
@@ -285054,7 +286587,7 @@ let TextSvgElement = exports.TextSvgElement = class TextSvgElement extends SvgEl
             if ((0, _type.isDefined)(text.endIndex)) {
               setNewText(text, text.endIndex);
               hasEllipsis = true;
-            } else if (text.startBox > maxWidth) {
+            } else if (text.startBox > availableWidth) {
               removeTextSpan(text);
             }
           }
@@ -285088,13 +286621,17 @@ let TextSvgElement = exports.TextSvgElement = class TextSvgElement extends SvgEl
       lines = applyOverflowRules(this.element, this._texts, maxWidth, ellipsisMaxWidth, options);
       lines = setMaxHeight(lines, ellipsisMaxWidth, options, maxHeight, parseFloat(this._getLineHeight()));
       this._texts = lines.reduce((texts, line) => texts.concat(line.parts), []).filter(t => t.value !== '').map(t => {
-        t.stroke && t.tspan.parentNode.appendChild(t.stroke);
+        if (t.stroke) {
+          t.tspan.parentNode.appendChild(t.stroke);
+        }
         return t;
       }).map(t => {
         t.tspan.parentNode.appendChild(t.tspan);
         return t;
       });
-      !this._texts.length && (this._texts = null);
+      if (!this._texts.length) {
+        this._texts = null;
+      }
       textChanged = true;
       if (this._texts) {
         locateTextNodes(this);
@@ -285123,36 +286660,12 @@ let TextSvgElement = exports.TextSvgElement = class TextSvgElement extends SvgEl
     return !isNaN(parseFloat(this._styles[KEY_FONT_SIZE])) ? this._styles[KEY_FONT_SIZE] : DEFAULT_FONT_SIZE;
   }
 };
-// TextSvgElement
-function updateIndexes(items, k) {
-  let i;
-  let item;
-  for (i = k; item = items[i]; i += 1) {
-    item._link.i = i;
-  }
-}
-function linkItem(target, container) {
-  const items = container._links;
-  const key = target._link.after = target._link.after || container._linkAfter;
-  let i;
-  let item;
-  if (key) {
-    for (i = 0; (item = items[i]) && item._link.name !== key; i += 1);
-    if (item) {
-      for (i += 1; (item = items[i]) && item._link.after === key; i += 1);
-    }
-  } else {
-    i = items.length;
-  }
-  items.splice(i, 0, target);
-  updateIndexes(items, i);
-}
-function unlinkItem(target) {
-  let i;
-  const items = target._link.to._links;
-  for (i = 0; items[i] !== target; i += 1);
-  items.splice(i, 1);
-  updateIndexes(items, i);
+function getHatchingHash(_ref4) {
+  let {
+    color,
+    hatching
+  } = _ref4;
+  return `@${color}::${hatching.step}:${hatching.width}:${hatching.opacity}:${hatching.direction}`;
 }
 let Renderer = exports.Renderer = class Renderer {
   constructor(options) {
@@ -285203,7 +286716,9 @@ let Renderer = exports.Renderer = class Renderer {
   }
   _createElement(tagName, attr, type) {
     const elem = new SvgElement(this, tagName, type);
-    attr && elem.attr(attr);
+    if (attr) {
+      elem.attr(attr);
+    }
     return elem;
   }
   lock() {
@@ -285360,12 +286875,12 @@ let Renderer = exports.Renderer = class Renderer {
   }
   // appended automatically
   pattern(color, hatching, _id) {
-    hatching = hatching || {};
-    const step = hatching.step || 6;
+    const hatchingOptions = hatching || {};
+    const step = hatchingOptions.step || 6;
     const stepTo2 = step / 2;
     const stepBy15 = step * 1.5;
     const id = _id || (0, _utils.getNextDefsSvgId)();
-    const d = (0, _utils.normalizeEnum)(hatching.direction) === 'right' ? `M ${stepTo2} ${-stepTo2} L ${-stepTo2} ${stepTo2} M 0 ${step} L ${step} 0 M ${stepBy15} ${stepTo2} L ${stepTo2} ${stepBy15}` : `M 0 0 L ${step} ${step} M ${-stepTo2} ${stepTo2} L ${stepTo2} ${stepBy15} M ${stepTo2} ${-stepTo2} L ${stepBy15} ${stepTo2}`;
+    const d = (0, _utils.normalizeEnum)(hatchingOptions.direction) === 'right' ? `M ${stepTo2} ${-stepTo2} L ${-stepTo2} ${stepTo2} M 0 ${step} L ${step} 0 M ${stepBy15} ${stepTo2} L ${stepTo2} ${stepBy15}` : `M 0 0 L ${step} ${step} M ${-stepTo2} ${stepTo2} L ${stepTo2} ${stepBy15} M ${stepTo2} ${-stepTo2} L ${stepBy15} ${stepTo2}`;
     const pattern = Object.assign(this._createElement('pattern', {
       id,
       width: step,
@@ -285376,11 +286891,11 @@ let Renderer = exports.Renderer = class Renderer {
     });
     const rect = this.rect(0, 0, step, step).attr({
       fill: color,
-      opacity: hatching.opacity
+      opacity: hatchingOptions.opacity
     }).append(pattern);
     const path = new PathSvgElement(this).attr({
       d,
-      'stroke-width': hatching.width || 1,
+      'stroke-width': hatchingOptions.width || 1,
       stroke: color
     }).append(pattern);
     return pattern;
@@ -285484,25 +286999,42 @@ let Renderer = exports.Renderer = class Renderer {
     filter.composite = composite;
     filter.finalComposite = finalComposite;
     filter.attr = function (attrs) {
-      const that = this;
       const filterAttrs = {};
       const offsetAttrs = {};
       const floodAttrs = {};
-      'x' in attrs && (filterAttrs.x = attrs.x);
-      'y' in attrs && (filterAttrs.y = attrs.y);
-      'width' in attrs && (filterAttrs.width = attrs.width);
-      'height' in attrs && (filterAttrs.height = attrs.height);
-      baseAttr(that, filterAttrs);
-      'blur' in attrs && that.gaussianBlur.attr({
-        stdDeviation: attrs.blur
-      });
-      'offsetX' in attrs && (offsetAttrs.dx = attrs.offsetX);
-      'offsetY' in attrs && (offsetAttrs.dy = attrs.offsetY);
-      that.offset.attr(offsetAttrs);
-      'color' in attrs && (floodAttrs['flood-color'] = attrs.color);
-      'opacity' in attrs && (floodAttrs['flood-opacity'] = attrs.opacity);
-      that.flood.attr(floodAttrs);
-      return that;
+      if ('x' in attrs) {
+        filterAttrs.x = attrs.x;
+      }
+      if ('y' in attrs) {
+        filterAttrs.y = attrs.y;
+      }
+      if ('width' in attrs) {
+        filterAttrs.width = attrs.width;
+      }
+      if ('height' in attrs) {
+        filterAttrs.height = attrs.height;
+      }
+      baseAttr(this, filterAttrs);
+      if ('blur' in attrs) {
+        this.gaussianBlur.attr({
+          stdDeviation: attrs.blur
+        });
+      }
+      if ('offsetX' in attrs) {
+        offsetAttrs.dx = attrs.offsetX;
+      }
+      if ('offsetY' in attrs) {
+        offsetAttrs.dy = attrs.offsetY;
+      }
+      this.offset.attr(offsetAttrs);
+      if ('color' in attrs) {
+        floodAttrs['flood-color'] = attrs.color;
+      }
+      if ('opacity' in attrs) {
+        floodAttrs['flood-opacity'] = attrs.opacity;
+      }
+      this.flood.attr(floodAttrs);
+      return this;
     };
     return filter;
   }
@@ -285552,10 +287084,11 @@ let Renderer = exports.Renderer = class Renderer {
     });
   }
   initDefsElements() {
-    const storage = this._defsElementsStorage = this._defsElementsStorage || {
+    const storage = this._defsElementsStorage || {
       byHash: new Map(),
       baseId: (0, _utils.getNextDefsSvgId)()
     };
+    this._defsElementsStorage = storage;
     storage.byHash.forEach(item => {
       item.pattern.dispose();
     });
@@ -285563,25 +287096,26 @@ let Renderer = exports.Renderer = class Renderer {
     storage.refToHash = new Map();
     storage.nextId = 0;
   }
-  drawPattern(_ref4, storageId, nextId) {
+  drawPattern(_ref5, storageId, nextId) {
     let {
       color,
       hatching
-    } = _ref4;
+    } = _ref5;
     return this.pattern(color, hatching, `${storageId}-hatching-${nextId}`);
   }
   drawFilter(_, storageId, nextId) {
     return this.lightenFilter(`${storageId}-lightening-${nextId}`);
   }
   lockDefsElements(attrs, ref, type) {
+    let patternRef = ref;
     const storage = this._defsElementsStorage;
     let storageItem;
     const hash = type === 'pattern' ? getHatchingHash(attrs) : LIGHTENING_HASH;
     const method = type === 'pattern' ? this.drawPattern : this.drawFilter;
     let pattern;
-    if (!ref || storage.refToHash.get(ref) !== hash) {
-      if (ref) {
-        this.releaseDefsElements(ref);
+    if (!patternRef || storage.refToHash.get(patternRef) !== hash) {
+      if (patternRef) {
+        this.releaseDefsElements(patternRef);
       }
       storageItem = storage.byHash.get(hash);
       if (!storageItem) {
@@ -285598,9 +287132,9 @@ let Renderer = exports.Renderer = class Renderer {
         storage.refToHash.set(pattern.id, hash);
       }
       storageItem.count += 1;
-      ref = storageItem.pattern.id;
+      patternRef = storageItem.pattern.id;
     }
-    return ref;
+    return patternRef;
   }
   releaseDefsElements(ref) {
     const storage = this._defsElementsStorage;
@@ -285619,33 +287153,6 @@ let Renderer = exports.Renderer = class Renderer {
     }
   }
 };
-function getHatchingHash(_ref5) {
-  let {
-    color,
-    hatching
-  } = _ref5;
-  return `@${color}::${hatching.step}:${hatching.width}:${hatching.opacity}:${hatching.direction}`;
-}
-// paths modifier
-const fixFuncIriCallbacks = function () {
-  let callbacks = [];
-  return {
-    add(fn) {
-      callbacks.push(fn);
-    },
-    remove(fn) {
-      callbacks = callbacks.filter(el => el !== fn);
-    },
-    removeByRenderer(renderer) {
-      callbacks = callbacks.filter(el => el.renderer !== renderer);
-    },
-    fire() {
-      callbacks.forEach(fn => {
-        fn();
-      });
-    }
-  };
-}();
 const refreshPaths = function () {
   fixFuncIriCallbacks.fire();
 };
@@ -285669,16 +287176,10 @@ var _iterator = __webpack_require__(80892);
 var _math = __webpack_require__(12220);
 var _type = __webpack_require__(71374);
 var _utils = __webpack_require__(98013);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const {
@@ -285696,83 +287197,6 @@ function validateBarGroupPadding(barGroupPadding) {
 }
 function isStackExist(series, arg) {
   return series.some(s => !s.getOptions().ignoreEmptyPoints || s.getPointsByArg(arg, true).some(point => point.hasValue()));
-}
-function correctStackCoordinates(series, currentStacks, arg, stack, parameters, barsArea, seriesStackIndexCallback) {
-  series.forEach(series => {
-    const stackIndex = seriesStackIndexCallback(currentStacks.indexOf(stack), currentStacks.length);
-    const points = series.getPointsByArg(arg, true);
-    const barPadding = validateBarPadding(series.getOptions().barPadding);
-    const {
-      barWidth
-    } = series.getOptions();
-    let offset = getOffset(stackIndex, parameters);
-    let {
-      width
-    } = parameters;
-    let extraParameters;
-    if (stackIndex === -1) {
-      return;
-    }
-    if ((0, _type.isDefined)(barPadding) || (0, _type.isDefined)(barWidth)) {
-      extraParameters = calculateParams(barsArea, currentStacks.length, 1 - Number(barPadding), barWidth);
-      width = extraParameters.width;
-      if (!series.getBarOverlapGroup()) {
-        offset = getOffset(stackIndex, extraParameters);
-      }
-    }
-    correctPointCoordinates(points, width, offset);
-  });
-}
-function getStackName(series) {
-  return series.getStackName() || series.getBarOverlapGroup();
-}
-function adjustBarSeriesDimensionsCore(series, options, seriesStackIndexCallback) {
-  var _series$, _series$2;
-  const commonStacks = [];
-  const allArguments = [];
-  const seriesInStacks = {};
-  const {
-    barGroupWidth
-  } = options;
-  const argumentAxis = (_series$ = series[0]) === null || _series$ === void 0 ? void 0 : _series$.getArgumentAxis();
-  let interval;
-  if ((_series$2 = series[0]) !== null && _series$2 !== void 0 && _series$2.useAggregation()) {
-    var _series$3;
-    const isDateArgAxis = ((_series$3 = series[0]) === null || _series$3 === void 0 ? void 0 : _series$3.argumentType) === 'datetime';
-    let tickInterval = argumentAxis.getTickInterval();
-    let aggregationInterval = argumentAxis.getAggregationInterval();
-    tickInterval = isDateArgAxis ? _date.dateUtils.dateToMilliseconds(tickInterval) : tickInterval;
-    aggregationInterval = isDateArgAxis ? _date.dateUtils.dateToMilliseconds(aggregationInterval) : aggregationInterval;
-    interval = aggregationInterval < tickInterval ? aggregationInterval : tickInterval;
-  }
-  interval = argumentAxis === null || argumentAxis === void 0 ? void 0 : argumentAxis.getTranslator().getInterval(interval);
-  const barsArea = barGroupWidth ? interval > barGroupWidth ? barGroupWidth : interval : interval * (1 - validateBarGroupPadding(options.barGroupPadding));
-  series.forEach((s, i) => {
-    const stackName = getStackName(s) || i.toString();
-    let argument;
-    for (argument in s.pointsByArgument) {
-      if (!allArguments.includes(argument.valueOf())) {
-        allArguments.push(argument.valueOf());
-      }
-    }
-    if (!commonStacks.includes(stackName)) {
-      commonStacks.push(stackName);
-      seriesInStacks[stackName] = [];
-    }
-    seriesInStacks[stackName].push(s);
-  });
-  allArguments.forEach(arg => {
-    const currentStacks = commonStacks.reduce((stacks, stack) => {
-      if (isStackExist(seriesInStacks[stack], arg)) {
-        stacks.push(stack);
-      }
-      return stacks;
-    }, []);
-    const parameters = calculateParams(barsArea, currentStacks.length);
-    commonStacks.forEach(stack => {
-      correctStackCoordinates(seriesInStacks[stack], currentStacks, arg, stack, parameters, barsArea, seriesStackIndexCallback);
-    });
-  });
 }
 function calculateParams(barsArea, count, percentWidth, fixedBarWidth) {
   let spacing;
@@ -285803,6 +287227,88 @@ function correctPointCoordinates(points, width, offset) {
     point.correctCoordinates({
       width,
       offset
+    });
+  });
+}
+function correctStackCoordinates(series, currentStacks, arg, stack, parameters, barsArea, seriesStackIndexCallback) {
+  series.forEach(singleSeries => {
+    const stackIndex = seriesStackIndexCallback(currentStacks.indexOf(stack), currentStacks.length);
+    const points = singleSeries.getPointsByArg(arg, true);
+    const barPadding = validateBarPadding(singleSeries.getOptions().barPadding);
+    const {
+      barWidth
+    } = singleSeries.getOptions();
+    let offset = getOffset(stackIndex, parameters);
+    let {
+      width
+    } = parameters;
+    let extraParameters;
+    if (stackIndex === -1) {
+      return;
+    }
+    if ((0, _type.isDefined)(barPadding) || (0, _type.isDefined)(barWidth)) {
+      extraParameters = calculateParams(barsArea, currentStacks.length, 1 - Number(barPadding), barWidth);
+      width = extraParameters.width;
+      if (!singleSeries.getBarOverlapGroup()) {
+        offset = getOffset(stackIndex, extraParameters);
+      }
+    }
+    correctPointCoordinates(points, width, offset);
+  });
+}
+function getStackName(series) {
+  return series.getStackName() || series.getBarOverlapGroup();
+}
+function adjustBarSeriesDimensionsCore(series, options, seriesStackIndexCallback) {
+  var _series$, _series$2;
+  const commonStacks = [];
+  const allArguments = [];
+  const seriesInStacks = {};
+  const {
+    barGroupWidth
+  } = options;
+  const argumentAxis = (_series$ = series[0]) === null || _series$ === void 0 ? void 0 : _series$.getArgumentAxis();
+  let interval;
+  if ((_series$2 = series[0]) !== null && _series$2 !== void 0 && _series$2.useAggregation()) {
+    var _series$3;
+    const isDateArgAxis = ((_series$3 = series[0]) === null || _series$3 === void 0 ? void 0 : _series$3.argumentType) === 'datetime';
+    let tickInterval = argumentAxis.getTickInterval();
+    let aggregationInterval = argumentAxis.getAggregationInterval();
+    tickInterval = isDateArgAxis ? _date.dateUtils.dateToMilliseconds(tickInterval) : tickInterval;
+    aggregationInterval = isDateArgAxis ? _date.dateUtils.dateToMilliseconds(aggregationInterval) : aggregationInterval;
+    interval = aggregationInterval < tickInterval ? aggregationInterval : tickInterval;
+  }
+  interval = argumentAxis === null || argumentAxis === void 0 ? void 0 : argumentAxis.getTranslator().getInterval(interval);
+  let barsArea;
+  if (barGroupWidth) {
+    barsArea = interval > barGroupWidth ? barGroupWidth : interval;
+  } else {
+    barsArea = interval * (1 - validateBarGroupPadding(options.barGroupPadding));
+  }
+  series.forEach((s, i) => {
+    const stackName = getStackName(s) || i.toString();
+    let argument;
+    for (argument in s.pointsByArgument) {
+      if (!allArguments.includes(argument.valueOf())) {
+        allArguments.push(argument.valueOf());
+      }
+    }
+    if (!commonStacks.includes(stackName)) {
+      commonStacks.push(stackName);
+      seriesInStacks[stackName] = [];
+    }
+    seriesInStacks[stackName].push(s);
+  });
+  allArguments.forEach(arg => {
+    const currentStacks = commonStacks.reduce((stacks, stack) => {
+      if (isStackExist(seriesInStacks[stack], arg)) {
+        stacks.push(stack);
+      }
+      return stacks;
+    }, []);
+    const parameters = calculateParams(barsArea, currentStacks.length);
+    commonStacks.forEach(stack => {
+      correctStackCoordinates(seriesInStacks[stack], currentStacks, arg, stack, parameters, barsArea, seriesStackIndexCallback);
     });
   });
 }
@@ -285851,11 +287357,10 @@ function getFirstValueSign(series) {
   return (0, _math.sign)(value);
 }
 function adjustStackedSeriesValues() {
-  const that = this;
   const {
     negativesAsZeroes
-  } = that._options;
-  const series = getVisibleSeries(that);
+  } = this._options;
+  const series = getVisibleSeries(this);
   const stackKeepers = {
     positive: {},
     negative: {}
@@ -285914,13 +287419,17 @@ function adjustStackedSeriesValues() {
     singleSeries.getPoints().forEach(point => {
       const argument = point.argument.valueOf();
       point.resetHoles();
-      !point._skipSetLeftHole && point.setHole(holes.left[argument] || holesStack.left[argument] && 0, 'left');
-      !point._skipSetRightHole && point.setHole(holes.right[argument] || holesStack.right[argument] && 0, 'right');
+      if (!point._skipSetLeftHole) {
+        point.setHole(holes.left[argument] || holesStack.left[argument] && 0, 'left');
+      }
+      if (!point._skipSetRightHole) {
+        point.setHole(holes.right[argument] || holesStack.right[argument] && 0, 'right');
+      }
       point._skipSetLeftHole = null;
       point._skipSetRightHole = null;
     });
   });
-  that._stackKeepers = stackKeepers;
+  this._stackKeepers = stackKeepers;
   series.forEach(singleSeries => {
     singleSeries.getPoints().forEach(point => {
       const argument = point.argument.valueOf();
@@ -285931,10 +287440,23 @@ function adjustStackedSeriesValues() {
     });
   });
 }
+function updateFullStackedSeriesValues(series, stackKeepers) {
+  (0, _iterator.each)(series, (_, singleSeries) => {
+    const stackName = String(singleSeries.getStackName ? singleSeries.getStackName() : 'default');
+    (0, _iterator.each)(singleSeries.getPoints(), (index, point) => {
+      const stackSum = getAbsStackSumByArg(stackKeepers, stackName, point.argument.valueOf());
+      if (stackSum !== 0) {
+        point.value /= stackSum;
+        if ((0, _type.isNumeric)(point.minValue)) {
+          point.minValue /= stackSum;
+        }
+      }
+    });
+  });
+}
 function updateStackedSeriesValues() {
-  const that = this;
-  const series = getVisibleSeries(that);
-  const stack = that._stackKeepers;
+  const series = getVisibleSeries(this);
+  const stack = this._stackKeepers;
   const stackKeepers = {
     positive: {},
     negative: {}
@@ -285952,12 +287474,13 @@ function updateStackedSeriesValues() {
       }
       let value = point.initialValue && point.initialValue.valueOf();
       const argument = point.argument.valueOf();
-      if (that.fullStacked) {
+      if (this.fullStacked) {
         value = value / getAbsStackSumByArg(stack, stackName, argument) || 0;
       }
       const updateValue = valueAxisTranslator.checkMinBarSize(value, minShownBusinessValue, point.value);
       const valueType = getValueType(updateValue);
-      const currentStack = stackKeepers[valueType][stackName] = stackKeepers[valueType][stackName] || {};
+      const currentStack = stackKeepers[valueType][stackName] || {};
+      stackKeepers[valueType][stackName] = currentStack;
       if (currentStack[argument]) {
         point.minValue = currentStack[argument];
         currentStack[argument] += updateValue;
@@ -285967,27 +287490,12 @@ function updateStackedSeriesValues() {
       point.value = currentStack[argument];
     });
   });
-  if (that.fullStacked) {
+  if (this.fullStacked) {
     updateFullStackedSeriesValues(series, stackKeepers);
   }
 }
-function updateFullStackedSeriesValues(series, stackKeepers) {
-  (0, _iterator.each)(series, (_, singleSeries) => {
-    const stackName = String(singleSeries.getStackName ? singleSeries.getStackName() : 'default');
-    (0, _iterator.each)(singleSeries.getPoints(), (index, point) => {
-      const stackSum = getAbsStackSumByArg(stackKeepers, stackName, point.argument.valueOf());
-      if (stackSum !== 0) {
-        point.value /= stackSum;
-        if ((0, _type.isNumeric)(point.minValue)) {
-          point.minValue /= stackSum;
-        }
-      }
-    });
-  });
-}
 function updateRangeSeriesValues() {
-  const that = this;
-  const series = getVisibleSeries(that);
+  const series = getVisibleSeries(this);
   (0, _iterator.each)(series, (_, singleSeries) => {
     const {
       minBarSize
@@ -285995,7 +287503,7 @@ function updateRangeSeriesValues() {
     const valueAxisTranslator = singleSeries.getValueAxis().getTranslator();
     const minShownBusinessValue = minBarSize && valueAxisTranslator.getMinBarSize(minBarSize);
     if (minShownBusinessValue) {
-      (0, _iterator.each)(singleSeries.getPoints(), (_, point) => {
+      (0, _iterator.each)(singleSeries.getPoints(), (pointIndex, point) => {
         if (!point.hasValue()) {
           return;
         }
@@ -286047,7 +287555,7 @@ function adjustBubbleSeriesDimensions() {
   let bubbleArea;
   let sizeProportion;
   (0, _iterator.each)(series, (_, seriesItem) => {
-    (0, _iterator.each)(seriesItem.getPoints(), (_, point) => {
+    (0, _iterator.each)(seriesItem.getPoints(), (pointIndex, point) => {
       maxPointSize = maxPointSize > point.size ? maxPointSize : point.size;
       minPointSize = minPointSize < point.size ? minPointSize : point.size;
     });
@@ -286055,7 +287563,7 @@ function adjustBubbleSeriesDimensions() {
   const sizeDispersion = maxPointSize - minPointSize;
   const areaDispersion = abs(maxBubbleArea - minBubbleArea);
   (0, _iterator.each)(series, (_, seriesItem) => {
-    (0, _iterator.each)(seriesItem.getPoints(), (_, point) => {
+    (0, _iterator.each)(seriesItem.getPoints(), (pointIndex, point) => {
       if (maxPointSize === minPointSize) {
         pointSize = round(equalBubbleSize);
       } else {
@@ -290610,15 +292118,10 @@ var _type = __webpack_require__(71374);
 var _layout_element = __webpack_require__(23323);
 var _utils = __webpack_require__(98013);
 /* eslint-disable import/no-import-module-exports */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const _Number = Number;
 const parseHorizontalAlignment = (0, _utils.enumParser)(['left', 'center', 'right']);
@@ -290638,27 +292141,37 @@ function pickMarginValue(value) {
   return value >= 0 ? _Number(value) : DEFAULT_MARGIN;
 }
 function validateMargin(margin) {
+  let validMargin = margin;
   let result;
-  if (margin >= 0) {
+  if (validMargin >= 0) {
     result = {
-      left: _Number(margin),
-      top: _Number(margin),
-      right: _Number(margin),
-      bottom: _Number(margin)
+      left: _Number(validMargin),
+      top: _Number(validMargin),
+      right: _Number(validMargin),
+      bottom: _Number(validMargin)
     };
   } else {
-    margin = margin || {};
+    validMargin = validMargin || {};
     result = {
-      left: pickMarginValue(margin.left),
-      top: pickMarginValue(margin.top),
-      right: pickMarginValue(margin.right),
-      bottom: pickMarginValue(margin.bottom)
+      left: pickMarginValue(validMargin.left),
+      top: pickMarginValue(validMargin.top),
+      right: pickMarginValue(validMargin.right),
+      bottom: pickMarginValue(validMargin.bottom)
     };
   }
   return result;
 }
 function checkRect(rect, boundingRect) {
   return rect[2] - rect[0] < boundingRect.width || rect[3] - rect[1] < boundingRect.height;
+}
+function processTitleOptions(options) {
+  const newOptions = (0, _type.isString)(options) ? {
+    text: options
+  } : options || {};
+  newOptions.subtitle = (0, _type.isString)(newOptions.subtitle) ? {
+    text: newOptions.subtitle
+  } : newOptions.subtitle || {};
+  return newOptions;
 }
 let Title = exports.Title = class Title extends _layout_element.LayoutElement {
   constructor(params) {
@@ -290675,10 +292188,17 @@ let Title = exports.Title = class Title extends _layout_element.LayoutElement {
     if (this._titleElement) {
       this._clipRect.dispose();
       // @ts-expect-error dispose() drops the references
-      this._titleElement = this._subtitleElement = this._clipRect = null;
+      this._titleElement = null;
+      // @ts-expect-error dispose() drops the references
+      this._subtitleElement = null;
+      // @ts-expect-error dispose() drops the references
+      this._clipRect = null;
     }
     // @ts-expect-error dispose() drops the references
-    this._params = this._group = this._options = null;
+    this._params = null;
+    // @ts-expect-error dispose() drops the references
+    this._group = null;
+    this._options = null;
   }
   _updateOptions(options) {
     this._options = options;
@@ -290712,7 +292232,11 @@ let Title = exports.Title = class Title extends _layout_element.LayoutElement {
       class: options.subtitle.cssClass
     });
     group.linkAppend();
-    hasText(options.subtitle.text) ? this._subtitleElement.append(group) : this._subtitleElement.remove();
+    if (hasText(options.subtitle.text)) {
+      this._subtitleElement.append(group);
+    } else {
+      this._subtitleElement.remove();
+    }
   }
   _updateTexts() {
     const options = this._options;
@@ -290896,7 +292420,8 @@ let Title = exports.Title = class Title extends _layout_element.LayoutElement {
   freeSpace() {
     this._params.incidentOccurred('W2103');
     this.erase();
-    this._boundingRect.width = this._boundingRect.height = 0;
+    this._boundingRect.width = 0;
+    this._boundingRect.height = 0;
   }
   getOptions() {
     return this._options;
@@ -290906,25 +292431,15 @@ let Title = exports.Title = class Title extends _layout_element.LayoutElement {
     this._group.linkOn(root, 'title');
   }
 };
-function processTitleOptions(options) {
-  const newOptions = (0, _type.isString)(options) ? {
-    text: options
-  } : options || {};
-  newOptions.subtitle = (0, _type.isString)(newOptions.subtitle) ? {
-    text: newOptions.subtitle
-  } : newOptions.subtitle || {};
-  return newOptions;
-}
 const plugin = exports.plugin = {
   name: 'title',
   init() {
-    const that = this;
-    that._title = new Title({
-      renderer: that._renderer,
-      cssClass: `${that._rootClassPrefix}-title`,
-      incidentOccurred: that._incidentOccurred
+    this._title = new Title({
+      renderer: this._renderer,
+      cssClass: `${this._rootClassPrefix}-title`,
+      incidentOccurred: this._incidentOccurred
     });
-    that._layout.add(that._title);
+    this._layout.add(this._title);
   },
   dispose() {
     this._title.dispose();
@@ -290980,10 +292495,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const {
@@ -291065,10 +292576,11 @@ let Tooltip = exports.Tooltip = class Tooltip {
       pointerEvents: 'none'
     }) // T265557, T447623
     .addClass(params.cssClass);
-    const renderer = this._renderer = new _renderer2.Renderer({
+    const renderer = new _renderer2.Renderer({
       pathModified: params.pathModified,
       container: this._wrapper[0]
     });
+    this._renderer = renderer;
     const {
       root
     } = renderer;
@@ -291089,7 +292601,8 @@ let Tooltip = exports.Tooltip = class Tooltip {
   dispose() {
     this._wrapper.remove();
     this._renderer.dispose();
-    this._options = this._widgetRoot = null;
+    this._options = null;
+    this._widgetRoot = null;
   }
   _getUserContainer() {
     const options = this._options;
@@ -291111,22 +292624,22 @@ let Tooltip = exports.Tooltip = class Tooltip {
     this._template = contentTemplate ? this._widget._getTemplate(contentTemplate) : null;
   }
   setOptions(options) {
-    options = options || {};
-    this._options = options;
-    this._textFontStyles = (0, _utils.patchFontOptions)(options.font);
+    const tooltipOptions = options || {};
+    this._options = tooltipOptions;
+    this._textFontStyles = (0, _utils.patchFontOptions)(tooltipOptions.font);
     foldOpacityIntoFill(this._textFontStyles);
     this._textFontStyles.color = this._textFontStyles.fill;
     this._wrapper.css({
-      zIndex: options.zIndex
+      zIndex: tooltipOptions.zIndex
     });
-    this._customizeTooltip = options.customizeTooltip;
+    this._customizeTooltip = tooltipOptions.customizeTooltip;
     const textGroupHtml = this._textGroupHtml;
     if (this.plaque) {
       this.plaque.clear();
     }
-    this.setTemplate(options.contentTemplate);
-    const pointerEvents = options.interactive ? 'auto' : 'none';
-    if (options.interactive) {
+    this.setTemplate(tooltipOptions.contentTemplate);
+    const pointerEvents = tooltipOptions.interactive ? 'auto' : 'none';
+    if (tooltipOptions.interactive) {
       this._renderer.root.css({
         'user-select': 'auto',
         '-webkit-user-select': 'auto'
@@ -291179,7 +292692,7 @@ let Tooltip = exports.Tooltip = class Tooltip {
                 this._textHtmlContainers = [];
               }
             });
-            return;
+            return undefined;
           }
           this._text.attr({
             text: ''
@@ -291190,10 +292703,10 @@ let Tooltip = exports.Tooltip = class Tooltip {
             fill: state.textColor
           }).attr({
             text: state.text,
-            class: options.cssClass,
+            class: tooltipOptions.cssClass,
             'pointer-events': pointerEvents
           }).append(group.attr({
-            align: options.textAlignment
+            align: tooltipOptions.textAlignment
           }));
         }
         this._riseEvents(eventData);
@@ -291253,7 +292766,9 @@ let Tooltip = exports.Tooltip = class Tooltip {
     // (because tooltip has already been shown for new target)
     // It is only inside the *show* where it is known weather *onTooltipHidden* is required or not
     // This functionality can be simplified when we get rid of timeouts for tooltip
-    this._eventData && this._eventTrigger('tooltipHidden', this._eventData);
+    if (this._eventData) {
+      this._eventTrigger('tooltipHidden', this._eventData);
+    }
     this._eventData = eventData;
     this._eventTrigger('tooltipShown', this._eventData);
   }
@@ -291463,7 +292978,9 @@ const plugin = exports.plugin = {
   },
   extenders: {
     _stopCurrentHandling() {
-      this._tooltip && this._tooltip.hide();
+      if (this._tooltip) {
+        this._tooltip.hide();
+      }
     }
   },
   customize(constructor) {
@@ -291543,15 +293060,9 @@ var _math = __webpack_require__(12220);
 var _type = __webpack_require__(71374);
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable func-names */
-/* eslint-disable no-return-assign */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable prefer-spread */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const {
   PI,
@@ -291655,12 +293166,18 @@ const getAppropriateFormat = function (start, end, count) {
   if (!_isNaN(order) && !_isNaN(precision)) {
     if (abs(order) <= 4) {
       format = 'fixedPoint';
-      precision < 0 && (precision = 0);
-      precision > 4 && (precision = 4);
+      if (precision < 0) {
+        precision = 0;
+      }
+      if (precision > 4) {
+        precision = 4;
+      }
     } else {
       format = 'exponential';
       precision += order - 1;
-      precision > 3 && (precision = 3);
+      if (precision > 3) {
+        precision = 3;
+      }
     }
     return {
       type: format,
@@ -291671,14 +293188,15 @@ const getAppropriateFormat = function (start, end, count) {
 };
 exports.getAppropriateFormat = getAppropriateFormat;
 const roundValue = function (value, precision) {
-  if (precision > 20) {
-    precision = 20;
+  let roundPrecision = precision;
+  if (roundPrecision > 20) {
+    roundPrecision = 20;
   }
   if ((0, _type.isNumeric)(value)) {
     if ((0, _type.isExponential)(value)) {
-      return _Number(value.toExponential(precision));
+      return _Number(value.toExponential(roundPrecision));
     }
-    return _Number(value.toFixed(precision));
+    return _Number(value.toFixed(roundPrecision));
   }
   return undefined;
 };
@@ -291767,13 +293285,14 @@ function rotateBBox(bBox, center, angle) {
   });
 }
 const decreaseGaps = function (object, keys, decrease) {
+  let remainingDecrease = decrease;
   let arrayGaps;
   do {
     arrayGaps = selectByKeys(object, keys);
-    arrayGaps.push(ceil(decrease / arrayGaps.length));
-    decrease = decreaseFields(object, keys, _min.apply(null, arrayGaps), decrease);
-  } while (decrease > 0 && arrayGaps.length > 1);
-  return decrease;
+    arrayGaps.push(ceil(remainingDecrease / arrayGaps.length));
+    remainingDecrease = decreaseFields(object, keys, _min.apply(null, arrayGaps), remainingDecrease);
+  } while (remainingDecrease > 0 && arrayGaps.length > 1);
+  return remainingDecrease;
 };
 exports.decreaseGaps = decreaseGaps;
 const parseScalar = function (value, defaultValue) {
@@ -291797,16 +293316,17 @@ exports.enumParser = enumParser;
 let patchFontOptions = function (options) {
   const fontOptions = {};
   (0, _iterator.each)(options || {}, (key, value) => {
-    if (/^(cursor)$/i.test(key)) {
+    let styleKey = key;
+    if (/^(cursor)$/i.test(styleKey)) {
       // TODO check other properties, add tests
-    } else if (key === 'opacity') {
-      key = 'fill-opacity';
-    } else if (key === 'color') {
-      key = 'fill';
+    } else if (styleKey === 'opacity') {
+      styleKey = 'fill-opacity';
+    } else if (styleKey === 'color') {
+      styleKey = 'fill';
     } else {
-      key = `font-${key}`;
+      styleKey = `font-${styleKey}`;
     }
-    fontOptions[key] = value;
+    fontOptions[styleKey] = value;
   });
   return fontOptions;
 };
@@ -291814,8 +293334,8 @@ exports.patchFontOptions = patchFontOptions;
 function convertPolarToXY(centerCoords, startAngle, angle, radius) {
   const shiftAngle = 90;
   const normalizedRadius = radius > 0 ? radius : 0;
-  angle = (0, _type.isDefined)(angle) ? angle + startAngle - shiftAngle : 0;
-  const cosSin = getCosAndSin(angle);
+  const pointAngle = (0, _type.isDefined)(angle) ? angle + startAngle - shiftAngle : 0;
+  const cosSin = getCosAndSin(pointAngle);
   return {
     x: _round(centerCoords.x + normalizedRadius * cosSin.cos),
     y: _round(centerCoords.y + normalizedRadius * cosSin.sin)
@@ -291841,16 +293361,17 @@ const processSeriesTemplate = function (seriesTemplate, items) {
   let i = 0;
   let length;
   let data;
-  items = items || [];
-  for (length = items.length; i < length; i += 1) {
-    data = items[i];
+  const templateItems = items || [];
+  for (length = templateItems.length; i < length; i += 1) {
+    data = templateItems[i];
     if (nameField in data) {
       series = generatedSeries[data[nameField]];
       if (!series) {
-        series = generatedSeries[data[nameField]] = {
+        series = {
           name: data[nameField],
           nameFieldValue: data[nameField]
         };
+        generatedSeries[data[nameField]] = series;
         seriesOrder.push(series.name);
       }
     }
@@ -291867,15 +293388,19 @@ const getCategoriesInfo = function (categories, startValue, endValue) {
       categories: []
     };
   }
-  startValue = (0, _type.isDefined)(startValue) ? startValue : categories[0];
-  endValue = (0, _type.isDefined)(endValue) ? endValue : categories[categories.length - 1];
+  const start = (0, _type.isDefined)(startValue) ? startValue : categories[0];
+  const end = (0, _type.isDefined)(endValue) ? endValue : categories[categories.length - 1];
   const categoriesValue = map(categories, category => category === null || category === void 0 ? void 0 : category.valueOf());
-  let indexStartValue = categoriesValue.indexOf(startValue.valueOf());
-  let indexEndValue = categoriesValue.indexOf(endValue.valueOf());
+  let indexStartValue = categoriesValue.indexOf(start.valueOf());
+  let indexEndValue = categoriesValue.indexOf(end.valueOf());
   let swapBuf;
   let inverted = false;
-  indexStartValue < 0 && (indexStartValue = 0);
-  indexEndValue < 0 && (indexEndValue = categories.length - 1);
+  if (indexStartValue < 0) {
+    indexStartValue = 0;
+  }
+  if (indexEndValue < 0) {
+    indexEndValue = categories.length - 1;
+  }
   if (indexEndValue < indexStartValue) {
     swapBuf = indexEndValue;
     indexEndValue = indexStartValue;
@@ -291923,15 +293448,23 @@ function normalizePanesHeight(panes) {
   const emptyHeightPanes = relativeHeightPanes.filter(pane => !pane.height);
   const emptyHeightCount = emptyHeightPanes.length;
   if (weightSum < 1 && emptyHeightCount) {
-    emptyHeightPanes.forEach(pane => pane.height = (1 - weightSum) / emptyHeightCount);
+    emptyHeightPanes.forEach(pane => {
+      pane.height = (1 - weightSum) / emptyHeightCount;
+    });
   } else if (weightSum > 1 || weightSum < 1 && !emptyHeightCount || weightSum === 1 && emptyHeightCount) {
     if (emptyHeightCount) {
       const weightForEmpty = weightSum / weightHeightCount;
       const emptyWeightSum = emptyHeightCount * weightForEmpty;
-      relativeHeightPanes.filter(pane => pane.height).forEach(pane => pane.height *= (weightSum - emptyWeightSum) / weightSum);
-      emptyHeightPanes.forEach(pane => pane.height = weightForEmpty);
+      relativeHeightPanes.filter(pane => pane.height).forEach(pane => {
+        pane.height *= (weightSum - emptyWeightSum) / weightSum;
+      });
+      emptyHeightPanes.forEach(pane => {
+        pane.height = weightForEmpty;
+      });
     }
-    relativeHeightPanes.forEach(pane => pane.height *= 1 / weightSum);
+    relativeHeightPanes.forEach(pane => {
+      pane.height *= 1 / weightSum;
+    });
   }
 }
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
@@ -291999,115 +293532,38 @@ function getVizRangeObject(value) {
   return value || {};
 }
 function normalizeArcParams(x, y, innerRadius, outerRadius, startAngle, endAngle) {
+  let start = startAngle;
+  let end = endAngle;
   let isCircle;
   let noArc = true;
-  const angleDiff = Number(roundValue(endAngle, 3)) - Number(roundValue(startAngle, 3));
+  const angleDiff = Number(roundValue(end, 3)) - Number(roundValue(start, 3));
   if (angleDiff) {
     if (abs(angleDiff) % 360 === 0) {
-      startAngle = 0;
-      endAngle = 360;
+      start = 0;
+      end = 360;
       isCircle = true;
-      endAngle -= 0.01;
+      end -= 0.01;
     }
-    if (startAngle > 360) {
-      startAngle %= 360;
+    if (start > 360) {
+      start %= 360;
     }
-    if (endAngle > 360) {
-      endAngle %= 360;
+    if (end > 360) {
+      end %= 360;
     }
-    if (startAngle > endAngle) {
-      startAngle -= 360;
+    if (start > end) {
+      start -= 360;
     }
     noArc = false;
   }
-  startAngle *= PI_DIV_180;
-  endAngle *= PI_DIV_180;
-  return [x, y, Math.min(outerRadius, innerRadius), Math.max(outerRadius, innerRadius), Math.cos(startAngle), Math.sin(startAngle), Math.cos(endAngle), Math.sin(endAngle), isCircle, floor(abs(endAngle - startAngle) / PI) % 2 ? '1' : '0', noArc];
+  start *= PI_DIV_180;
+  end *= PI_DIV_180;
+  return [x, y, Math.min(outerRadius, innerRadius), Math.max(outerRadius, innerRadius), Math.cos(start), Math.sin(start), Math.cos(end), Math.sin(end), isCircle, floor(abs(end - start) / PI) % 2 ? '1' : '0', noArc];
 }
 function convertVisualRangeObject(visualRange, convertToVisualRange) {
   if (convertToVisualRange) {
     return visualRange;
   }
   return [visualRange.startValue, visualRange.endValue];
-}
-function getAddFunction(range, correctZeroLevel) {
-  // T170398
-  if (range.dataType === 'datetime') {
-    return function (rangeValue, marginValue) {
-      let sign = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
-      return new Date(rangeValue.getTime() + sign * marginValue);
-    };
-  }
-  if (range.axisType === 'logarithmic') {
-    return function (rangeValue, marginValue) {
-      let sign = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
-      const log = getLogExt(rangeValue, range.base) + sign * marginValue;
-      return raiseToExt(log, range.base);
-    };
-  }
-  return function (rangeValue, marginValue) {
-    let sign = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
-    const newValue = rangeValue + sign * marginValue;
-    return correctZeroLevel && newValue * rangeValue <= 0 ? 0 : newValue;
-  };
-}
-function adjustVisualRange(options, visualRange, wholeRange, dataRange) {
-  const minDefined = (0, _type.isDefined)(visualRange.startValue);
-  const maxDefined = (0, _type.isDefined)(visualRange.endValue);
-  const nonDiscrete = options.axisType !== 'discrete';
-  dataRange = dataRange || wholeRange;
-  const add = getAddFunction(options, false);
-  let min = minDefined ? visualRange.startValue : dataRange.min;
-  let max = maxDefined ? visualRange.endValue : dataRange.max;
-  let rangeLength = visualRange.length;
-  const {
-    categories
-  } = dataRange;
-  if (nonDiscrete && !(0, _type.isDefined)(min) && !(0, _type.isDefined)(max)) {
-    return {
-      startValue: min,
-      endValue: max
-    };
-  }
-  if ((0, _type.isDefined)(rangeLength) && nonDiscrete) {
-    if (options.dataType === 'datetime' && !(0, _type.isNumeric)(rangeLength)) {
-      rangeLength = dateToMilliseconds(rangeLength);
-    }
-    if (maxDefined && !minDefined || !maxDefined && !minDefined) {
-      (0, _type.isDefined)(wholeRange.max) && (max = max > wholeRange.max ? wholeRange.max : max);
-      min = add(max, rangeLength, -1);
-    } else if (minDefined && !maxDefined) {
-      (0, _type.isDefined)(wholeRange.min) && (min = min < wholeRange.min ? wholeRange.min : min);
-      max = add(min, rangeLength);
-    }
-  } else if ((0, _type.isDefined)(rangeLength)) {
-    rangeLength = parseInt(rangeLength, 10);
-    if (!isNaN(rangeLength) && isFinite(rangeLength)) {
-      rangeLength -= 1;
-      if (!maxDefined && !minDefined) {
-        max = categories[categories.length - 1];
-        min = categories[categories.length - 1 - rangeLength];
-      } else if (minDefined && !maxDefined) {
-        const categoriesInfo = getCategoriesInfo(categories, min, undefined);
-        max = categoriesInfo.categories[rangeLength];
-      } else if (!minDefined && maxDefined) {
-        const categoriesInfo = getCategoriesInfo(categories, undefined, max);
-        min = categoriesInfo.categories[categoriesInfo.categories.length - 1 - rangeLength];
-      }
-    }
-  }
-  if (nonDiscrete) {
-    if ((0, _type.isDefined)(wholeRange.max) && max > wholeRange.max) {
-      max = wholeRange.max;
-    }
-    if ((0, _type.isDefined)(wholeRange.min) && min < wholeRange.min) {
-      min = wholeRange.min;
-    }
-  }
-  return {
-    startValue: min,
-    endValue: max
-  };
 }
 function getLogExt(value, base) {
   let allowNegatives = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
@@ -292139,6 +293595,92 @@ function raiseToExt(value, base) {
   }
   return (0, _math.adjust)((0, _math.sign)(value) * transformValue, Number((base ** linearThreshold).toFixed(abs(linearThreshold))));
 }
+function getAddFunction(range, correctZeroLevel) {
+  // T170398
+  if (range.dataType === 'datetime') {
+    return function (rangeValue, marginValue) {
+      let sign = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
+      return new Date(rangeValue.getTime() + sign * marginValue);
+    };
+  }
+  if (range.axisType === 'logarithmic') {
+    return function (rangeValue, marginValue) {
+      let sign = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
+      const logValue = getLogExt(rangeValue, range.base) + sign * marginValue;
+      return raiseToExt(logValue, range.base);
+    };
+  }
+  return function (rangeValue, marginValue) {
+    let sign = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 1;
+    const newValue = rangeValue + sign * marginValue;
+    return correctZeroLevel && newValue * rangeValue <= 0 ? 0 : newValue;
+  };
+}
+function adjustVisualRange(options, visualRange, wholeRange, dataRange) {
+  const minDefined = (0, _type.isDefined)(visualRange.startValue);
+  const maxDefined = (0, _type.isDefined)(visualRange.endValue);
+  const nonDiscrete = options.axisType !== 'discrete';
+  const range = dataRange || wholeRange;
+  const add = getAddFunction(options, false);
+  let min = minDefined ? visualRange.startValue : range.min;
+  let max = maxDefined ? visualRange.endValue : range.max;
+  let rangeLength = visualRange.length;
+  const {
+    categories
+  } = range;
+  if (nonDiscrete && !(0, _type.isDefined)(min) && !(0, _type.isDefined)(max)) {
+    return {
+      startValue: min,
+      endValue: max
+    };
+  }
+  if ((0, _type.isDefined)(rangeLength) && nonDiscrete) {
+    if (options.dataType === 'datetime' && !(0, _type.isNumeric)(rangeLength)) {
+      rangeLength = dateToMilliseconds(rangeLength);
+    }
+    if (maxDefined && !minDefined || !maxDefined && !minDefined) {
+      if ((0, _type.isDefined)(wholeRange.max)) {
+        max = max > wholeRange.max ? wholeRange.max : max;
+      }
+      min = add(max, rangeLength, -1);
+    } else if (minDefined && !maxDefined) {
+      if ((0, _type.isDefined)(wholeRange.min)) {
+        min = min < wholeRange.min ? wholeRange.min : min;
+      }
+      max = add(min, rangeLength);
+    }
+  } else if ((0, _type.isDefined)(rangeLength)) {
+    rangeLength = parseInt(rangeLength, 10);
+    if (!isNaN(rangeLength) && isFinite(rangeLength)) {
+      rangeLength -= 1;
+      if (!maxDefined && !minDefined) {
+        max = categories[categories.length - 1];
+        min = categories[categories.length - 1 - rangeLength];
+      } else if (minDefined && !maxDefined) {
+        const categoriesInfo = getCategoriesInfo(categories, min, undefined);
+        max = categoriesInfo.categories[rangeLength];
+      } else if (!minDefined && maxDefined) {
+        const categoriesInfo = getCategoriesInfo(categories, undefined, max);
+        min = categoriesInfo.categories[categoriesInfo.categories.length - 1 - rangeLength];
+      }
+    }
+  }
+  if (nonDiscrete) {
+    if ((0, _type.isDefined)(wholeRange.max) && max > wholeRange.max) {
+      max = wholeRange.max;
+    }
+    if ((0, _type.isDefined)(wholeRange.min) && min < wholeRange.min) {
+      min = wholeRange.min;
+    }
+  }
+  return {
+    startValue: min,
+    endValue: max
+  };
+}
+function valueOf(value) {
+  return value && value.valueOf();
+}
 function rangesAreEqual(range, rangeFromOptions) {
   if (!(0, _type.isDefined)(rangeFromOptions)) {
     return false;
@@ -292147,9 +293689,6 @@ function rangesAreEqual(range, rangeFromOptions) {
     return range.length === rangeFromOptions.length && range.every((item, i) => valueOf(item) === valueOf(rangeFromOptions[i]));
   }
   return valueOf(range.startValue) === valueOf(rangeFromOptions.startValue) && valueOf(range.endValue) === valueOf(rangeFromOptions.endValue);
-}
-function valueOf(value) {
-  return value && value.valueOf();
 }
 function pointInCanvas(canvas, x, y) {
   return x >= canvas.left && x <= canvas.right && y >= canvas.top && y <= canvas.bottom;
@@ -292465,7 +294004,6 @@ exports["default"] = void 0;
 var _css_variables = __webpack_require__(85269);
 var _type = __webpack_require__(71374);
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const states = ['normal', 'hover', 'selection', 'selection'];
 function parseStyles(color, style, baseStyle) {
@@ -292522,7 +294060,9 @@ class Item {
       return;
     }
     this.widget._suspend();
-    state && this.widget.clearHover();
+    if (state) {
+      this.widget.clearHover();
+    }
     this.setState(1, state);
     this.widget._eventTrigger('hoverChanged', {
       item: this
@@ -292583,11 +294123,8 @@ var _common = __webpack_require__(42291);
 var _extend = __webpack_require__(35306);
 var _utils = __webpack_require__(98013);
 var _label = __webpack_require__(95390);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
 
 const OUTSIDE_POSITION = 'outside';
 const INSIDE_POSITION = 'inside';
@@ -292596,18 +294133,18 @@ const COLUMNS_LABEL_INDENT = 20;
 const CONNECTOR_INDENT = 4;
 const PREVENT_EMPTY_PIXEL_OFFSET = 1;
 function getLabelIndent(pos) {
-  pos = (0, _utils.normalizeEnum)(pos);
-  if (pos === OUTSIDE_POSITION) {
+  const position = (0, _utils.normalizeEnum)(pos);
+  if (position === OUTSIDE_POSITION) {
     return OUTSIDE_LABEL_INDENT;
   }
-  if (pos === INSIDE_POSITION) {
+  if (position === INSIDE_POSITION) {
     return 0;
   }
   return COLUMNS_LABEL_INDENT;
 }
 function isOutsidePosition(pos) {
-  pos = (0, _utils.normalizeEnum)(pos);
-  return pos === OUTSIDE_POSITION || pos !== INSIDE_POSITION;
+  const position = (0, _utils.normalizeEnum)(pos);
+  return position === OUTSIDE_POSITION || position !== INSIDE_POSITION;
 }
 function correctYForInverted(y, bBox, inverted) {
   return inverted ? y - bBox.height : y;
@@ -292730,20 +294267,21 @@ function correctLabelPosition(pos, bBox, rect) {
   return pos;
 }
 function removeEmptySpace(labels, requiredSpace, startPoint) {
-  labels.reduce((requiredSpace, label, index, labels) => {
-    const prevLabel = labels[index + 1];
-    if (requiredSpace > 0) {
+  labels.reduce((remainingSpaceAcc, label, index, allLabels) => {
+    let remainingSpace = remainingSpaceAcc;
+    const prevLabel = allLabels[index + 1];
+    if (remainingSpace > 0) {
       const bBox = label.getBoundingRect();
       const point = prevLabel ? prevLabel.getBoundingRect().y + prevLabel.getBoundingRect().height : startPoint;
       const emptySpace = bBox.y - point;
-      const shift = Math.min(emptySpace, requiredSpace);
-      labels.slice(0, index + 1).forEach(label => {
-        const bBox = label.getBoundingRect();
-        label.shift(bBox.x, bBox.y - shift);
+      const shift = Math.min(emptySpace, remainingSpace);
+      allLabels.slice(0, index + 1).forEach(shiftedLabel => {
+        const shiftedBBox = shiftedLabel.getBoundingRect();
+        shiftedLabel.shift(shiftedBBox.x, shiftedBBox.y - shift);
       });
-      requiredSpace -= shift;
+      remainingSpace -= shift;
     }
-    return requiredSpace;
+    return remainingSpace;
   }, requiredSpace);
 }
 const plugin = exports.plugin = {
@@ -292773,7 +294311,7 @@ const plugin = exports.plugin = {
       const groupWidth = this._labels.map(label => {
         label.resetEllipsis();
         return label.getBoundingRect().width;
-      }).reduce((max, width) => Math.max(max, width), 0);
+      }).reduce((max, currentWidth) => Math.max(max, currentWidth), 0);
       labelWidth = groupWidth + options.horizontalOffset + getLabelIndent(options.position);
       if (!adaptiveLayout.keepLabels && width - labelWidth < adaptiveLayout.width) {
         this._labels.forEach(label => {
@@ -292798,10 +294336,9 @@ const plugin = exports.plugin = {
       this._createLabels();
     },
     _change_TILING() {
-      const that = this;
-      const options = that._getOption('label');
+      const options = this._getOption('label');
       let getCoords = getInsideLabelPosition;
-      const inverted = that._getOption('inverted', true);
+      const inverted = this._getOption('inverted', true);
       let textAlignment;
       if (isOutsidePosition(options.position)) {
         if ((0, _utils.normalizeEnum)(options.position) === OUTSIDE_POSITION) {
@@ -292811,18 +294348,18 @@ const plugin = exports.plugin = {
           getCoords = options.horizontalAlignment === 'left' ? getColumnLabelLeftPosition(this._labelRect, this._rect, textAlignment) : getColumnLabelRightPosition(this._labelRect, this._rect, textAlignment);
         }
       }
-      that._labels.forEach((label, index) => {
-        const item = that._items[index];
+      this._labels.forEach((label, index) => {
+        const item = this._items[index];
         const borderWidth = item.getNormalStyle()['stroke-width'];
         const halfBorderWidth = inverted ? borderWidth / 2 : -borderWidth / 2;
-        const coords = halfBorderWidth ? item.coords.map((coord, index) => {
-          if (index === 1 || index === 3) {
+        const coords = halfBorderWidth ? item.coords.map((coord, coordIndex) => {
+          if (coordIndex === 1 || coordIndex === 3) {
             return coord - halfBorderWidth;
           }
-          if (index === 2) {
+          if (coordIndex === 2) {
             return coord - borderWidth;
           }
-          if (index === 0) {
+          if (coordIndex === 0) {
             return coord + borderWidth;
           }
           return coord;
@@ -292832,58 +294369,60 @@ const plugin = exports.plugin = {
           return;
         }
         if (isOutsidePosition(options.position)) {
-          that._correctLabelWidth(label, item.coords, options);
+          this._correctLabelWidth(label, item.coords, options);
         }
         const bBox = label.getBoundingRect();
-        const pos = correctLabelPosition(getCoords(coords, bBox, options, inverted), bBox, that._labelRect);
+        const pos = correctLabelPosition(getCoords(coords, bBox, options, inverted), bBox, this._labelRect);
         label.setFigureToDrawConnector(coords);
         label.shift(pos.x, pos.y);
       });
-      that._resolveLabelOverlapping();
+      this._resolveLabelOverlapping();
     }
   },
   members: {
     _resolveLabelOverlapping() {
-      const that = this;
-      const resolveLabelOverlapping = (0, _utils.normalizeEnum)(that._getOption('resolveLabelOverlapping', true));
-      const labels = this._getOption('inverted', true) ? that._labels.slice().reverse() : that._labels;
+      const resolveLabelOverlapping = (0, _utils.normalizeEnum)(this._getOption('resolveLabelOverlapping', true));
+      const labels = this._getOption('inverted', true) ? this._labels.slice().reverse() : this._labels;
       if (resolveLabelOverlapping === 'hide') {
         labels.reduce((height, label) => {
-          if (label.getBoundingRect().y < height) {
+          let maxHeight = height;
+          if (label.getBoundingRect().y < maxHeight) {
             label.hide();
           } else {
-            height = label.getBoundingRect().y + label.getBoundingRect().height;
+            maxHeight = label.getBoundingRect().y + label.getBoundingRect().height;
           }
-          return height;
+          return maxHeight;
         }, 0);
       } else if (resolveLabelOverlapping === 'shift') {
         const maxHeight = this._labelRect[3];
-        labels.filter(label => label.isVisible()).reduce((_ref, label, index, labels) => {
+        labels.filter(label => label.isVisible()).reduce((_ref, label, index, visibleLabels) => {
           let [height, emptySpace] = _ref;
+          let labelsHeight = height;
+          let freeSpace = emptySpace;
           const bBox = label.getBoundingRect();
           let {
             y
           } = bBox;
-          if (bBox.y < height) {
-            label.shift(bBox.x, height);
-            y = height;
+          if (bBox.y < labelsHeight) {
+            label.shift(bBox.x, labelsHeight);
+            y = labelsHeight;
           }
-          if (y - height > 0) {
-            emptySpace += y - height;
+          if (y - labelsHeight > 0) {
+            freeSpace += y - labelsHeight;
           }
           if (y + bBox.height > maxHeight) {
-            if (emptySpace && emptySpace > y + bBox.height - maxHeight) {
-              removeEmptySpace(labels.slice(0, index).reverse(), y + bBox.height - maxHeight, that._labelRect[1]);
-              emptySpace -= y + bBox.height - maxHeight;
+            if (freeSpace && freeSpace > y + bBox.height - maxHeight) {
+              removeEmptySpace(visibleLabels.slice(0, index).reverse(), y + bBox.height - maxHeight, this._labelRect[1]);
+              freeSpace -= y + bBox.height - maxHeight;
               label.shift(bBox.x, y - (y + bBox.height - maxHeight));
-              height = y - (y + bBox.height - maxHeight) + bBox.height;
+              labelsHeight = y - (y + bBox.height - maxHeight) + bBox.height;
             } else {
               label.hide();
             }
           } else {
-            height = y + bBox.height;
+            labelsHeight = y + bBox.height;
           }
-          return [height, emptySpace];
+          return [labelsHeight, freeSpace];
         }, [this._labelRect[1], 0]);
       }
     },
@@ -292900,20 +294439,19 @@ const plugin = exports.plugin = {
       }
     },
     _createLabels() {
-      const that = this;
-      const labelOptions = that._getOption('label');
-      const connectorStrategy = getConnectorStrategy(labelOptions, that._getOption('inverted', true));
+      const labelOptions = this._getOption('label');
+      const connectorStrategy = getConnectorStrategy(labelOptions, this._getOption('inverted', true));
       this._labelsGroup.clear();
       if (!labelOptions.visible) {
         return;
       }
-      this._labels = that._items.map(item => {
+      this._labels = this._items.map(item => {
         const label = new _label.Label({
-          renderer: that._renderer,
-          labelsGroup: that._labelsGroup,
+          renderer: this._renderer,
+          labelsGroup: this._labelsGroup,
           strategy: connectorStrategy
         });
-        label.setOptions(getLabelOptions(labelOptions, item.fill, that._defaultLabelTextAlignment()));
+        label.setOptions(getLabelOptions(labelOptions, item.fill, this._defaultLabelTextAlignment()));
         label.setData({
           item,
           value: item.value,
@@ -292929,12 +294467,11 @@ const plugin = exports.plugin = {
   },
   customize(constructor) {
     constructor.prototype._proxyData.push(function (x, y) {
-      const that = this;
       let data;
-      that._labels.forEach((label, index) => {
+      this._labels.forEach((label, index) => {
         const rect = label.getBoundingRect();
         if (x >= rect.x && x <= rect.x + rect.width && y >= rect.y && y <= rect.y + rect.height) {
-          const pos = isOutsidePosition(that._getOption('label').position) ? 'outside' : 'inside';
+          const pos = isOutsidePosition(this._getOption('label').position) ? 'outside' : 'inside';
           data = {
             id: index,
             type: `${pos}-label`
@@ -292972,7 +294509,6 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports["default"] = void 0;
-/* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 const CENTER = 0.5;
 var _default = exports["default"] = {
@@ -292984,7 +294520,7 @@ var _default = exports["default"] = {
     });
   },
   normalizeValues(items) {
-    const max = items.reduce((max, item) => Math.max(item.value, max), items[0] && items[0].value || 0);
+    const max = items.reduce((currentMax, item) => Math.max(item.value, currentMax), items[0] && items[0].value || 0);
     return items.map(item => item.value / max);
   }
 };
@@ -293027,7 +294563,6 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports["default"] = void 0;
-/* eslint-disable @typescript-eslint/no-shadow */
 const CENTER = 0.5;
 const LEFTCORNER = 0;
 const RIGHTCORNER = 1;
@@ -293057,7 +294592,7 @@ var _default = exports["default"] = {
     });
   },
   normalizeValues(items) {
-    const sum = items.reduce((sum, item) => sum + item.value, 0);
+    const sum = items.reduce((partialSum, item) => partialSum + item.value, 0);
     return items.map(item => item.value / sum);
   }
 };
@@ -293075,8 +294610,6 @@ Object.defineProperty(exports, "__esModule", ({
 exports.plugin = void 0;
 var _common = __webpack_require__(42291);
 var _tooltip = __webpack_require__(94371);
-/* eslint-disable @typescript-eslint/no-this-alias */
-
 function getCoords(coords, figureCoords, renderer) {
   const offset = renderer.getRootOffset();
   return coords || figureCoords && [(figureCoords[0] + figureCoords[2]) / 2 + offset.left, (figureCoords[1] + figureCoords[5]) / 2 + offset.top] || [-1000, -1000];
@@ -293107,11 +294640,10 @@ const plugin = exports.plugin = {
       this._tooltip.move(xy[0], xy[1], 0);
     },
     _showTooltip(index, coords) {
-      const that = this;
-      const tooltip = that._tooltip;
-      const item = that._items[index];
-      if (that._tooltipIndex === index) {
-        that._moveTooltip(item, coords);
+      const tooltip = this._tooltip;
+      const item = this._items[index];
+      if (this._tooltipIndex === index) {
+        this._moveTooltip(item, coords);
         return;
       }
       const callback = result => {
@@ -293121,7 +294653,7 @@ const plugin = exports.plugin = {
         if (!result) {
           tooltip.hide();
         }
-        that._tooltipIndex = result ? index : -1;
+        this._tooltipIndex = result ? index : -1;
       };
       const xy = getCoords(coords, item.coords, this._renderer);
       callback(tooltip.show({
@@ -293159,12 +294691,10 @@ var _type = __webpack_require__(71374);
 var _tracker = __webpack_require__(21823);
 var _funnel = _interopRequireDefault(__webpack_require__(71059));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable consistent-return */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const DATA_KEY_BASE = '__funnel_data_';
@@ -293184,17 +294714,16 @@ const getDataKey = function () {
 const plugin = exports.plugin = {
   name: 'tracker',
   init() {
-    const that = this;
     const dataKey = getDataKey();
-    const getProxyData = function (e) {
-      const rootOffset = that._renderer.getRootOffset();
+    const getProxyData = e => {
+      const rootOffset = this._renderer.getRootOffset();
       const x = Math.floor(e.pageX - rootOffset.left);
       const y = Math.floor(e.pageY - rootOffset.top);
-      return that._hitTestTargets(x, y);
+      return this._hitTestTargets(x, y);
     };
-    that._tracker = new _tracker.Tracker({
-      widget: that,
-      root: that._renderer.root,
+    this._tracker = new _tracker.Tracker({
+      widget: this,
+      root: this._renderer.root,
       getData(e, tooltipData) {
         const {
           target
@@ -293205,18 +294734,16 @@ const plugin = exports.plugin = {
         }
         const proxyData = getProxyData(e);
         if (tooltipData && proxyData && proxyData.type !== 'inside-label') {
-          return;
+          return undefined;
         }
         return proxyData && proxyData.id;
       },
-      getNode(index) {
-        return that._items[index];
-      },
-      click(e) {
+      getNode: index => this._items[index],
+      click: e => {
         const proxyData = getProxyData(e.event);
         const dataType = proxyData && proxyData.type;
         const event = dataType === 'legend' ? 'legendClick' : 'itemClick';
-        that._eventTrigger(event, {
+        this._eventTrigger(event, {
           item: e.node,
           event: e.event
         });
@@ -295853,7 +297380,6 @@ var _helpers = __webpack_require__(19105);
 var _utils = __webpack_require__(98013);
 var _base_gauge = __webpack_require__(90678);
 /* eslint-disable max-classes-per-file */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const SHIFT_ANGLE = 90;
 const OPTION_VALUE = 'value';
@@ -295877,6 +297403,224 @@ function pickDomainValue(value, scaleValue, defaultValue) {
     return Number(value);
   }
   return (0, _type.isNumeric)(scaleValue) ? Number(scaleValue) : defaultValue;
+}
+function disableDefaultMode(that) {
+  that.subvalues = _common.noop;
+  that.value = _common.noop;
+  that._updateSubvalueIndicators = null;
+  that._updateValueIndicator = null;
+  that._setupSubvalues = null;
+  that._setupValue = null;
+}
+function valueGetter(arg) {
+  return arg ? arg.value : null;
+}
+function setupValues(that, fieldName, optionItems) {
+  const currentValues = that[fieldName];
+  const newValues = Array.isArray(optionItems) ? (0, _utils.map)(optionItems, valueGetter) : [];
+  const list = [];
+  for (let i = 0; i < newValues.length; i += 1) {
+    list.push(processValue(newValues[i], currentValues[i]));
+  }
+  that[fieldName] = list;
+}
+function updateActiveElementsHardMode() {
+  this._valueIndicators.forEach(valueIndicator => {
+    valueIndicator.value(this._indicatorValues[valueIndicator.index], this._noAnimation);
+  });
+}
+function prepareValueIndicatorsHardMode() {
+  const valueIndicators = this._valueIndicators || [];
+  const userOptions = this.option('valueIndicators');
+  const optionList = [];
+  let i = 0;
+  for (const ii = Array.isArray(userOptions) ? userOptions.length : 0; i < ii; i += 1) {
+    optionList.push(userOptions[i]);
+  }
+  for (const ii = valueIndicators.length; i < ii; i += 1) {
+    optionList.push(null);
+  }
+  const newValueIndicators = [];
+  optionList.forEach((userSettings, index) => {
+    let valueIndicator = valueIndicators[index];
+    if (!userSettings) {
+      if (valueIndicator) {
+        valueIndicator.dispose();
+      }
+      return;
+    }
+    const settings = this._prepareIndicatorSettings(userSettings, 'valueIndicatorType');
+    if (valueIndicator && valueIndicator.type !== settings.type) {
+      valueIndicator.dispose();
+      valueIndicator = null;
+    }
+    if (!valueIndicator) {
+      valueIndicator = this._createIndicator(settings.type, this._renderer.root, 'dxg-value-indicator', 'value-indicator', index, true);
+    }
+    if (valueIndicator) {
+      valueIndicator.index = index;
+      valueIndicator.render(settings);
+      newValueIndicators.push(valueIndicator);
+    }
+  });
+  this._valueIndicators = newValueIndicators;
+  return this._valueIndicators;
+}
+function disposeValueIndicatorsHardMode() {
+  this._valueIndicators.forEach(valueIndicator => valueIndicator.dispose());
+  this._valueIndicators = null;
+}
+function cleanValueIndicatorsHardMode() {
+  this._valueIndicators.forEach(valueIndicator => valueIndicator.clean());
+}
+function accessPointerValue(that, pointers, values, index, value) {
+  if (value !== undefined) {
+    if (values[index] !== undefined) {
+      values[index] = processValue(value, values[index]);
+      if (pointers[index]) {
+        pointers[index].value(values[index]);
+      }
+    }
+    return that;
+  }
+  return values[index];
+}
+function indicatorValueHardMode(index, value) {
+  return accessPointerValue(this, this._valueIndicators, this._indicatorValues, index, value);
+}
+function selectHardMode(that) {
+  that._indicatorValues = [];
+  setupValues(that, '_indicatorValues', that.option('valueIndicators'));
+  that._valueIndicators = [];
+  const applyMostlyTotalChange = that._applyMostlyTotalChange;
+  that._applyMostlyTotalChange = function applyMostlyTotalChangeHardMode() {
+    setupValues(this, '_indicatorValues', this.option('valueIndicators'));
+    applyMostlyTotalChange.call(this);
+  };
+  that._updateActiveElements = updateActiveElementsHardMode;
+  that._prepareValueIndicators = prepareValueIndicatorsHardMode;
+  that._disposeValueIndicators = disposeValueIndicatorsHardMode;
+  that._cleanValueIndicators = cleanValueIndicatorsHardMode;
+  that.indicatorValue = indicatorValueHardMode;
+}
+function selectMode(gauge) {
+  if (gauge.option(OPTION_VALUE) === undefined && gauge.option(OPTION_SUBVALUES) === undefined) {
+    if (gauge.option('valueIndicators') !== undefined) {
+      disableDefaultMode(gauge);
+      selectHardMode(gauge);
+    }
+  }
+}
+class ValueIndicatorsSet {
+  constructor(parameters) {
+    this._parameters = parameters;
+    this._indicators = [];
+  }
+  dispose() {
+    this._indicators.forEach(indicator => indicator.dispose());
+    Object.assign(this, {
+      _palette: null,
+      _colorPalette: null,
+      _indicators: null,
+      _options: null,
+      _parameters: null
+    });
+    return this;
+  }
+  clean() {
+    if (this._sample) {
+      this._sample.clean().dispose();
+    }
+    this._indicators.forEach(indicator => indicator.clean());
+    this._palette = null;
+    this._options = null;
+    // @ts-expect-error clean() drops the reference
+    this._sample = null;
+    return this;
+  }
+  render(options, isRecreate) {
+    this._options = options;
+    this._sample = this._parameters.createIndicator(this.type);
+    this._sample.render(options);
+    this.enabled = this._sample.enabled;
+    this._palette = (0, _type.isDefined)(options.palette) ? this._parameters.createPalette(options.palette) : null;
+    if (this.enabled) {
+      this._generatePalette(this._indicators.length);
+      this._indicators = (0, _utils.map)(this._indicators, (indicator, i) => {
+        let current = indicator;
+        if (isRecreate) {
+          current.dispose();
+          current = this._parameters.createIndicator(this.type, i);
+        }
+        current.render(this._getIndicatorOptions(i));
+        return current;
+      });
+    }
+    return this;
+  }
+  getOffset() {
+    return this._sample.getOffset();
+  }
+  resize(layout) {
+    this._layout = layout;
+    this._indicators.forEach(indicator => indicator.resize(layout));
+    return this;
+  }
+  measure(layout) {
+    return this._sample.measure(layout);
+  }
+  _getIndicatorOptions(index) {
+    let result = this._options;
+    if (this._colorPalette) {
+      result = (0, _extend.extend)({}, result, {
+        color: this._colorPalette[index]
+      });
+    }
+    return result;
+  }
+  _generatePalette(count) {
+    let colors = null;
+    if (this._palette) {
+      this._palette.reset();
+      colors = this._palette.generateColors(count, {
+        repeat: true
+      });
+    }
+    this._colorPalette = colors;
+  }
+  _adjustIndicatorsCount(count) {
+    const indicators = this._indicators;
+    const indicatorsLen = indicators.length;
+    if (indicatorsLen > count) {
+      for (let i = count; i < indicatorsLen; i += 1) {
+        indicators[i].clean().dispose();
+      }
+      this._indicators = indicators.slice(0, count);
+      this._generatePalette(indicators.length);
+    } else if (indicatorsLen < count) {
+      this._generatePalette(count);
+      for (let i = indicatorsLen; i < count; i += 1) {
+        const indicator = this._parameters.createIndicator(this.type, i);
+        indicator.render(this._getIndicatorOptions(i)).resize(this._layout);
+        indicators.push(indicator);
+      }
+    }
+  }
+  values(arg, noAnimation) {
+    if (!this.enabled) return undefined;
+    if (arg !== undefined) {
+      let values = arg;
+      if (!Array.isArray(values)) {
+        values = isFinite(values) ? [Number(values)] : null;
+      }
+      if (values) {
+        this._adjustIndicatorsCount(values.length);
+        this._indicators.forEach((indicator, i) => indicator.value(values[i], noAnimation));
+      }
+      return this;
+    }
+    return (0, _utils.map)(this._indicators, indicator => indicator.value());
+  }
 }
 class Gauge extends _base_gauge.BaseGauge {
   _initCore() {
@@ -296221,224 +297965,6 @@ exports.dxGauge = Gauge;
   },
   _customChangesOrder: ['VALUE', 'SUBVALUES']
 });
-function valueGetter(arg) {
-  return arg ? arg.value : null;
-}
-function setupValues(that, fieldName, optionItems) {
-  const currentValues = that[fieldName];
-  const newValues = Array.isArray(optionItems) ? (0, _utils.map)(optionItems, valueGetter) : [];
-  const list = [];
-  for (let i = 0; i < newValues.length; i += 1) {
-    list.push(processValue(newValues[i], currentValues[i]));
-  }
-  that[fieldName] = list;
-}
-function selectMode(gauge) {
-  if (gauge.option(OPTION_VALUE) === undefined && gauge.option(OPTION_SUBVALUES) === undefined) {
-    if (gauge.option('valueIndicators') !== undefined) {
-      disableDefaultMode(gauge);
-      selectHardMode(gauge);
-    }
-  }
-}
-function disableDefaultMode(that) {
-  that.subvalues = _common.noop;
-  that.value = _common.noop;
-  that._updateSubvalueIndicators = null;
-  that._updateValueIndicator = null;
-  that._setupSubvalues = null;
-  that._setupValue = null;
-}
-function selectHardMode(that) {
-  that._indicatorValues = [];
-  setupValues(that, '_indicatorValues', that.option('valueIndicators'));
-  that._valueIndicators = [];
-  const applyMostlyTotalChange = that._applyMostlyTotalChange;
-  that._applyMostlyTotalChange = function applyMostlyTotalChangeHardMode() {
-    setupValues(this, '_indicatorValues', this.option('valueIndicators'));
-    applyMostlyTotalChange.call(this);
-  };
-  that._updateActiveElements = updateActiveElementsHardMode;
-  that._prepareValueIndicators = prepareValueIndicatorsHardMode;
-  that._disposeValueIndicators = disposeValueIndicatorsHardMode;
-  that._cleanValueIndicators = cleanValueIndicatorsHardMode;
-  that.indicatorValue = indicatorValueHardMode;
-}
-function updateActiveElementsHardMode() {
-  this._valueIndicators.forEach(valueIndicator => {
-    valueIndicator.value(this._indicatorValues[valueIndicator.index], this._noAnimation);
-  });
-}
-function prepareValueIndicatorsHardMode() {
-  const valueIndicators = this._valueIndicators || [];
-  const userOptions = this.option('valueIndicators');
-  const optionList = [];
-  let i = 0;
-  for (const ii = Array.isArray(userOptions) ? userOptions.length : 0; i < ii; i += 1) {
-    optionList.push(userOptions[i]);
-  }
-  for (const ii = valueIndicators.length; i < ii; i += 1) {
-    optionList.push(null);
-  }
-  const newValueIndicators = [];
-  optionList.forEach((userSettings, index) => {
-    let valueIndicator = valueIndicators[index];
-    if (!userSettings) {
-      if (valueIndicator) {
-        valueIndicator.dispose();
-      }
-      return;
-    }
-    const settings = this._prepareIndicatorSettings(userSettings, 'valueIndicatorType');
-    if (valueIndicator && valueIndicator.type !== settings.type) {
-      valueIndicator.dispose();
-      valueIndicator = null;
-    }
-    if (!valueIndicator) {
-      valueIndicator = this._createIndicator(settings.type, this._renderer.root, 'dxg-value-indicator', 'value-indicator', index, true);
-    }
-    if (valueIndicator) {
-      valueIndicator.index = index;
-      valueIndicator.render(settings);
-      newValueIndicators.push(valueIndicator);
-    }
-  });
-  this._valueIndicators = newValueIndicators;
-  return this._valueIndicators;
-}
-function disposeValueIndicatorsHardMode() {
-  this._valueIndicators.forEach(valueIndicator => valueIndicator.dispose());
-  this._valueIndicators = null;
-}
-function cleanValueIndicatorsHardMode() {
-  this._valueIndicators.forEach(valueIndicator => valueIndicator.clean());
-}
-function indicatorValueHardMode(index, value) {
-  return accessPointerValue(this, this._valueIndicators, this._indicatorValues, index, value);
-}
-function accessPointerValue(that, pointers, values, index, value) {
-  if (value !== undefined) {
-    if (values[index] !== undefined) {
-      values[index] = processValue(value, values[index]);
-      if (pointers[index]) {
-        pointers[index].value(values[index]);
-      }
-    }
-    return that;
-  }
-  return values[index];
-}
-class ValueIndicatorsSet {
-  constructor(parameters) {
-    this._parameters = parameters;
-    this._indicators = [];
-  }
-  dispose() {
-    this._indicators.forEach(indicator => indicator.dispose());
-    Object.assign(this, {
-      _palette: null,
-      _colorPalette: null,
-      _indicators: null,
-      _options: null,
-      _parameters: null
-    });
-    return this;
-  }
-  clean() {
-    if (this._sample) {
-      this._sample.clean().dispose();
-    }
-    this._indicators.forEach(indicator => indicator.clean());
-    this._palette = null;
-    this._options = null;
-    // @ts-expect-error clean() drops the reference
-    this._sample = null;
-    return this;
-  }
-  render(options, isRecreate) {
-    this._options = options;
-    this._sample = this._parameters.createIndicator(this.type);
-    this._sample.render(options);
-    this.enabled = this._sample.enabled;
-    this._palette = (0, _type.isDefined)(options.palette) ? this._parameters.createPalette(options.palette) : null;
-    if (this.enabled) {
-      this._generatePalette(this._indicators.length);
-      this._indicators = (0, _utils.map)(this._indicators, (indicator, i) => {
-        let current = indicator;
-        if (isRecreate) {
-          current.dispose();
-          current = this._parameters.createIndicator(this.type, i);
-        }
-        current.render(this._getIndicatorOptions(i));
-        return current;
-      });
-    }
-    return this;
-  }
-  getOffset() {
-    return this._sample.getOffset();
-  }
-  resize(layout) {
-    this._layout = layout;
-    this._indicators.forEach(indicator => indicator.resize(layout));
-    return this;
-  }
-  measure(layout) {
-    return this._sample.measure(layout);
-  }
-  _getIndicatorOptions(index) {
-    let result = this._options;
-    if (this._colorPalette) {
-      result = (0, _extend.extend)({}, result, {
-        color: this._colorPalette[index]
-      });
-    }
-    return result;
-  }
-  _generatePalette(count) {
-    let colors = null;
-    if (this._palette) {
-      this._palette.reset();
-      colors = this._palette.generateColors(count, {
-        repeat: true
-      });
-    }
-    this._colorPalette = colors;
-  }
-  _adjustIndicatorsCount(count) {
-    const indicators = this._indicators;
-    const indicatorsLen = indicators.length;
-    if (indicatorsLen > count) {
-      for (let i = count; i < indicatorsLen; i += 1) {
-        indicators[i].clean().dispose();
-      }
-      this._indicators = indicators.slice(0, count);
-      this._generatePalette(indicators.length);
-    } else if (indicatorsLen < count) {
-      this._generatePalette(count);
-      for (let i = indicatorsLen; i < count; i += 1) {
-        const indicator = this._parameters.createIndicator(this.type, i);
-        indicator.render(this._getIndicatorOptions(i)).resize(this._layout);
-        indicators.push(indicator);
-      }
-    }
-  }
-  values(arg, noAnimation) {
-    if (!this.enabled) return undefined;
-    if (arg !== undefined) {
-      let values = arg;
-      if (!Array.isArray(values)) {
-        values = isFinite(values) ? [Number(values)] : null;
-      }
-      if (values) {
-        this._adjustIndicatorsCount(values.length);
-        this._indicators.forEach((indicator, i) => indicator.value(values[i], noAnimation));
-      }
-      return this;
-    }
-    return (0, _utils.map)(this._indicators, indicator => indicator.value());
-  }
-}
 function createIndicatorCreator(indicators) {
   return function createIndicator(parameters, type, strict) {
     const IndicatorType = indicators[(0, _utils.normalizeEnum)(type)] || !strict && indicators._default;
@@ -297684,9 +299210,6 @@ var _utils = __webpack_require__(98013);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const FLUENT_NEXT_VIZ = {
@@ -297808,30 +299331,22 @@ function currentPalette(name) {
   if (name === undefined) {
     return currentPaletteName || DEFAULT_PALETTE;
   }
-  name = (0, _utils.normalizeEnum)(name);
-  currentPaletteName = name in palettes ? name : undefined;
+  const paletteName = (0, _utils.normalizeEnum)(name);
+  currentPaletteName = paletteName in palettes ? paletteName : undefined;
   return undefined;
 }
-function generateColors(palette, count) {
-  let options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {
-    keepLastColorInEnd: false
-  };
-  options.type = options.baseColorSet;
-  options.extensionMode = options.paletteExtensionMode;
-  return createPalette(palette, options).generateColors(count);
-}
 function getPalette(palette, parameters) {
-  parameters = parameters || {};
-  palette = palette || (currentPaletteName === undefined ? parameters.themeDefault : currentPalette());
+  const paletteParameters = parameters || {};
+  const paletteColors = palette || (currentPaletteName === undefined ? paletteParameters.themeDefault : currentPalette());
   let result;
   const {
     type
-  } = parameters;
-  if (Array.isArray(palette)) {
-    return palette.slice(0);
+  } = paletteParameters;
+  if (Array.isArray(paletteColors)) {
+    return paletteColors.slice(0);
   }
-  if ((0, _type.isString)(palette)) {
-    result = palettes[(0, _utils.normalizeEnum)(palette)];
+  if ((0, _type.isString)(paletteColors)) {
+    result = palettes[(0, _utils.normalizeEnum)(paletteColors)];
   }
   if (!result) {
     result = palettes[currentPalette()];
@@ -297881,17 +299396,38 @@ class RingBuf {
     };
   }
 }
+function getLightness(color) {
+  return color.r * 0.3 + color.g * 0.59 + color.b * 0.11;
+}
+function getNewColor(currentColor, step) {
+  const newColor = new _color.Color((0, _css_variables.fallbackOf)(currentColor)).alter(step);
+  const lightness = getLightness(newColor);
+  let shift = step;
+  if (lightness > 200 || lightness < 55) {
+    shift = -step / 2;
+  }
+  return (0, _color_math.shiftChannels)(currentColor, shift);
+}
+function getAlteredPalette(originalPalette, step) {
+  const palette = [];
+  let i;
+  const ii = originalPalette.length;
+  for (i = 0; i < ii; i += 1) {
+    palette.push(getNewColor(originalPalette[i], step));
+  }
+  return palette;
+}
 function getAlternateColorsStrategy(palette, parameters) {
   const stepHighlight = parameters.useHighlight ? HIGHLIGHTING_STEP : 0;
   const paletteSteps = new RingBuf([0, stepHighlight, -stepHighlight]);
-  let currentPalette = [];
+  let paletteColors = [];
   function reset() {
     const step = paletteSteps.next();
-    currentPalette = step ? getAlteredPalette(palette, step) : palette.slice(0);
+    paletteColors = step ? getAlteredPalette(palette, step) : palette.slice(0);
   }
   return {
     getColor(index) {
-      const color = currentPalette[index % palette.length];
+      const color = paletteColors[index % palette.length];
       if (index % palette.length === palette.length - 1) {
         reset();
       }
@@ -297899,8 +299435,8 @@ function getAlternateColorsStrategy(palette, parameters) {
     },
     generateColors(count) {
       const colors = [];
-      count = count || parameters.count;
-      for (let i = 0; i < Number(count); i += 1) {
+      const colorsCount = count || parameters.count;
+      for (let i = 0; i < Number(colorsCount); i += 1) {
         colors.push(this.getColor(i));
       }
       return colors;
@@ -297924,8 +299460,8 @@ function getExtrapolateColorsStrategy(palette, parameters) {
     },
     generateColors(count) {
       const colors = [];
-      count = count || parameters.count;
-      for (let i = 0; i < Number(count); i += 1) colors.push(this.getColor(i, count));
+      const colorsCount = count || parameters.count;
+      for (let i = 0; i < Number(colorsCount); i += 1) colors.push(this.getColor(i, colorsCount));
       return colors;
     },
     reset() {}
@@ -297953,9 +299489,9 @@ function getColorMixer(palette, parameters) {
     return distribution.sort((a, b) => a - b);
   }
   function getColorAndDistance(arr, startIndex, count) {
-    startIndex = (count + startIndex) % count;
+    const normalizedIndex = (count + startIndex) % count;
     let distance = 0;
-    for (let i = startIndex; i < count * 2; i += 1) {
+    for (let i = normalizedIndex; i < count * 2; i += 1) {
       const index = (count + i) % count;
       if (arr[index]) {
         return [arr[index], distance];
@@ -298003,41 +299539,41 @@ function getColorMixer(palette, parameters) {
   }
   return {
     getColor(index, count) {
-      count = count || parameters.count || paletteCount;
-      if (extendedPalette.length !== count) {
-        extendedPalette = extendPalette(count);
+      const colorsCount = count || parameters.count || paletteCount;
+      if (extendedPalette.length !== colorsCount) {
+        extendedPalette = extendPalette(colorsCount);
       }
-      return extendedPalette[index % count];
+      return extendedPalette[index % colorsCount];
     },
     generateColors(count, repeat) {
-      count = count || parameters.count || paletteCount;
-      if (repeat && count > paletteCount) {
+      const colorsCount = count || parameters.count || paletteCount;
+      if (repeat && colorsCount > paletteCount) {
         const colors = extendPalette(paletteCount);
-        for (let i = 0; i < count - paletteCount; i += 1) {
+        for (let i = 0; i < colorsCount - paletteCount; i += 1) {
           colors.push(colors[i]);
         }
         return colors;
       }
-      return paletteCount > 0 ? extendPalette(count).slice(0, count) : [];
+      return paletteCount > 0 ? extendPalette(colorsCount).slice(0, colorsCount) : [];
     },
     reset() {}
   };
 }
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let createPalette = function (palette, parameters, themeDefaultPalette) {
-  parameters = parameters || {};
-  const extensionMode = (parameters.extensionMode || '').toLowerCase();
+  const paletteParameters = parameters || {};
+  const extensionMode = (paletteParameters.extensionMode || '').toLowerCase();
   const colors = getPalette(palette, {
-    type: parameters.type || 'simpleSet',
+    type: paletteParameters.type || 'simpleSet',
     themeDefault: themeDefaultPalette
   });
   let extensionStrategy;
   if (extensionMode === 'alternate') {
-    extensionStrategy = getAlternateColorsStrategy(colors, parameters);
+    extensionStrategy = getAlternateColorsStrategy(colors, paletteParameters);
   } else if (extensionMode === 'extrapolate') {
-    extensionStrategy = getExtrapolateColorsStrategy(colors, parameters);
+    extensionStrategy = getExtrapolateColorsStrategy(colors, paletteParameters);
   } else {
-    extensionStrategy = getColorMixer(colors, parameters);
+    extensionStrategy = getColorMixer(colors, paletteParameters);
   }
   const paletteObj = {
     dispose() {
@@ -298049,8 +299585,8 @@ let createPalette = function (palette, parameters, themeDefaultPalette) {
       this._currentColor += 1;
       return this._extensionStrategy.getColor(colorIndex, count);
     },
-    generateColors(count, parameters) {
-      return this._extensionStrategy.generateColors(count, (parameters || {}).repeat);
+    generateColors(count, generateOptions) {
+      return this._extensionStrategy.generateColors(count, (generateOptions || {}).repeat);
     },
     reset() {
       this._currentColor = 0;
@@ -298064,40 +299600,14 @@ let createPalette = function (palette, parameters, themeDefaultPalette) {
   return paletteObj;
 };
 exports.createPalette = createPalette;
-function getAlteredPalette(originalPalette, step) {
-  const palette = [];
-  let i;
-  const ii = originalPalette.length;
-  for (i = 0; i < ii; i += 1) {
-    palette.push(getNewColor(originalPalette[i], step));
-  }
-  return palette;
-}
-function getNewColor(currentColor, step) {
-  const newColor = new _color.Color((0, _css_variables.fallbackOf)(currentColor)).alter(step);
-  const lightness = getLightness(newColor);
-  let shift = step;
-  if (lightness > 200 || lightness < 55) {
-    shift = -step / 2;
-  }
-  return (0, _color_math.shiftChannels)(currentColor, shift);
-}
-function getLightness(color) {
-  return color.r * 0.3 + color.g * 0.59 + color.b * 0.11;
-}
-// eslint-disable-next-line import/no-mutable-exports -- description seam for tests
-let getDiscretePalette = function (source, size, themeDefaultPalette) {
-  const palette = size > 0 ? createDiscreteColors(getPalette(source, {
-    type: 'gradientSet',
-    themeDefault: themeDefaultPalette
-  }), size) : [];
-  return {
-    getColor(index) {
-      return palette[index] || null;
-    }
+function generateColors(palette, count) {
+  let options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {
+    keepLastColorInEnd: false
   };
-};
-exports.getDiscretePalette = getDiscretePalette;
+  options.type = options.baseColorSet;
+  options.extensionMode = options.paletteExtensionMode;
+  return createPalette(palette, options).generateColors(count);
+}
 function createDiscreteColors(source, count) {
   const colorCount = count - 1;
   const sourceCount = source.length - 1;
@@ -298118,6 +299628,19 @@ function createDiscreteColors(source, count) {
   }
   return gradient;
 }
+// eslint-disable-next-line import/no-mutable-exports -- description seam for tests
+let getDiscretePalette = function (source, size, themeDefaultPalette) {
+  const palette = size > 0 ? createDiscreteColors(getPalette(source, {
+    type: 'gradientSet',
+    themeDefault: themeDefaultPalette
+  }), size) : [];
+  return {
+    getColor(index) {
+      return palette[index] || null;
+    }
+  };
+};
+exports.getDiscretePalette = getDiscretePalette;
 function getGradientPalette(source, themeDefaultPalette) {
   // TODO: Looks like some new set is going to be added
   const palette = getPalette(source, {
@@ -298157,9 +299680,7 @@ var _translator1d = __webpack_require__(66383);
 var _base_chart = __webpack_require__(80310);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable no-bitwise */
-/* eslint-disable no-param-reassign */
 /* eslint-disable no-plusplus */
 /* eslint-disable prefer-spread */
 
@@ -298215,16 +299736,17 @@ function getLegendItemAction(points) {
   return LEGEND_ACTIONS[state];
 }
 function correctPercentValue(value) {
-  if ((0, _type.isNumeric)(value)) {
-    if (value > 1) {
-      value = 1;
-    } else if (value < 0) {
-      value = 0;
+  let percentValue = value;
+  if ((0, _type.isNumeric)(percentValue)) {
+    if (percentValue > 1) {
+      percentValue = 1;
+    } else if (percentValue < 0) {
+      percentValue = 0;
     }
   } else {
-    value = undefined;
+    percentValue = undefined;
   }
-  const percent = value;
+  const percent = percentValue;
   return percent;
 }
 const pieSizeEqualizer = function () {
@@ -298494,9 +300016,9 @@ class PieChart extends _base_chart.BaseChart {
     if (seriesByPosition.inside.length > 0) {
       const pointsToResolve = seriesByPosition.inside.reduce((r, singleSeries) => {
         const visiblePoints = singleSeries.getVisiblePoints();
-        return visiblePoints.reduce((r, point) => {
-          r.left.push(point);
-          return r;
+        return visiblePoints.reduce((dividedPoints, point) => {
+          dividedPoints.left.push(point);
+          return dividedPoints;
         }, r);
       }, {
         left: [],
@@ -300400,11 +301922,9 @@ Object.defineProperty(exports, "__esModule", ({
 exports["default"] = void 0;
 var _utils = __webpack_require__(98013);
 var _common = __webpack_require__(97331);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-globals */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const POINTER_SIZE = _common.consts.pointerSize;
 const SLIDER_MARKER_UPDATE_DELAY = 75;
@@ -300500,36 +302020,31 @@ class SliderMarker {
     };
   }
   _update() {
-    const that = this;
     let textSize;
-    clearTimeout(that._timeout);
-    that._label.attr({
-      text: that._text || ''
+    clearTimeout(this._timeout);
+    this._label.attr({
+      text: this._text || ''
     });
-    const currentTextSize = that._getTextSize();
-    const rectSize = that._getRectSize(currentTextSize);
-    textSize = that._textSize || currentTextSize;
-    that._textSize = currentTextSize.width > textSize.width || currentTextSize.height > textSize.height ? currentTextSize : textSize;
-    textSize = that._textSize;
-    that._timeout = setTimeout(() => {
-      updateSliderMarker(currentTextSize, rectSize);
-      that._textSize = currentTextSize;
-    }, SLIDER_MARKER_UPDATE_DELAY);
-    function updateSliderMarker(size, knownRectSize) {
-      const markerRectSize = knownRectSize || that._getRectSize(size);
-      that._group.attr({
+    const currentTextSize = this._getTextSize();
+    const rectSize = this._getRectSize(currentTextSize);
+    textSize = this._textSize || currentTextSize;
+    this._textSize = currentTextSize.width > textSize.width || currentTextSize.height > textSize.height ? currentTextSize : textSize;
+    textSize = this._textSize;
+    const updateSliderMarker = (size, knownRectSize) => {
+      const markerRectSize = knownRectSize || this._getRectSize(size);
+      this._group.attr({
         translateY: -(markerRectSize.height + POINTER_SIZE)
       });
-      const pointsData = that._getAreaPointsInfo(size);
+      const pointsData = this._getAreaPointsInfo(size);
       const {
         points,
         offset
       } = pointsData;
-      that._area.attr({
+      this._area.attr({
         points
       });
-      that._border.attr({
-        x: that._isLeftPointer ? points[0] - 1 : points[2],
+      this._border.attr({
+        x: this._isLeftPointer ? points[0] - 1 : points[2],
         height: pointsData.isCut ? markerRectSize.height : markerRectSize.height + POINTER_SIZE
       });
       const trackerAttrs = {
@@ -300541,12 +302056,16 @@ class SliderMarker {
         trackerAttrs.x = offset;
         trackerAttrs.translateX = undefined;
       }
-      that._tracker.attr(trackerAttrs);
-      that._label.attr({
-        translateX: that._paddingLeftRight + offset,
+      this._tracker.attr(trackerAttrs);
+      this._label.attr({
+        translateX: this._paddingLeftRight + offset,
         translateY: markerRectSize.height / 2 - (size.y + size.height / 2)
       });
-    }
+    };
+    this._timeout = setTimeout(() => {
+      updateSliderMarker(currentTextSize, rectSize);
+      this._textSize = currentTextSize;
+    }, SLIDER_MARKER_UPDATE_DELAY);
     updateSliderMarker(textSize);
   }
   setText(value) {
@@ -300625,10 +302144,8 @@ var _slider = _interopRequireDefault(__webpack_require__(20971));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable max-depth */
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const {
   animationSettings
@@ -300894,20 +302411,19 @@ let SlidersController = exports.SlidersController = class SlidersController {
     this._processSelectionChanged(e);
   }
   beginSelectedAreaMoving(initialPosition) {
-    const that = this;
-    const sliders = that._sliders;
+    const sliders = this._sliders;
     const offset = (sliders[0].getPosition() + sliders[1].getPosition()) / 2 - initialPosition;
     let currentPosition = initialPosition;
-    move.complete = function (e) {
-      that._dockSelectedArea(e);
-    };
-    return move;
-    function move(position, e) {
+    const move = (position, e) => {
       if (position !== currentPosition && position > currentPosition === position > (sliders[0].getPosition() + sliders[1].getPosition()) / 2 - offset) {
-        that._moveSelectedArea(position + offset, false, e);
+        this._moveSelectedArea(position + offset, false, e);
       }
       currentPosition = position;
-    }
+    };
+    move.complete = e => {
+      this._dockSelectedArea(e);
+    };
+    return move;
   }
   _dockSelectedArea(e) {
     const {
@@ -301010,11 +302526,10 @@ let SlidersController = exports.SlidersController = class SlidersController {
     return handler;
   }
   beginSliderMoving(initialIndex, initialPosition) {
-    const that = this;
     const {
       translator
-    } = that._params;
-    const sliders = that._sliders;
+    } = this._params;
+    const sliders = this._sliders;
     const [minPosition, maxPosition] = translator.getScreenRange();
     let index = initialIndex;
     const staticPosition = sliders[1 - index].getPosition();
@@ -301024,12 +302539,7 @@ let SlidersController = exports.SlidersController = class SlidersController {
     let compareMax = index > 0 ? isGreater : isLess;
     let moveOffset = sliders[index].getPosition() - initialPosition;
     let swapOffset = compareMin(sliders[index].getPosition(), initialPosition) ? -moveOffset : moveOffset;
-    move.complete = function (e) {
-      sliders[index]._setValid(true);
-      that._dockSelectedArea(e);
-    };
-    return move;
-    function move(position, e) {
+    const move = (position, e) => {
       let isValid;
       let temp;
       let pos;
@@ -301037,14 +302547,14 @@ let SlidersController = exports.SlidersController = class SlidersController {
       let value;
       if (position !== currentPosition) {
         if (compareMin(position + swapOffset, staticPosition)) {
-          isValid = that._allowSlidersSwap;
+          isValid = this._allowSlidersSwap;
           // TODO: Validate "_minRange" so that for discrete translator it is always null - that
           // will allow to split "isValueProlonged" and "_minRange" checks
-          if (isValid && !translator.isValueProlonged && that._minRange) {
-            isValid = translator.isValid(translator.add(sliders[1 - index].getValue(), that._minRange, -dir));
+          if (isValid && !translator.isValueProlonged && this._minRange) {
+            isValid = translator.isValid(translator.add(sliders[1 - index].getValue(), this._minRange, -dir));
           }
           if (isValid) {
-            that._changeMovingSlider(index);
+            this._changeMovingSlider(index);
             index = 1 - index;
             dir = -dir;
             temp = compareMin;
@@ -301063,35 +302573,40 @@ let SlidersController = exports.SlidersController = class SlidersController {
           isValid = translator.isValueProlonged ? !compareMin(pos, translator.to(value, dir)) : true;
           let invalidStateValue;
           // Check - if moving slider is closer to static slider than it is allowed "minRange".
-          if (isValid && that._minRange) {
-            isValid = !compareMin(pos, translator.to(translator.add(value, that._minRange, dir), dir));
+          if (isValid && this._minRange) {
+            isValid = !compareMin(pos, translator.to(translator.add(value, this._minRange, dir), dir));
             if (!isValid) {
-              invalidStateValue = translator.add(value, that._minRange, dir);
+              invalidStateValue = translator.add(value, this._minRange, dir);
             }
           }
           // Check - if moving slider is farther from static slider than it is allowed by "maxRange"
-          if (isValid && that._maxRange) {
-            isValid = !compareMax(pos, translator.to(translator.add(value, that._maxRange, dir), dir));
+          if (isValid && this._maxRange) {
+            isValid = !compareMax(pos, translator.to(translator.add(value, this._maxRange, dir), dir));
             if (!isValid) {
-              invalidStateValue = translator.add(value, that._maxRange, dir);
+              invalidStateValue = translator.add(value, this._maxRange, dir);
             }
           }
           slider._setValid(isValid);
           if (isValid) {
-            slider.setDisplayValue(selectClosestValue(translator.from(pos, dir), that._values));
+            slider.setDisplayValue(selectClosestValue(translator.from(pos, dir), this._values));
           } else {
             slider.setDisplayValue((0, _type.isDefined)(invalidStateValue) ? invalidStateValue : slider.getValue());
           }
           slider._position = pos;
-          that._applyTotalPosition(false);
+          this._applyTotalPosition(false);
           slider.toForeground();
-          if (that._isOnMoving) {
-            that._processSelectionChanged(e);
+          if (this._isOnMoving) {
+            this._processSelectionChanged(e);
           }
         }
       }
       currentPosition = position;
-    }
+    };
+    move.complete = e => {
+      sliders[index]._setValid(true);
+      this._dockSelectedArea(e);
+    };
+    return move;
   }
   _changeMovingSlider(index) {
     const {
@@ -301139,7 +302654,6 @@ var _events_engine = _interopRequireDefault(__webpack_require__(40974));
 var _pointer = _interopRequireDefault(__webpack_require__(18589));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const MIN_MANUAL_SELECTING_WIDTH = 10;
@@ -301203,6 +302717,15 @@ function initializeAreaEvents(controller, area, state, getRootOffsetLeft) {
   let isActive = false;
   let initialPosition;
   let movingHandler = null;
+  function cancel(e) {
+    if (isActive) {
+      isActive = false;
+      if (movingHandler) {
+        movingHandler.complete(e);
+        movingHandler = null;
+      }
+    }
+  }
   const docEvents = {
     [_pointer.default.move](e) {
       let position;
@@ -301232,15 +302755,6 @@ function initializeAreaEvents(controller, area, state, getRootOffsetLeft) {
       }
     }
   };
-  function cancel(e) {
-    if (isActive) {
-      isActive = false;
-      if (movingHandler) {
-        movingHandler.complete(e);
-        movingHandler = null;
-      }
-    }
-  }
   area.on(_pointer.default.down, e => {
     if (!state.enabled || !isLeftButtonPressed(e) || isActive) return;
     isActive = true;
@@ -301253,6 +302767,14 @@ function initializeSelectedAreaEvents(controller, area, state, getRootOffsetLeft
   let isTouchEvent;
   let isActive = false;
   let movingHandler = null;
+  function cancel(e) {
+    if (isActive) {
+      isActive = false;
+      // @ts-expect-error movingHandler is set whenever isActive is true
+      movingHandler.complete(e);
+      movingHandler = null;
+    }
+  }
   const docEvents = {
     [_pointer.default.move](e) {
       if (isTouchEvent !== isTouchEventArgs(e)) return;
@@ -301267,14 +302789,6 @@ function initializeSelectedAreaEvents(controller, area, state, getRootOffsetLeft
     },
     [_pointer.default.up]: cancel
   };
-  function cancel(e) {
-    if (isActive) {
-      isActive = false;
-      // @ts-expect-error movingHandler is set whenever isActive is true
-      movingHandler.complete(e);
-      movingHandler = null;
-    }
-  }
   area.on(_pointer.default.down, e => {
     if (!state.enabled || !isLeftButtonPressed(e) || isActive) return;
     isActive = true;
@@ -301288,6 +302802,14 @@ function initializeSliderEvents(controller, sliders, state, getRootOffsetLeft) {
   let isTouchEvent;
   let isActive = false;
   let movingHandler = null;
+  function cancel(e) {
+    if (isActive) {
+      isActive = false;
+      // @ts-expect-error movingHandler is set whenever isActive is true
+      movingHandler.complete(e);
+      movingHandler = null;
+    }
+  }
   const docEvents = {
     [_pointer.default.move](e) {
       if (isTouchEvent !== isTouchEventArgs(e)) return;
@@ -301318,14 +302840,6 @@ function initializeSliderEvents(controller, sliders, state, getRootOffsetLeft) {
       }
     });
   });
-  function cancel(e) {
-    if (isActive) {
-      isActive = false;
-      // @ts-expect-error movingHandler is set whenever isActive is true
-      movingHandler.complete(e);
-      movingHandler = null;
-    }
-  }
   return docEvents;
 }
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
@@ -301334,14 +302848,14 @@ let Tracker = exports.Tracker = class Tracker {
     this._state = {};
     const state = this._state;
     const targets = params.controller.getTrackerTargets();
+    function getRootOffsetLeft() {
+      return params.renderer.getRootOffset().left;
+    }
     this._docEvents = [initializeSelectedAreaEvents(params.controller, targets.selectedArea, state, getRootOffsetLeft), initializeAreaEvents(params.controller, targets.area, state, getRootOffsetLeft), initializeSliderEvents(params.controller, targets.sliders, state, getRootOffsetLeft)];
     // TODO: 3 "move" and 3 "end" events - do we really need that much?
     (0, _iterator.each)(this._docEvents, (_, events) => {
       _events_engine.default.on(_dom_adapter.domAdapter.getDocument(), events);
     });
-    function getRootOffsetLeft() {
-      return params.renderer.getRootOffset().left;
-    }
   }
   dispose() {
     (0, _iterator.each)(this._docEvents, (_, events) => {
@@ -301884,10 +303398,6 @@ exports["default"] = void 0;
 var _css_variables = __webpack_require__(85269);
 var _type = __webpack_require__(71374);
 var _constants = __webpack_require__(78676);
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
-
 const states = ['normal', 'adjacentNodeHover', 'hover'];
 function compileAttrs(color, itemOptions, itemBaseOptions, gradient) {
   const {
@@ -301896,8 +303406,18 @@ function compileAttrs(color, itemOptions, itemBaseOptions, gradient) {
   const baseBorder = itemBaseOptions.border;
   const borderVisible = (0, _type.isDefined)(border.visible) ? border.visible : baseBorder.visible;
   const borderWidth = (0, _type.isDefined)(border.width) ? border.width : baseBorder.width;
-  const borderOpacity = (0, _type.isDefined)(border.opacity) ? border.opacity : (0, _type.isDefined)(baseBorder.opacity) ? baseBorder.opacity : 1;
-  const opacity = (0, _type.isDefined)(itemOptions.opacity) ? itemOptions.opacity : (0, _type.isDefined)(itemBaseOptions.opacity) ? itemBaseOptions.opacity : 1;
+  let borderOpacity = 1;
+  if ((0, _type.isDefined)(border.opacity)) {
+    borderOpacity = border.opacity;
+  } else if ((0, _type.isDefined)(baseBorder.opacity)) {
+    borderOpacity = baseBorder.opacity;
+  }
+  let opacity = 1;
+  if ((0, _type.isDefined)(itemOptions.opacity)) {
+    opacity = itemOptions.opacity;
+  } else if ((0, _type.isDefined)(itemBaseOptions.opacity)) {
+    opacity = itemBaseOptions.opacity;
+  }
   let fill = itemOptions.color || color;
   if (itemBaseOptions.colorMode === _constants.COLOR_MODE_TARGET || itemBaseOptions.colorMode === _constants.COLOR_MODE_SOURCE) {
     fill = color;
@@ -301980,7 +303500,9 @@ class Link {
       return;
     }
     this.widget._suspend();
-    state && this.widget.clearHover();
+    if (state) {
+      this.widget.clearHover();
+    }
     this.setState(2, state);
     this.widget._eventTrigger('linkHoverChanged', {
       target: this
@@ -301999,20 +303521,24 @@ class Link {
     this.adjacentNodeHover(true);
   }
   showTooltip(coords) {
-    this.widget._getOption('hoverEnabled', true) && this.widget._tooltip && this.widget._tooltip.show({
-      type: 'link',
-      info: {
-        source: this.connection.source,
-        target: this.connection.target,
-        weight: this.connection.weight
-      }
-    }, typeof coords !== 'undefined' ? {
-      x: coords[0],
-      y: coords[1]
-    } : this.coords);
+    if (this.widget._getOption('hoverEnabled', true) && this.widget._tooltip) {
+      this.widget._tooltip.show({
+        type: 'link',
+        info: {
+          source: this.connection.source,
+          target: this.connection.target,
+          weight: this.connection.weight
+        }
+      }, typeof coords !== 'undefined' ? {
+        x: coords[0],
+        y: coords[1]
+      } : this.coords);
+    }
   }
   hideTooltip() {
-    this.widget._tooltip && this.widget._tooltip.hide();
+    if (this.widget._tooltip) {
+      this.widget._tooltip.hide();
+    }
   }
 }
 var _default = exports["default"] = Link;
@@ -302033,9 +303559,6 @@ var _type = __webpack_require__(71374);
 var _utils = __webpack_require__(98013);
 /* eslint-disable no-bitwise */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const states = ['normal', 'hover'];
 function compileAttrs(color, itemOptions, itemBaseOptions) {
@@ -302045,8 +303568,18 @@ function compileAttrs(color, itemOptions, itemBaseOptions) {
   const baseBorder = itemBaseOptions.border;
   const borderVisible = (0, _type.isDefined)(border.visible) ? border.visible : baseBorder.visible;
   const borderWidth = (0, _type.isDefined)(border.width) ? border.width : baseBorder.width;
-  const borderOpacity = (0, _type.isDefined)(border.opacity) ? border.opacity : (0, _type.isDefined)(baseBorder.opacity) ? baseBorder.opacity : 1;
-  const opacity = (0, _type.isDefined)(itemOptions.opacity) ? itemOptions.opacity : (0, _type.isDefined)(itemBaseOptions.opacity) ? itemBaseOptions.opacity : 1;
+  let borderOpacity = 1;
+  if ((0, _type.isDefined)(border.opacity)) {
+    borderOpacity = border.opacity;
+  } else if ((0, _type.isDefined)(baseBorder.opacity)) {
+    borderOpacity = baseBorder.opacity;
+  }
+  let opacity = 1;
+  if ((0, _type.isDefined)(itemOptions.opacity)) {
+    opacity = itemOptions.opacity;
+  } else if ((0, _type.isDefined)(itemBaseOptions.opacity)) {
+    opacity = itemBaseOptions.opacity;
+  }
   return {
     fill: itemOptions.color || color,
     'stroke-width': borderVisible ? borderWidth : 0,
@@ -302124,7 +303657,9 @@ class Node {
       });
     } else {
       this.widget._links.forEach(link => {
-        link.isAdjacentNodeHovered() && link.adjacentNodeHover(false);
+        if (link.isAdjacentNodeHovered()) {
+          link.adjacentNodeHover(false);
+        }
       });
       this.hideTooltip();
     }
@@ -302136,7 +303671,9 @@ class Node {
       return;
     }
     this.widget._suspend();
-    state && this.widget.clearHover();
+    if (state) {
+      this.widget.clearHover();
+    }
     this.setState(1, state);
     this.widget._eventTrigger('nodeHoverChanged', {
       target: this
@@ -302147,21 +303684,25 @@ class Node {
     this.hover(true);
   }
   showTooltip(coords) {
-    this.widget._getOption('hoverEnabled', true) && this.widget._tooltip && this.widget._tooltip.show({
-      type: 'node',
-      info: {
-        label: this.label,
-        title: this.label,
-        weightIn: this.linksIn.reduce((previousValue, currentValue) => previousValue + currentValue.weight, 0),
-        weightOut: this.linksOut.reduce((previousValue, currentValue) => previousValue + currentValue.weight, 0)
-      }
-    }, typeof coords !== 'undefined' ? {
-      x: coords[0],
-      y: coords[1]
-    } : this.coords);
+    if (this.widget._getOption('hoverEnabled', true) && this.widget._tooltip) {
+      this.widget._tooltip.show({
+        type: 'node',
+        info: {
+          label: this.label,
+          title: this.label,
+          weightIn: this.linksIn.reduce((previousValue, currentValue) => previousValue + currentValue.weight, 0),
+          weightOut: this.linksOut.reduce((previousValue, currentValue) => previousValue + currentValue.weight, 0)
+        }
+      }, typeof coords !== 'undefined' ? {
+        x: coords[0],
+        y: coords[1]
+      } : this.coords);
+    }
   }
   hideTooltip() {
-    this.widget._tooltip && this.widget._tooltip.hide();
+    if (this.widget._tooltip) {
+      this.widget._tooltip.hide();
+    }
   }
   getLabelAttributes(labelSettings, filter) {
     return compileLabelAttrs(labelSettings, filter, this);
@@ -302565,9 +304106,6 @@ var _extend2 = __webpack_require__(35306);
 var _type = __webpack_require__(71374);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable consistent-return */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const defaultCustomizeLinkTooltip = formatter => function (info) {
   return {
@@ -302601,37 +304139,42 @@ function setTooltipCustomOptions(sankey) {
     if (options.nodeTooltipTemplate) {
       nodeTemplate = this._getTemplate(options.nodeTooltipTemplate);
     }
-    tooltip && tooltip.update((0, _extend2.extend)({}, options, {
-      customizeTooltip(args) {
-        if (!(linkTemplate && args.type === 'link' || nodeTemplate && args.type === 'node')) {
-          args.skipTemplate = true;
-        }
-        const formatter = value => tooltip.formatValue(value);
-        if (args.type === 'node') {
-          return generateCustomCallback(options.customizeNodeTooltip, defaultCustomizeNodeTooltip(formatter))(args.info);
-        }
-        if (args.type === 'link') {
-          return generateCustomCallback(options.customizeLinkTooltip, defaultCustomizeLinkTooltip(formatter))(args.info);
-        }
-        return {};
-      },
-      contentTemplate(arg, div) {
-        const templateArgs = {
-          model: arg.info,
-          container: div
-        };
-        if (linkTemplate && arg.type === 'link') {
-          return linkTemplate.render(templateArgs);
-        }
-        if (nodeTemplate && arg.type === 'node') {
-          return nodeTemplate.render(templateArgs);
-        }
-      },
-      enabled: options.enabled
-    }));
+    if (tooltip) {
+      tooltip.update((0, _extend2.extend)({}, options, {
+        customizeTooltip(args) {
+          if (!(linkTemplate && args.type === 'link' || nodeTemplate && args.type === 'node')) {
+            args.skipTemplate = true;
+          }
+          const formatter = value => tooltip.formatValue(value);
+          if (args.type === 'node') {
+            return generateCustomCallback(options.customizeNodeTooltip, defaultCustomizeNodeTooltip(formatter))(args.info);
+          }
+          if (args.type === 'link') {
+            return generateCustomCallback(options.customizeLinkTooltip, defaultCustomizeLinkTooltip(formatter))(args.info);
+          }
+          return {};
+        },
+        contentTemplate(arg, div) {
+          const templateArgs = {
+            model: arg.info,
+            container: div
+          };
+          if (linkTemplate && arg.type === 'link') {
+            return linkTemplate.render(templateArgs);
+          }
+          if (nodeTemplate && arg.type === 'node') {
+            return nodeTemplate.render(templateArgs);
+          }
+          return undefined;
+        },
+        enabled: options.enabled
+      }));
+    }
   };
   sankey.prototype.hideTooltip = function () {
-    this._tooltip && this._tooltip.hide();
+    if (this._tooltip) {
+      this._tooltip.hide();
+    }
   };
 }
 
@@ -302649,7 +304192,6 @@ exports.plugin = void 0;
 var _tracker = __webpack_require__(21823);
 var _sankey = _interopRequireDefault(__webpack_require__(4845));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
@@ -302672,6 +304214,7 @@ const getDataKey = function () {
 const plugin = exports.plugin = {
   name: 'tracker',
   init() {
+    // eslint-disable-next-line @typescript-eslint/no-this-alias -- for nested functions
     const that = this;
     const dataKey = getDataKey();
     that._tracker = new _tracker.Tracker({
@@ -302728,12 +304271,7 @@ var _object = __webpack_require__(88661);
 var _utils = __webpack_require__(98013);
 var _line_series = __webpack_require__(72016);
 var _scatter_series = __webpack_require__(39294);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const chartLineSeries = _line_series.chart.line;
@@ -302775,15 +304313,21 @@ const baseAreaMethods = {
     };
     const borderElement = element.line;
     if (animate) {
-      borderElement && borderElement.animate(lineParams);
+      if (borderElement) {
+        borderElement.animate(lineParams);
+      }
       element.area.animate(areaParams, {}, complete);
     } else {
-      borderElement && borderElement.attr(lineParams);
+      if (borderElement) {
+        borderElement.attr(lineParams);
+      }
       element.area.attr(areaParams);
     }
   },
   _removeElement(element) {
-    element.line && element.line.remove();
+    if (element.line) {
+      element.line.remove();
+    }
     element.area.remove();
   },
   _drawElement(segment) {
@@ -302795,13 +304339,18 @@ const baseAreaMethods = {
     };
   },
   _applyStyle(style) {
-    const that = this;
-    that._elementsGroup && that._elementsGroup.smartAttr(style.elements);
-    that._bordersGroup && that._bordersGroup.attr(style.border);
-    (that._graphics || []).forEach(graphic => {
-      graphic.line && graphic.line.attr({
-        'stroke-width': style.border['stroke-width']
-      }).sharp();
+    if (this._elementsGroup) {
+      this._elementsGroup.smartAttr(style.elements);
+    }
+    if (this._bordersGroup) {
+      this._bordersGroup.attr(style.border);
+    }
+    (this._graphics || []).forEach(graphic => {
+      if (graphic.line) {
+        graphic.line.attr({
+          'stroke-width': style.border['stroke-width']
+        }).sharp();
+      }
     });
   },
   _parseStyle(options, defaultColor, defaultBorderColor) {
@@ -302841,10 +304390,9 @@ function createAreaPoints(points) {
 }
 const areaSeries = _extend({}, chartLineSeries, baseAreaMethods, {
   _prepareSegment(points, rotated) {
-    const that = this;
-    const processedPoints = that._processSinglePointsAreaSegment(points, rotated);
+    const processedPoints = this._processSinglePointsAreaSegment(points, rotated);
     const areaPoints = createAreaPoints(processedPoints);
-    const argAxis = that.getArgumentAxis();
+    const argAxis = this.getArgumentAxis();
     if (argAxis.getAxisPosition) {
       const argAxisPosition = argAxis.getAxisPosition();
       const axisOptions = argAxis.getOptions();
@@ -302852,9 +304400,18 @@ const areaSeries = _extend({}, chartLineSeries, baseAreaMethods, {
       if (axisOptions.visible) {
         areaPoints.forEach((p, i) => {
           if (p) {
-            const index = points.length === 1 ? 0 : i < points.length ? i : areaPoints.length - 1 - i;
-            rotated && p.x === points[index].defaultX && p.x === argAxisPosition - argAxis.getAxisShift() && (p.x += edgeOffset);
-            !rotated && p.y === points[index].defaultY && p.y === argAxisPosition - argAxis.getAxisShift() && (p.y += edgeOffset);
+            let index = areaPoints.length - 1 - i;
+            if (points.length === 1) {
+              index = 0;
+            } else if (i < points.length) {
+              index = i;
+            }
+            if (rotated && p.x === points[index].defaultX && p.x === argAxisPosition - argAxis.getAxisShift()) {
+              p.x += edgeOffset;
+            }
+            if (!rotated && p.y === points[index].defaultY && p.y === argAxisPosition - argAxis.getAxisShift()) {
+              p.y += edgeOffset;
+            }
           }
         });
       }
@@ -302878,7 +304435,9 @@ const areaSeries = _extend({}, chartLineSeries, baseAreaMethods, {
 });
 const polarAreaSeries = _extend({}, polarLineSeries, baseAreaMethods, {
   _prepareSegment(points, rotated, lastSegment) {
-    lastSegment && polarLineSeries._closeSegment.call(this, points);
+    if (lastSegment) {
+      polarLineSeries._closeSegment.call(this, points);
+    }
     return areaSeries._prepareSegment.call(this, points);
   },
   _processSinglePointsAreaSegment(points) {
@@ -302888,8 +304447,8 @@ const polarAreaSeries = _extend({}, polarLineSeries, baseAreaMethods, {
 const stepAreaSeries = _extend({}, areaSeries, {
   _prepareSegment(points, rotated) {
     const stepLineSeries = _line_series.chart.stepline;
-    points = areaSeries._processSinglePointsAreaSegment(points, rotated);
-    return areaSeries._prepareSegment.call(this, stepLineSeries._calculateStepLinePoints.call(this, points), rotated);
+    const segmentPoints = areaSeries._processSinglePointsAreaSegment(points, rotated);
+    return areaSeries._prepareSegment.call(this, stepLineSeries._calculateStepLinePoints.call(this, segmentPoints), rotated);
   },
   getSeriesPairCoord: _line_series.chart.stepline.getSeriesPairCoord
 });
@@ -302952,11 +304511,9 @@ var _utils = __webpack_require__(98013);
 var _area_series = __webpack_require__(38525);
 var scatterSeries = _interopRequireWildcard(__webpack_require__(39294));
 function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function (e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (const t in e) "default" !== t && {}.hasOwnProperty.call(e, t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, t)) && (i.get || i.set) ? o(f, t, i) : f[t] = e[t]); return f; })(e, t); }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const areaSeries = _area_series.chart.area;
@@ -302987,9 +304544,8 @@ const baseBarSeriesMethods = {
     settings['clip-path'] = null;
   },
   _setGroupsSettings(animationEnabled, firstDrawing) {
-    const that = this;
     let settings = {};
-    chartSeries._setGroupsSettings.call(that, animationEnabled);
+    chartSeries._setGroupsSettings.call(this, animationEnabled);
     if (animationEnabled && firstDrawing) {
       settings = this._getAffineCoordOptions();
     } else if (!animationEnabled) {
@@ -303000,7 +304556,7 @@ const baseBarSeriesMethods = {
         translateY: 0
       };
     }
-    that._markersGroup.attr(settings);
+    this._markersGroup.attr(settings);
   },
   _drawPoint(options) {
     options.hasAnimation = options.hasAnimation && !options.firstDrawing;
@@ -303012,19 +304568,18 @@ const baseBarSeriesMethods = {
   },
   _createPointStyles(pointOptions) {
     var _pointOptions$color;
-    const that = this;
-    const mainColor = (0, _utils.extractColor)(pointOptions.color, true) || that._getMainColor();
+    const mainColor = (0, _utils.extractColor)(pointOptions.color, true) || this._getMainColor();
     const colorId = (_pointOptions$color = pointOptions.color) === null || _pointOptions$color === void 0 ? void 0 : _pointOptions$color.fillId;
     const hoverStyle = pointOptions.hoverStyle || {};
     const selectionStyle = pointOptions.selectionStyle || {};
     if (colorId) {
-      that._turnOffHatching(hoverStyle, selectionStyle);
+      this._turnOffHatching(hoverStyle, selectionStyle);
     }
     return {
       labelColor: mainColor,
-      normal: that._parsePointStyle(pointOptions, mainColor, mainColor),
-      hover: that._parsePointStyle(hoverStyle, colorId || mainColor, mainColor),
-      selection: that._parsePointStyle(selectionStyle, colorId || mainColor, mainColor)
+      normal: this._parsePointStyle(pointOptions, mainColor, mainColor),
+      hover: this._parsePointStyle(hoverStyle, colorId || mainColor, mainColor),
+      selection: this._parsePointStyle(selectionStyle, colorId || mainColor, mainColor)
     };
   },
   _updatePointsVisibility() {
@@ -303037,17 +304592,16 @@ const baseBarSeriesMethods = {
     return this._options;
   },
   _animate(firstDrawing) {
-    const that = this;
-    const complete = function () {
-      that._animateComplete();
+    const complete = () => {
+      this._animateComplete();
     };
-    const animateFunc = function (drawnPoints, complete) {
+    const animateFunc = function (drawnPoints, onComplete) {
       const lastPointIndex = drawnPoints.length - 1;
       _each(drawnPoints || [], (i, point) => {
-        point.animate(i === lastPointIndex ? complete : undefined, point.getMarkerCoords());
+        point.animate(i === lastPointIndex ? onComplete : undefined, point.getMarkerCoords());
       });
     };
-    that._animatePoints(firstDrawing, complete, animateFunc);
+    this._animatePoints(firstDrawing, complete, animateFunc);
   },
   getValueRangeInitialValue: areaSeries.getValueRangeInitialValue,
   _patchMarginOptions(options) {
@@ -303075,15 +304629,14 @@ const barSeries = _extend({}, chartSeries, baseBarSeriesMethods, {
     return settings;
   },
   _animatePoints(firstDrawing, complete, animateFunc) {
-    const that = this;
-    that._markersGroup.animate({
+    this._markersGroup.animate({
       scaleX: 1,
       scaleY: 1,
       translateY: 0,
       translateX: 0
     }, undefined, complete);
     if (!firstDrawing) {
-      animateFunc(that._drawnPoints, complete);
+      animateFunc(this._drawnPoints, complete);
     }
   },
   checkSeriesViewportCoord(axis, coord) {
@@ -303144,13 +304697,12 @@ const polarBarSeries = _extend({}, polarSeries, baseBarSeriesMethods, {
   },
   _createGroups: chartSeries._createGroups,
   _setMarkerGroupSettings() {
-    const that = this;
-    const markersSettings = that._createPointStyles(that._getMarkerGroupOptions()).normal;
+    const markersSettings = this._createPointStyles(this._getMarkerGroupOptions()).normal;
     markersSettings.class = 'dxc-markers';
-    that._applyMarkerClipRect(markersSettings);
+    this._applyMarkerClipRect(markersSettings);
     const groupSettings = _extend({}, markersSettings);
     delete groupSettings.opacity; // T110796
-    that._markersGroup.attr(groupSettings);
+    this._markersGroup.attr(groupSettings);
   },
   getSeriesPairCoord(params, isArgument) {
     let coords = null;
@@ -303214,10 +304766,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable guard-for-in */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const seriesNS = {};
@@ -303254,7 +304802,9 @@ const getEmptyBusinessRange = function () {
   };
 };
 function triggerEvent(element, event, point) {
-  element && element.trigger(event, point);
+  if (element) {
+    element.trigger(event, point);
+  }
 }
 seriesNS.mixins = {
   chart: {},
@@ -303267,8 +304817,8 @@ seriesNS.mixins.polar.scatter = scatterSeries.polar;
 (0, _extend2.extend)(seriesNS.mixins.chart, lineSeries.chart, areaSeries.chart, barSeries.chart, _range_series.chart, _bubble_series.chart, financialSeries, stackedSeries.chart);
 (0, _extend2.extend)(seriesNS.mixins.polar, lineSeries.polar, areaSeries.polar, barSeries.polar, stackedSeries.polar);
 function includePointsMode(mode) {
-  mode = (0, _utils.normalizeEnum)(mode);
-  return mode === INCLUDE_POINTS || mode === ALL_SERIES_POINTS;
+  const normalizedMode = (0, _utils.normalizeEnum)(mode);
+  return normalizedMode === INCLUDE_POINTS || normalizedMode === ALL_SERIES_POINTS;
 }
 function getLabelOptions(labelOptions, defaultColor) {
   const opt = labelOptions || {};
@@ -303540,25 +305090,25 @@ let Series = exports.Series = class Series {
     const {
       nameField
     } = options;
-    data = data || [];
-    if (data.length) {
+    const seriesData = data || [];
+    if (seriesData.length) {
       this._canRenderCompleteHandle = true;
     }
     const dataSelector = this._getPointDataSelector();
     let itemsWithoutArgument = 0;
-    this._data = data.reduce((data, dataItem, index) => {
+    this._data = seriesData.reduce((pointsData, dataItem, index) => {
       const pointDataItem = dataSelector(dataItem);
       if ((0, _type.isDefined)(pointDataItem.argument)) {
         if (!nameField || dataItem[nameField] === options.nameFieldValue) {
           pointDataItem.index = index;
-          data.push(pointDataItem);
+          pointsData.push(pointDataItem);
         }
       } else {
         itemsWithoutArgument += 1;
       }
-      return data;
+      return pointsData;
     }, []);
-    if (itemsWithoutArgument && itemsWithoutArgument === data.length) {
+    if (itemsWithoutArgument && itemsWithoutArgument === seriesData.length) {
       this._incidentOccurred('W2002', [this.name, this.getArgumentField()]);
     }
     this._endUpdateData();
@@ -303593,14 +305143,14 @@ let Series = exports.Series = class Series {
     this.pointsByArgument = {};
     this._calculateErrorBars(data);
     const skippedFields = {};
-    const points = data.reduce((points, pointDataItem) => {
+    const points = data.reduce((createdPoints, pointDataItem) => {
       if (this._checkData(pointDataItem, skippedFields)) {
-        const pointIndex = points.length;
+        const pointIndex = createdPoints.length;
         const oldPoint = this._getOldPoint(pointDataItem, oldPointsByArgument, pointIndex);
         const point = this._createPoint(pointDataItem, pointIndex, oldPoint);
-        points.push(point);
+        createdPoints.push(point);
       }
-      return points;
+      return createdPoints;
     }, []);
     for (const field in skippedFields) {
       if (skippedFields[field] === data.length) {
@@ -303624,17 +305174,17 @@ let Series = exports.Series = class Series {
   _prepareSegmentsPosition() {
     const points = this._points || [];
     const isCloseSegment = points[0] && points[0].hasValue() && this._options.closed;
-    const segments = points.reduce((segments, p) => {
-      const segment = segments[segments.length - 1];
+    const segments = points.reduce((segmentsAcc, p) => {
+      const segment = segmentsAcc[segmentsAcc.length - 1];
       if (!p.translated) {
         p.setDefaultCoords();
       }
       if (p.hasValue() && p.hasCoords()) {
         segment.push(p);
       } else if (!p.hasValue() && segment.length) {
-        segments.push([]);
+        segmentsAcc.push([]);
       }
-      return segments;
+      return segmentsAcc;
     }, [[]]);
     this._drawSegments(segments, isCloseSegment, false);
   }
@@ -303648,8 +305198,8 @@ let Series = exports.Series = class Series {
     this._drawnPoints = [];
     this._graphics = this._graphics || [];
     this._segments = [];
-    const segments = points.reduce((segments, p) => {
-      const segment = segments[segments.length - 1];
+    const segments = points.reduce((segmentsAcc, p) => {
+      const segment = segmentsAcc[segmentsAcc.length - 1];
       if (p.hasValue() && p.hasCoords()) {
         this._drawPoint({
           point: p,
@@ -303659,16 +305209,20 @@ let Series = exports.Series = class Series {
         });
         segment.push(p);
       } else if (!p.hasValue()) {
-        segment.length && segments.push([]);
+        if (segment.length) {
+          segmentsAcc.push([]);
+        }
       } else {
         p.setInvisibility();
       }
-      return segments;
+      return segmentsAcc;
     }, [[]]);
     this._drawSegments(segments, isCloseSegment, animationEnabled);
     this._firstDrawing = !points.length;
     this._removeOldSegments();
-    animationEnabled && this._animate(firstDrawing);
+    if (animationEnabled) {
+      this._animate(firstDrawing);
+    }
   }
   _drawSegments(segments, closeSegment, animationEnabled) {
     segments.forEach((segment, index) => {
@@ -303690,9 +305244,13 @@ let Series = exports.Series = class Series {
       this.prepareCoordinatesForPoints();
     }
     this._setGroupsSettings(animationEnabled, firstDrawing);
-    !firstDrawing && !this._resetApplyingAnimation && this._prepareSegmentsPosition();
+    if (!firstDrawing && !this._resetApplyingAnimation) {
+      this._prepareSegmentsPosition();
+    }
     this._drawElements(animationEnabled, firstDrawing);
-    hideLayoutLabels && this.hideLabels();
+    if (hideLayoutLabels) {
+      this.hideLabels();
+    }
     if (this.isSelected()) {
       this._changeStyle(this.lastSelectionMode, undefined, true);
     } else if (this.isHovered()) {
@@ -303719,9 +305277,13 @@ let Series = exports.Series = class Series {
       class: 'dxc-labels',
       'pointer-events': 'none'
     };
-    this._clipLabels && this._applyElementsClipRect(settings);
+    if (this._clipLabels) {
+      this._applyElementsClipRect(settings);
+    }
     this._applyClearingSettings(settings);
-    animationEnabled && (settings.opacity = 0.001);
+    if (animationEnabled) {
+      settings.opacity = 0.001;
+    }
     this._labelsGroup.attr(settings).append(this._extGroups.labelsGroup);
   }
   _checkType(widgetType) {
@@ -303764,7 +305326,9 @@ let Series = exports.Series = class Series {
     });
   }
   _resetNearestPoint() {
-    this._nearestPoint && this._nearestPoint.series !== null && this._nearestPoint.resetView(HOVER);
+    if (this._nearestPoint && this._nearestPoint.series !== null) {
+      this._nearestPoint.resetView(HOVER);
+    }
     this._nearestPoint = null;
   }
   _setSelectedState(mode) {
@@ -303891,7 +305455,8 @@ let Series = exports.Series = class Series {
     }
   }
   _changeVisibility(visibility) {
-    this._visible = this._options.visible = visibility;
+    this._visible = visibility;
+    this._options.visible = visibility;
     this._updatePointsVisibility();
     this.hidePointTooltip();
     this._options.visibilityChanged(this);
@@ -303961,8 +305526,8 @@ let Series = exports.Series = class Series {
     } = _ref2;
     const options = this.getOptions();
     const dataSelector = this._getPointDataSelector();
-    const addAggregatedData = (target, data, aggregationInfo) => {
-      if (!data) {
+    const addAggregatedData = (target, item, aggregationInfo) => {
+      if (!item) {
         return;
       }
       const processData = d => {
@@ -303972,10 +305537,10 @@ let Series = exports.Series = class Series {
           target.push(pointData);
         }
       };
-      if (Array.isArray(data)) {
-        data.forEach(processData);
+      if (Array.isArray(item)) {
+        item.forEach(processData);
       } else {
-        processData(data);
+        processData(item);
       }
     };
     const isValueAxisDiscrete = this.valueAxisType === DISCRETE;
@@ -304001,9 +305566,9 @@ let Series = exports.Series = class Series {
       }, []);
     }
     if (isValueAxisDiscrete) {
-      return data.reduce((result, dataItem, index, data) => {
+      return data.reduce((result, dataItem, index, allData) => {
         result[1].push(dataItem);
-        if (index === data.length - 1 || (index + 1) % interval === 0) {
+        if (index === allData.length - 1 || (index + 1) % interval === 0) {
           const dataInInterval = result[1];
           const aggregationInfo = {
             aggregationInterval: interval,
@@ -304125,7 +305690,9 @@ let Series = exports.Series = class Series {
     if (!point.isHovered()) {
       point.clearHover();
       setPointHoverState(point, this._legendCallback);
-      this._canChangeView() && this._applyStyle(this._styles.hover);
+      if (this._canChangeView()) {
+        this._applyStyle(this._styles.hover);
+      }
       this._eventPipe({
         action: POINT_HOVER,
         target: point
@@ -304139,7 +305706,9 @@ let Series = exports.Series = class Series {
     this.getPoints().some(currentPoint => {
       if (currentPoint.isHovered()) {
         releasePointHoverState(currentPoint, this._legendCallback);
-        this._canChangeView() && this._applyStyle(this._styles.normal);
+        if (this._canChangeView()) {
+          this._applyStyle(this._styles.normal);
+        }
         this._eventPipe({
           action: CLEAR_POINT_HOVER,
           target: currentPoint
@@ -304213,7 +305782,9 @@ let Series = exports.Series = class Series {
     } else if (action === CLEAR_POINT_HOVER) {
       this._clearPointHoverHandler(target, pointHoverMode, data.notifyLegend);
     } else if (action === SERIES_SELECT) {
-      target !== this && seriesModes.seriesSelectionMode === 'single' && this.clearSelection();
+      if (target !== this && seriesModes.seriesSelectionMode === 'single') {
+        this.clearSelection();
+      }
     } else if (action === POINT_SELECT) {
       if (seriesModes.pointSelectionMode === 'single') {
         this.getPoints().some(currentPoint => {
@@ -304231,19 +305802,27 @@ let Series = exports.Series = class Series {
   }
   _selectPointHandler(target, mode) {
     if (mode === ALL_SERIES_POINTS) {
-      target.series === this && this._setPointsView(SELECTION, target);
+      if (target.series === this) {
+        this._setPointsView(SELECTION, target);
+      }
     } else if (mode === ALL_ARGUMENT_POINTS) {
       this.getPointsByKeys(target.argument, target.argumentIndex).forEach(currentPoint => {
-        currentPoint !== target && currentPoint.setView(SELECTION);
+        if (currentPoint !== target) {
+          currentPoint.setView(SELECTION);
+        }
       });
     }
   }
   _deselectPointHandler(target, mode) {
     if (mode === ALL_SERIES_POINTS) {
-      target.series === this && this._resetPointsView(SELECTION, target);
+      if (target.series === this) {
+        this._resetPointsView(SELECTION, target);
+      }
     } else if (mode === ALL_ARGUMENT_POINTS) {
       this.getPointsByKeys(target.argument, target.argumentIndex).forEach(currentPoint => {
-        currentPoint !== target && currentPoint.resetView(SELECTION);
+        if (currentPoint !== target) {
+          currentPoint.resetView(SELECTION);
+        }
       });
     }
   }
@@ -304252,17 +305831,23 @@ let Series = exports.Series = class Series {
       this.getPointsByKeys(target.argument, target.argumentIndex).forEach(currentPoint => {
         currentPoint.setView(HOVER);
       });
-      notifyLegend && this._legendCallback(target);
+      if (notifyLegend) {
+        this._legendCallback(target);
+      }
     } else if (mode === ALL_SERIES_POINTS && target.series === this) {
       this._setPointsView(HOVER, target);
     }
   }
   _clearPointHoverHandler(target, mode, notifyLegend) {
     if (mode === ALL_ARGUMENT_POINTS) {
-      target.series !== this && this.getPointsByKeys(target.argument, target.argumentIndex).forEach(currentPoint => {
-        currentPoint.resetView(HOVER);
-      });
-      notifyLegend && this._legendCallback(target);
+      if (target.series !== this) {
+        this.getPointsByKeys(target.argument, target.argumentIndex).forEach(currentPoint => {
+          currentPoint.resetView(HOVER);
+        });
+      }
+      if (notifyLegend) {
+        this._legendCallback(target);
+      }
     } else if (mode === ALL_SERIES_POINTS && target.series === this) {
       this._resetPointsView(HOVER, target);
     }
@@ -304270,29 +305855,62 @@ let Series = exports.Series = class Series {
   _deletePoints() {
     this._disposePoints(this._points);
     // @ts-expect-error dispose() drops the references
-    this._points = this._drawnPoints = null;
+    this._points = null;
+    // @ts-expect-error dispose() drops the references
+    this._drawnPoints = null;
   }
   _deleteTrackers() {
     (0, _iterator.each)(this._trackers || [], (_, tracker) => {
       tracker.remove();
     });
-    this._trackersGroup && this._trackersGroup.dispose();
-    this._trackers = this._trackersGroup = null;
+    if (this._trackersGroup) {
+      this._trackersGroup.dispose();
+    }
+    this._trackers = null;
+    this._trackersGroup = null;
   }
   dispose() {
     this._deletePoints();
     this._group.dispose();
-    this._labelsGroup && this._labelsGroup.dispose();
-    this._errorBarGroup && this._errorBarGroup.dispose();
+    if (this._labelsGroup) {
+      this._labelsGroup.dispose();
+    }
+    if (this._errorBarGroup) {
+      this._errorBarGroup.dispose();
+    }
     this._deleteTrackers();
     // @ts-expect-error dispose() drops the references
-    this._group = this._extGroups = this._markersGroup = this._elementsGroup = null;
+    this._group = null;
     // @ts-expect-error dispose() drops the references
-    this._bordersGroup = this._labelsGroup = this._errorBarGroup = this._graphics = null;
+    this._extGroups = null;
     // @ts-expect-error dispose() drops the references
-    this._rangeData = this._renderer = this._styles = this._options = this._pointOptions = null;
+    this._markersGroup = null;
     // @ts-expect-error dispose() drops the references
-    this._drawnPoints = this.pointsByArgument = this._segments = this._prevSeries = null;
+    this._elementsGroup = null;
+    this._bordersGroup = null;
+    // @ts-expect-error dispose() drops the references
+    this._labelsGroup = null;
+    // @ts-expect-error dispose() drops the references
+    this._errorBarGroup = null;
+    // @ts-expect-error dispose() drops the references
+    this._graphics = null;
+    // @ts-expect-error dispose() drops the references
+    this._rangeData = null;
+    // @ts-expect-error dispose() drops the references
+    this._renderer = null;
+    // @ts-expect-error dispose() drops the references
+    this._styles = null;
+    // @ts-expect-error dispose() drops the references
+    this._options = null;
+    this._pointOptions = null;
+    // @ts-expect-error dispose() drops the references
+    this._drawnPoints = null;
+    // @ts-expect-error dispose() drops the references
+    this.pointsByArgument = null;
+    // @ts-expect-error dispose() drops the references
+    this._segments = null;
+    // @ts-expect-error dispose() drops the references
+    this._prevSeries = null;
   }
   getMarginOptions() {
     return this._patchMarginOptions({
@@ -304395,12 +306013,7 @@ var _area_series = __webpack_require__(38525);
 var _bar_series = __webpack_require__(48971);
 var _line_series = __webpack_require__(72016);
 var _scatter_series = __webpack_require__(39294);
-/* eslint-disable @typescript-eslint/no-this-alias */
-/* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable consistent-return */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const lineSeries = _line_series.chart.line;
 const areaSeries = _area_series.chart.area;
@@ -304445,7 +306058,7 @@ const bubbleSeries = _extend({}, _scatter_series.chart, {
         intervalEnd
       } = _ref;
       if (!data.length) {
-        return;
+        return undefined;
       }
       const valueField = series.getValueFields()[0];
       const sizeField = series.getSizeField();
@@ -304469,17 +306082,18 @@ const bubbleSeries = _extend({}, _scatter_series.chart, {
     return this._options.sizeField || 'size';
   },
   _animate() {
-    const that = this;
-    const lastPointIndex = that._drawnPoints.length - 1;
-    const labelsGroup = that._labelsGroup;
-    const labelAnimFunc = function () {
-      labelsGroup && labelsGroup.animate({
-        opacity: 1
-      }, {
-        duration: that._defaultDuration
-      });
+    const lastPointIndex = this._drawnPoints.length - 1;
+    const labelsGroup = this._labelsGroup;
+    const labelAnimFunc = () => {
+      if (labelsGroup) {
+        labelsGroup.animate({
+          opacity: 1
+        }, {
+          duration: this._defaultDuration
+        });
+      }
     };
-    _each(that._drawnPoints || [], (i, p) => {
+    _each(this._drawnPoints || [], (i, p) => {
       p.animate(i === lastPointIndex ? labelAnimFunc : undefined, {
         r: p.bubbleSize,
         translateX: p.x,
@@ -304514,11 +306128,7 @@ var _utils = __webpack_require__(98013);
 var _bar_series = __webpack_require__(48971);
 var _scatter_series = __webpack_require__(39294);
 /* eslint-disable no-self-compare */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-multi-assign */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const barSeries = _bar_series.chart.bar;
@@ -304534,9 +306144,8 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
   areErrorBarsVisible: _common.noop,
   _createGroups: _scatter_series.chart._createGroups,
   _setMarkerGroupSettings() {
-    const that = this;
-    const markersGroup = that._markersGroup;
-    const styles = that._createPointStyles(that._getMarkerGroupOptions());
+    const markersGroup = this._markersGroup;
+    const styles = this._createPointStyles(this._getMarkerGroupOptions());
     const defaultStyle = (0, _extend2.extend)(styles.normal, {
       class: 'default-markers'
     });
@@ -304552,25 +306161,25 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
     const markerSettings = {
       class: 'dxc-markers'
     };
-    that._applyMarkerClipRect(markerSettings);
+    this._applyMarkerClipRect(markerSettings);
     markersGroup.attr(markerSettings);
-    that._createGroup('defaultMarkersGroup', markersGroup, markersGroup, defaultStyle);
-    that._createGroup('reductionMarkersGroup', markersGroup, markersGroup, reductionStyle);
-    that._createGroup('defaultPositiveMarkersGroup', markersGroup, markersGroup, defaultPositiveStyle);
-    that._createGroup('reductionPositiveMarkersGroup', markersGroup, markersGroup, reductionPositiveStyle);
+    this._createGroup('defaultMarkersGroup', markersGroup, markersGroup, defaultStyle);
+    this._createGroup('reductionMarkersGroup', markersGroup, markersGroup, reductionStyle);
+    this._createGroup('defaultPositiveMarkersGroup', markersGroup, markersGroup, defaultPositiveStyle);
+    this._createGroup('reductionPositiveMarkersGroup', markersGroup, markersGroup, reductionPositiveStyle);
   },
   _setGroupsSettings() {
     _scatter_series.chart._setGroupsSettings.call(this, false);
   },
   _getCreatingPointOptions() {
-    const that = this;
     let defaultPointOptions;
-    let creatingPointOptions = that._predefinedPointOptions;
+    let creatingPointOptions = this._predefinedPointOptions;
     if (!creatingPointOptions) {
       defaultPointOptions = this._getPointOptions();
-      that._predefinedPointOptions = creatingPointOptions = (0, _extend2.extend)(true, {
+      creatingPointOptions = (0, _extend2.extend)(true, {
         styles: {}
       }, defaultPointOptions);
+      this._predefinedPointOptions = creatingPointOptions;
       const normalStyle = {
         'stroke-width': defaultPointOptions.styles && defaultPointOptions.styles.normal && defaultPointOptions.styles.normal['stroke-width']
       };
@@ -304591,16 +306200,15 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
     }) && data.highValue === data.highValue && data.lowValue === data.lowValue;
   },
   _getPointDataSelector() {
-    const that = this;
     let level;
-    const valueFields = that.getValueFields();
-    const argumentField = that.getArgumentField();
+    const valueFields = this.getValueFields();
+    const argumentField = this.getArgumentField();
     const openValueField = valueFields[0];
     const highValueField = valueFields[1];
     const lowValueField = valueFields[2];
     const closeValueField = valueFields[3];
-    that.level = that._options.reduction.level;
-    switch ((0, _utils.normalizeEnum)(that.level)) {
+    this.level = this._options.reduction.level;
+    switch ((0, _utils.normalizeEnum)(this.level)) {
       case 'open':
         level = openValueField;
         break;
@@ -304612,7 +306220,7 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
         break;
       default:
         level = closeValueField;
-        that.level = 'close';
+        this.level = 'close';
         break;
     }
     let prevLevelValue;
@@ -304632,7 +306240,7 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
         closeValue: this._processEmptyValue(data[closeValueField]),
         openValue: this._processEmptyValue(data[openValueField]),
         reductionValue,
-        tag: data[that.getTagField()],
+        tag: data[this.getTagField()],
         isReduction,
         data
       };
@@ -304647,45 +306255,44 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
     };
   },
   _getDefaultStyle(options) {
-    const that = this;
-    const mainPointColor = (0, _utils.extractColor)(options.color, true) || that._options.mainSeriesColor;
+    const mainPointColor = (0, _utils.extractColor)(options.color, true) || this._options.mainSeriesColor;
     return {
-      normal: that._parsePointStyle(options, mainPointColor, mainPointColor),
-      hover: that._parsePointStyle(options.hoverStyle, mainPointColor, mainPointColor),
-      selection: that._parsePointStyle(options.selectionStyle, mainPointColor, mainPointColor)
+      normal: this._parsePointStyle(options, mainPointColor, mainPointColor),
+      hover: this._parsePointStyle(options.hoverStyle, mainPointColor, mainPointColor),
+      selection: this._parsePointStyle(options.selectionStyle, mainPointColor, mainPointColor)
     };
   },
   _getReductionStyle(options) {
-    const that = this;
     const reductionColor = options.reduction.color;
     return {
-      normal: that._parsePointStyle({
+      normal: this._parsePointStyle({
         color: reductionColor,
         width: options.width,
         hatching: options.hatching
       }, reductionColor, reductionColor),
-      hover: that._parsePointStyle(options.hoverStyle, reductionColor, reductionColor),
-      selection: that._parsePointStyle(options.selectionStyle, reductionColor, reductionColor)
+      hover: this._parsePointStyle(options.hoverStyle, reductionColor, reductionColor),
+      selection: this._parsePointStyle(options.selectionStyle, reductionColor, reductionColor)
     };
   },
   _createPointStyles(pointOptions) {
-    const that = this;
     const {
       innerColor
-    } = that._options;
-    const styles = that._getDefaultStyle(pointOptions);
+    } = this._options;
+    const styles = this._getDefaultStyle(pointOptions);
     const positiveStyle = (0, _extend2.extend)(true, {}, styles);
-    const reductionStyle = that._getReductionStyle(pointOptions);
+    const reductionStyle = this._getReductionStyle(pointOptions);
     const reductionPositiveStyle = (0, _extend2.extend)(true, {}, reductionStyle);
-    positiveStyle.normal.fill = positiveStyle.hover.fill = innerColor;
+    positiveStyle.normal.fill = innerColor;
+    positiveStyle.hover.fill = innerColor;
     positiveStyle.selection.fill = innerColor;
-    reductionPositiveStyle.normal.fill = reductionPositiveStyle.hover.fill = innerColor;
+    reductionPositiveStyle.normal.fill = innerColor;
+    reductionPositiveStyle.hover.fill = innerColor;
     reductionPositiveStyle.selection.fill = innerColor;
     return Object.assign(styles, {
       positive: positiveStyle,
       reduction: reductionStyle,
       reductionPositive: reductionPositiveStyle,
-      labelColor: that._options.mainSeriesColor
+      labelColor: this._options.mainSeriesColor
     });
   },
   _endUpdateData() {
@@ -304701,7 +306308,7 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
         data
       } = _ref;
       if (!data.length) {
-        return;
+        return undefined;
       }
       let result = {};
       const valueFields = series.getValueFields();
@@ -304709,14 +306316,14 @@ const stock = exports.stock = (0, _extend2.extend)({}, _scatter_series.chart, {
       const lowValueField = valueFields[2];
       result[highValueField] = -Infinity;
       result[lowValueField] = Infinity;
-      result = data.reduce((result, item) => {
+      result = data.reduce((extremes, item) => {
         if (item[highValueField] !== null) {
-          result[highValueField] = Math.max(result[highValueField], item[highValueField]);
+          extremes[highValueField] = Math.max(extremes[highValueField], item[highValueField]);
         }
         if (item[lowValueField] !== null) {
-          result[lowValueField] = Math.min(result[lowValueField], item[lowValueField]);
+          extremes[lowValueField] = Math.min(extremes[lowValueField], item[lowValueField]);
         }
-        return result;
+        return extremes;
       }, result);
       result[valueFields[0]] = data[0][valueFields[0]];
       result[valueFields[3]] = data[data.length - 1][valueFields[3]];
@@ -304791,8 +306398,6 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports.processDisplayFormat = processDisplayFormat;
 var _localization = __webpack_require__(85601);
-/* eslint-disable no-param-reassign */
-
 const startPlaceHolderChar = '{';
 const endPlaceHolderChar = '}';
 const placeholderFormatDelimiter = ':';
@@ -304808,13 +306413,14 @@ function formatValue(value, format) {
   return value;
 }
 function getValueByPlaceHolder(placeHolder, pointInfo) {
+  let placeHolderKey = placeHolder;
   let customFormat = '';
-  const customFormatIndex = placeHolder.indexOf(placeholderFormatDelimiter);
+  const customFormatIndex = placeHolderKey.indexOf(placeholderFormatDelimiter);
   if (customFormatIndex > 0) {
-    customFormat = placeHolder.substr(customFormatIndex + 1);
-    placeHolder = placeHolder.substr(0, customFormatIndex);
+    customFormat = placeHolderKey.substr(customFormatIndex + 1);
+    placeHolderKey = placeHolderKey.substr(0, customFormatIndex);
   }
-  return formatValue(pointInfo[placeHolder], customFormat);
+  return formatValue(pointInfo[placeHolderKey], customFormat);
 }
 function processDisplayFormat(displayFormat, pointInfo) {
   let actualText = displayFormat;
@@ -304850,9 +306456,6 @@ var _utils = __webpack_require__(98013);
 /* eslint-disable prefer-spread */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const DISCRETE = 'discrete';
@@ -304877,7 +306480,7 @@ function createGetLogFunction(axisType, axis) {
     return round(log);
   };
 }
-function getRangeCalculator(axisType, axis, getLog) {
+function getRangeCalculator(axisType, axis, getLogFunction) {
   let rangeCalculator = continuousRangeCalculator;
   if (axisType === DISCRETE) {
     rangeCalculator = function (range, minValue, maxValue) {
@@ -304897,12 +306500,16 @@ function getRangeCalculator(axisType, axis, getLog) {
       continuousRangeCalculator(range, value, value);
     };
   }
-  if (getLog) {
+  if (getLogFunction) {
     return (range, minValue, maxValue) => {
       const minArgs = [];
       rangeCalculator(range, minValue, maxValue);
-      minValue !== 0 && minArgs.push(getLog(minValue));
-      maxValue !== 0 && minArgs.push(getLog(maxValue));
+      if (minValue !== 0) {
+        minArgs.push(getLogFunction(minValue));
+      }
+      if (maxValue !== 0) {
+        minArgs.push(getLogFunction(maxValue));
+      }
       const linearThreshold = min.apply(null, minArgs);
       range.linearThreshold = range.linearThreshold < linearThreshold ? range.linearThreshold : linearThreshold;
     };
@@ -304946,6 +306553,25 @@ function calculateRangeBetweenPoints(rangeCalculator, range, point, prevPoint, b
 function isLineSeries(series) {
   return series.type.toLowerCase().includes('line') || series.type.toLowerCase().includes('area');
 }
+function getViewPortFilter(viewport) {
+  if (viewport.categories) {
+    const dictionary = viewport.categories.reduce((result, category) => {
+      result[category.valueOf()] = true;
+      return result;
+    }, {});
+    return argument => (0, _type.isDefined)(argument) && dictionary[argument.valueOf()];
+  }
+  if (!(0, _type.isDefined)(viewport.startValue) && !(0, _type.isDefined)(viewport.endValue)) {
+    return () => true;
+  }
+  if (!(0, _type.isDefined)(viewport.endValue)) {
+    return argument => argument >= viewport.startValue;
+  }
+  if (!(0, _type.isDefined)(viewport.startValue)) {
+    return argument => argument <= viewport.endValue;
+  }
+  return argument => argument >= viewport.startValue && argument <= viewport.endValue;
+}
 function getViewportReducer(series) {
   const rangeCalculator = getRangeCalculator(series.valueAxisType);
   const argumentAxis = series.getArgumentAxis();
@@ -304986,25 +306612,6 @@ function getViewportReducer(series) {
     return range;
   };
 }
-function getViewPortFilter(viewport) {
-  if (viewport.categories) {
-    const dictionary = viewport.categories.reduce((result, category) => {
-      result[category.valueOf()] = true;
-      return result;
-    }, {});
-    return argument => (0, _type.isDefined)(argument) && dictionary[argument.valueOf()];
-  }
-  if (!(0, _type.isDefined)(viewport.startValue) && !(0, _type.isDefined)(viewport.endValue)) {
-    return () => true;
-  }
-  if (!(0, _type.isDefined)(viewport.endValue)) {
-    return argument => argument >= viewport.startValue;
-  }
-  if (!(0, _type.isDefined)(viewport.startValue)) {
-    return argument => argument <= viewport.endValue;
-  }
-  return argument => argument >= viewport.startValue && argument <= viewport.endValue;
-}
 var _default = exports["default"] = {
   getViewPortFilter,
   getArgumentRange(series) {
@@ -305038,19 +306645,19 @@ var _default = exports["default"] = {
     const argumentCalculator = getRangeCalculator(series.argumentAxisType, points.length > 1 && argumentAxis, createGetLogFunction(series.argumentAxisType, argumentAxis));
     const valueRangeCalculator = getRangeCalculator(series.valueAxisType, null, createGetLogFunction(series.valueAxisType, series.getValueAxis()));
     const viewportReducer = getViewportReducer(series);
-    const range = points.reduce((range, point, index, points) => {
+    const range = points.reduce((rangeAcc, point, index, seriesPoints) => {
       const {
         argument
       } = point;
       if (!point.isArgumentCorrect()) {
-        return range;
+        return rangeAcc;
       }
-      argumentCalculator(range.arg, argument, argument);
+      argumentCalculator(rangeAcc.arg, argument, argument);
       if (point.hasValue()) {
-        valueRangeCalculator(range.val, point.getMinValue(), point.getMaxValue());
-        viewportReducer(range.viewport, point, index, points);
+        valueRangeCalculator(rangeAcc.val, point.getMinValue(), point.getMaxValue());
+        viewportReducer(rangeAcc.viewport, point, index, seriesPoints);
       }
-      return range;
+      return rangeAcc;
     }, {
       arg: getInitialRange(series.argumentAxisType, series.argumentType, argumentAxis !== null && argumentAxis !== void 0 && argumentAxis.aggregatedPointBetweenTicks() ? undefined : series.getArgumentRangeInitialValue()),
       val: getInitialRange(series.valueAxisType, series.valueType, points.length ? series.getValueRangeInitialValue() : undefined),
@@ -305109,10 +306716,10 @@ var _default = exports["default"] = {
         }
       }
     };
-    const addEdgePoints = isLineSeries(series) ? function (result, points, index) {
-      const point = points[index];
-      const prevPoint = points[index - 1];
-      const nextPoint = points[index + 1];
+    const addEdgePoints = isLineSeries(series) ? function (result, seriesPoints, index) {
+      const point = seriesPoints[index];
+      const prevPoint = seriesPoints[index - 1];
+      const nextPoint = seriesPoints[index + 1];
       if (nextPoint && argumentViewPortFilter(nextPoint.argument)) {
         addValue(result[1], point, true);
       }
@@ -305150,15 +306757,8 @@ var _object = __webpack_require__(88661);
 var _utils = __webpack_require__(98013);
 var _scatter_series = __webpack_require__(39294);
 /* eslint-disable max-depth */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const DISCRETE = 'discrete';
 const {
@@ -305194,30 +306794,33 @@ const lineMethods = {
     return true;
   },
   _applyGroupSettings(style, settings, group) {
-    const that = this;
-    settings = (0, _extend.extend)(settings, style);
-    that._applyElementsClipRect(settings);
-    group.attr(settings);
+    const groupSettings = (0, _extend.extend)(settings, style);
+    this._applyElementsClipRect(groupSettings);
+    group.attr(groupSettings);
   },
   _setGroupsSettings(animationEnabled) {
-    const that = this;
-    const style = that._styles.normal;
-    that._applyGroupSettings(style.elements, {
+    const style = this._styles.normal;
+    this._applyGroupSettings(style.elements, {
       class: 'dxc-elements'
-    }, that._elementsGroup);
-    that._bordersGroup && that._applyGroupSettings(style.border, {
-      class: 'dxc-borders'
-    }, that._bordersGroup);
-    _scatter_series.chart._setGroupsSettings.call(that, animationEnabled);
-    animationEnabled && that._markersGroup && that._markersGroup.attr({
-      opacity: 0.001
-    });
+    }, this._elementsGroup);
+    if (this._bordersGroup) {
+      this._applyGroupSettings(style.border, {
+        class: 'dxc-borders'
+      }, this._bordersGroup);
+    }
+    _scatter_series.chart._setGroupsSettings.call(this, animationEnabled);
+    if (animationEnabled && this._markersGroup) {
+      this._markersGroup.attr({
+        opacity: 0.001
+      });
+    }
   },
   _createGroups() {
-    const that = this;
-    that._createGroup('_elementsGroup', that, that._group);
-    that._areBordersVisible() && that._createGroup('_bordersGroup', that, that._group);
-    _scatter_series.chart._createGroups.call(that);
+    this._createGroup('_elementsGroup', this, this._group);
+    if (this._areBordersVisible()) {
+      this._createGroup('_bordersGroup', this, this._group);
+    }
+    _scatter_series.chart._createGroups.call(this);
   },
   _areBordersVisible() {
     return false;
@@ -305245,12 +306848,15 @@ const lineMethods = {
     };
   },
   _applyStyle(style) {
-    const that = this;
-    that._elementsGroup && that._elementsGroup.attr(style.elements);
-    (0, _iterator.each)(that._graphics || [], (_, graphic) => {
-      graphic.line && graphic.line.attr({
-        'stroke-width': style.elements['stroke-width']
-      }).sharp();
+    if (this._elementsGroup) {
+      this._elementsGroup.attr(style.elements);
+    }
+    (0, _iterator.each)(this._graphics || [], (_, graphic) => {
+      if (graphic.line) {
+        graphic.line.attr({
+          'stroke-width': style.elements['stroke-width']
+        }).sharp();
+      }
     });
   },
   _drawElement(segment, group) {
@@ -305268,28 +306874,32 @@ const lineMethods = {
       points: segment.line
     };
     const lineElement = element.line;
-    animate ? lineElement.animate(params, {}, animationComplete) : lineElement.attr(params);
+    if (animate) {
+      lineElement.animate(params, {}, animationComplete);
+    } else {
+      lineElement.attr(params);
+    }
   },
   _animateComplete() {
-    const that = this;
-    _scatter_series.chart._animateComplete.call(that);
-    that._markersGroup && that._markersGroup.animate({
-      opacity: 1
-    }, {
-      duration: that._defaultDuration
-    });
+    _scatter_series.chart._animateComplete.call(this);
+    if (this._markersGroup) {
+      this._markersGroup.animate({
+        opacity: 1
+      }, {
+        duration: this._defaultDuration
+      });
+    }
   },
   _animate() {
-    const that = this;
-    const lastIndex = that._graphics.length - 1;
-    (0, _iterator.each)(that._graphics || [], (i, elem) => {
+    const lastIndex = this._graphics.length - 1;
+    (0, _iterator.each)(this._graphics || [], (i, elem) => {
       let complete;
       if (i === lastIndex) {
-        complete = function () {
-          that._animateComplete();
+        complete = () => {
+          this._animateComplete();
         };
       }
-      that._updateElement(elem, that._segments[i], true, complete);
+      this._updateElement(elem, this._segments[i], true, complete);
     });
   },
   _drawPoint(options) {
@@ -305305,22 +306915,20 @@ const lineMethods = {
     return rotated ? points.sort((p1, p2) => p2.y - p1.y) : points.sort((p1, p2) => p1.x - p2.x);
   },
   _drawSegment(points, animationEnabled, segmentCount, lastSegment) {
-    const that = this;
     const {
       rotated
-    } = that._options;
-    const segment = that._prepareSegment(points, rotated, lastSegment);
-    that._segments.push(segment);
-    if (!that._graphics[segmentCount]) {
-      that._graphics[segmentCount] = that._drawElement(animationEnabled ? that._getDefaultSegment(segment) : segment, that._elementsGroup);
+    } = this._options;
+    const segment = this._prepareSegment(points, rotated, lastSegment);
+    this._segments.push(segment);
+    if (!this._graphics[segmentCount]) {
+      this._graphics[segmentCount] = this._drawElement(animationEnabled ? this._getDefaultSegment(segment) : segment, this._elementsGroup);
     } else if (!animationEnabled) {
-      that._updateElement(that._graphics[segmentCount], segment);
+      this._updateElement(this._graphics[segmentCount], segment);
     }
   },
   _getTrackerSettings() {
-    const that = this;
-    const defaultTrackerWidth = that._defaultTrackerWidth;
-    const strokeWidthFromElements = that._styles.normal.elements['stroke-width'];
+    const defaultTrackerWidth = this._defaultTrackerWidth;
+    const strokeWidthFromElements = this._styles.normal.elements['stroke-width'];
     return {
       'stroke-width': strokeWidthFromElements > defaultTrackerWidth ? strokeWidthFromElements : defaultTrackerWidth,
       fill: 'none'
@@ -305342,15 +306950,15 @@ const lineMethods = {
       return false;
     }
     const range = axis.isArgumentAxis ? this.getArgumentRange() : this.getViewport();
-    const min = axis.getTranslator().translate(range.categories ? range.categories[0] : range.min);
-    const max = axis.getTranslator().translate(range.categories ? range.categories[range.categories.length - 1] : range.max);
+    const minCoord = axis.getTranslator().translate(range.categories ? range.categories[0] : range.min);
+    const maxCoord = axis.getTranslator().translate(range.categories ? range.categories[range.categories.length - 1] : range.max);
     const {
       rotated
     } = this.getOptions();
     const {
       inverted
     } = axis.getOptions();
-    return axis.isArgumentAxis && (!rotated && !inverted || rotated && inverted) || !axis.isArgumentAxis && (rotated && !inverted || !rotated && inverted) ? coord >= min && coord <= max : coord >= max && coord <= min;
+    return axis.isArgumentAxis && (!rotated && !inverted || rotated && inverted) || !axis.isArgumentAxis && (rotated && !inverted || !rotated && inverted) ? coord >= minCoord && coord <= maxCoord : coord >= maxCoord && coord <= minCoord;
   }
 };
 const lineSeries = (0, _extend.extend)({}, _scatter_series.chart, lineMethods, {
@@ -305362,10 +306970,9 @@ const lineSeries = (0, _extend.extend)({}, _scatter_series.chart, lineMethods, {
     };
   },
   getSeriesPairCoord(coord, isArgument) {
-    const that = this;
     let oppositeCoord = null;
     const nearestPoints = this._getNearestPointsByCoord(coord, isArgument);
-    const needValueCoord = isArgument && !that._options.rotated || !isArgument && that._options.rotated;
+    const needValueCoord = isArgument && !this._options.rotated || !isArgument && this._options.rotated;
     for (const p of nearestPoints) {
       const k = (p[1].vy - p[0].vy) / (p[1].vx - p[0].vx);
       const b = p[0].vy - p[0].vx * k;
@@ -305470,11 +307077,13 @@ const splineSeries = (0, _extend.extend)({}, lineSeries, {
         const curIsExtremum = !!(!rotated && (yCur <= prevPoint.y && yCur <= nextPoint.y || yCur >= prevPoint.y && yCur >= nextPoint.y) || rotated && (xCur <= prevPoint.x && xCur <= nextPoint.x || xCur >= prevPoint.x && xCur >= nextPoint.x));
         if (curIsExtremum) {
           if (!rotated) {
-            rightControlY = leftControlY = yCur;
+            rightControlY = yCur;
+            leftControlY = yCur;
             rightControlX = (xCur + nextPoint.x) / 2;
             leftControlX = (xCur + prevPoint.x) / 2;
           } else {
-            rightControlX = leftControlX = xCur;
+            rightControlX = xCur;
+            leftControlX = xCur;
             rightControlY = (yCur + nextPoint.y) / 2;
             leftControlY = (yCur + prevPoint.y) / 2;
           }
@@ -305532,19 +307141,20 @@ const splineSeries = (0, _extend.extend)({}, lineSeries, {
     return this._renderer.path(points, 'bezier').attr(settings);
   },
   getSeriesPairCoord(coord, isArgument) {
-    const that = this;
     let oppositeCoord = null;
     const isOpposite = !isArgument && !this._options.rotated || isArgument && this._options.rotated;
     const coordName = !isOpposite ? 'vx' : 'vy';
     const bezierCoordName = !isOpposite ? 'x' : 'y';
     const oppositeCoordName = !isOpposite ? 'vy' : 'vx';
     const bezierOppositeCoordName = !isOpposite ? 'y' : 'x';
-    const axis = !isArgument ? that.getArgumentAxis() : that.getValueAxis();
+    const axis = !isArgument ? this.getArgumentAxis() : this.getValueAxis();
     const visibleArea = axis.getVisibleArea();
     const nearestPoints = this._getNearestPointsByCoord(coord, isArgument);
     for (const p of nearestPoints) {
       if (p.length === 1) {
-        visibleArea[0] <= p[0][oppositeCoordName] && visibleArea[1] >= p[0][oppositeCoordName] && (oppositeCoord = p[0][oppositeCoordName]);
+        if (visibleArea[0] <= p[0][oppositeCoordName] && visibleArea[1] >= p[0][oppositeCoordName]) {
+          oppositeCoord = p[0][oppositeCoordName];
+        }
       } else {
         const ts = obtainCubicBezierTCoef(coord, p[0][coordName], p[1][bezierCoordName], p[2][bezierCoordName], p[3][coordName]);
         for (const t of ts) {
@@ -305578,7 +307188,9 @@ const polarLineSeries = (0, _extend.extend)({}, _scatter_series.polar, lineMetho
     let preparedPoints = [];
     const centerPoint = this.getValueAxis().getCenter();
     let i;
-    lastSegment && this._closeSegment(points);
+    if (lastSegment) {
+      this._closeSegment(points);
+    }
     if (this.argumentAxisType !== DISCRETE && this.valueAxisType !== DISCRETE) {
       for (i = 1; i < points.length; i += 1) {
         preparedPoints = preparedPoints.concat(this._getTangentPoints(points[i], points[i - 1], centerPoint, i === points.length - 1));
@@ -305639,8 +307251,7 @@ const polarLineSeries = (0, _extend.extend)({}, _scatter_series.polar, lineMetho
     return tangentPoints;
   },
   getSeriesPairCoord(params, isArgument) {
-    const that = this;
-    const argAxis = that.getArgumentAxis();
+    const argAxis = this.getArgumentAxis();
     const paramName = isArgument ? 'angle' : 'radius';
     const coordParam = params[paramName];
     const centerPoint = argAxis.getCenter();
@@ -305656,13 +307267,13 @@ const polarLineSeries = (0, _extend.extend)({}, _scatter_series.polar, lineMetho
       }, centerPoint) <= argAxis.getRadius() && min(prevPoint.x, point.x) <= x && max(prevPoint.x, point.x) >= x && min(prevPoint.y, point.y) <= y && max(prevPoint.y, point.y) >= y;
     };
     let coords;
-    const neighborPoints = that.getNeighborPoints(coordParam, paramName);
+    const neighborPoints = this.getNeighborPoints(coordParam, paramName);
     if (neighborPoints.length === 1) {
       [coords] = neighborPoints;
     } else if (neighborPoints.length > 1) {
       const prevPoint = neighborPoints[0];
       const point = neighborPoints[1];
-      if (that.argumentAxisType !== DISCRETE && that.valueAxisType !== DISCRETE) {
+      if (this.argumentAxisType !== DISCRETE && this.valueAxisType !== DISCRETE) {
         let tan;
         let stepAngle;
         if (isArgument) {
@@ -305705,19 +307316,25 @@ const polarLineSeries = (0, _extend.extend)({}, _scatter_series.polar, lineMetho
           const x2 = (-b + sqrt(d)) / (2 * a);
           const y1 = k * x1 + y0;
           const y2 = k * x2 + y0;
-          coords = isInsideInterval(prevPoint, point, {
+          if (isInsideInterval(prevPoint, point, {
             x: x1,
             y: y1
-          }) ? {
-            x: x1,
-            y: y1
-          } : isInsideInterval(prevPoint, point, {
+          })) {
+            coords = {
+              x: x1,
+              y: y1
+            };
+          } else if (isInsideInterval(prevPoint, point, {
             x: x2,
             y: y2
-          }) ? {
-            x: x2,
-            y: y2
-          } : undefined;
+          })) {
+            coords = {
+              x: x2,
+              y: y2
+            };
+          } else {
+            coords = undefined;
+          }
         }
       }
     }
@@ -305782,14 +307399,9 @@ var _iterator = __webpack_require__(80892);
 var _utils = __webpack_require__(98013);
 var _bar_series = __webpack_require__(48971);
 var _scatter_series = __webpack_require__(39294);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const chartScatterSeries = _scatter_series.chart;
@@ -305816,8 +307428,12 @@ const pie = exports.pie = _extend({}, barSeries, {
     } = options;
     const legendCallback = this._legendCallback;
     chartScatterSeries._drawPoint.call(this, options);
-    !point.isVisible() && point.setInvisibility();
-    point.isSelected() && legendCallback();
+    if (!point.isVisible()) {
+      point.setInvisibility();
+    }
+    if (point.isSelected()) {
+      legendCallback();
+    }
   },
   _getOldPoint(data, oldPointsByArgument, index) {
     const point = (this._points || [])[index];
@@ -305828,11 +307444,12 @@ const pie = exports.pie = _extend({}, barSeries, {
   },
   adjustLabels(moveLabelsFromCenter) {
     return (this._points || []).reduce((r, p) => {
+      let wrapped = r;
       if (p._label.isVisible()) {
         p.setLabelTrackerData();
-        r = p.applyWordWrap(moveLabelsFromCenter) || r;
+        wrapped = p.applyWordWrap(moveLabelsFromCenter) || wrapped;
         p.updateLabelCoord(moveLabelsFromCenter);
-        return r;
+        return wrapped;
       }
       return undefined;
     }, false);
@@ -305841,12 +307458,11 @@ const pie = exports.pie = _extend({}, barSeries, {
   getColor: _noop,
   areErrorBarsVisible: _noop,
   drawLabelsWOPoints() {
-    const that = this;
-    if (that._options.label.position === INSIDE) {
+    if (this._options.label.position === INSIDE) {
       return false;
     }
-    that._labelsGroup.append(that._extGroups.labelsGroup);
-    (that._points || []).forEach(point => {
+    this._labelsGroup.append(this._extGroups.labelsGroup);
+    (this._points || []).forEach(point => {
       point.drawLabel();
     });
     return true;
@@ -305889,23 +307505,22 @@ const pie = exports.pie = _extend({}, barSeries, {
   },
   _createPointStyles(pointOptions, data, point) {
     var _pointOptions$color;
-    const that = this;
-    const mainColor = (0, _utils.extractColor)(pointOptions.color, true) || that._getMainColor(data, point);
+    const mainColor = (0, _utils.extractColor)(pointOptions.color, true) || this._getMainColor(data, point);
     const colorId = (_pointOptions$color = pointOptions.color) === null || _pointOptions$color === void 0 ? void 0 : _pointOptions$color.fillId;
     const hoverStyle = pointOptions.hoverStyle || {};
     const selectionStyle = pointOptions.selectionStyle || {};
     if (colorId) {
-      that._turnOffHatching(hoverStyle, selectionStyle);
+      this._turnOffHatching(hoverStyle, selectionStyle);
     }
     return {
       labelColor: mainColor,
-      normal: that._parsePointStyle(pointOptions, mainColor, mainColor),
-      hover: that._parsePointStyle(hoverStyle, colorId || mainColor, mainColor),
-      selection: that._parsePointStyle(selectionStyle, colorId || mainColor, mainColor),
+      normal: this._parsePointStyle(pointOptions, mainColor, mainColor),
+      hover: this._parsePointStyle(hoverStyle, colorId || mainColor, mainColor),
+      selection: this._parsePointStyle(selectionStyle, colorId || mainColor, mainColor),
       legendStyles: {
-        normal: that._createLegendState(pointOptions, mainColor),
-        hover: that._createLegendState(hoverStyle, colorId || mainColor),
-        selection: that._createLegendState(selectionStyle, colorId || mainColor)
+        normal: this._createLegendState(pointOptions, mainColor),
+        hover: this._createLegendState(hoverStyle, colorId || mainColor),
+        selection: this._createLegendState(selectionStyle, colorId || mainColor)
       }
     };
   },
@@ -305915,10 +307530,10 @@ const pie = exports.pie = _extend({}, barSeries, {
     } = this._options;
     let totalMinSegmentSize = 0;
     let totalNotMinValues = 0;
-    total = total || points.length;
+    const pointsCount = total || points.length;
     _each(points, (_, point) => {
       if (point.isVisible()) {
-        if (point.normalInitialValue < minSegmentSize * total / 360) {
+        if (point.normalInitialValue < minSegmentSize * pointsCount / 360) {
           totalMinSegmentSize += minSegmentSize;
         } else {
           totalNotMinValues += point.normalInitialValue;
@@ -305928,6 +307543,7 @@ const pie = exports.pie = _extend({}, barSeries, {
     return totalMinSegmentSize < 360 ? minSegmentSize * totalNotMinValues / (360 - totalMinSegmentSize) : 0;
   },
   _applyArrangeCorrection(points, minShownValue, total) {
+    let pointsCount = total;
     const options = this._options;
     const isClockWise = options.segmentsDirection !== 'anticlockwise';
     const shiftedAngle = _isFinite(options.startAngle) ? (0, _utils.normalizeAngle)(options.startAngle) : 0;
@@ -305937,8 +307553,8 @@ const pie = exports.pie = _extend({}, barSeries, {
     let percent;
     let correction = 0;
     let zeroTotalCorrection = 0;
-    if (total === 0) {
-      total = points.filter(el => el.isVisible()).length;
+    if (pointsCount === 0) {
+      pointsCount = points.filter(el => el.isVisible()).length;
       zeroTotalCorrection = 1;
     }
     _each(isClockWise ? points : points.concat([]).reverse(), (_, point) => {
@@ -305947,7 +307563,7 @@ const pie = exports.pie = _extend({}, barSeries, {
       if (minSegmentSize && point.isVisible() && minShownValue !== undefined && val < minShownValue) {
         updatedZeroValue = minShownValue;
       }
-      percent = val / total;
+      percent = val / pointsCount;
       point.correctValue(correction, percent, zeroTotalCorrection + (updatedZeroValue || 0));
       point.shiftedAngle = shiftedAngle;
       correction += updatedZeroValue || val;
@@ -305965,11 +307581,10 @@ const pie = exports.pie = _extend({}, barSeries, {
     point.dispose();
   },
   arrangePoints() {
-    const that = this;
-    const originalPoints = that._points || [];
+    const originalPoints = this._points || [];
     const {
       minSegmentSize
-    } = that._options;
+    } = this._options;
     let minShownValue;
     let isAllPointsNegative = true;
     let i = 0;
@@ -305978,22 +307593,23 @@ const pie = exports.pie = _extend({}, barSeries, {
       isAllPointsNegative = originalPoints[i].value <= 0;
       i += 1;
     }
-    const points = that._points = _map(originalPoints, point => {
+    const points = _map(originalPoints, point => {
       if (point.value === null || !isAllPointsNegative && point.value < 0) {
-        that._removePoint(point);
+        this._removePoint(point);
         return null;
       }
       return point;
     });
+    this._points = points;
     const maxValue = points.reduce((max, p) => _max(max, Math.abs(p.initialValue)), 0);
     points.forEach(p => {
       p.normalInitialValue = p.initialValue / (maxValue !== 0 ? maxValue : 1);
     });
-    const total = points.reduce((total, point) => total + (point.isVisible() ? point.normalInitialValue : 0), 0);
+    const total = points.reduce((sum, point) => sum + (point.isVisible() ? point.normalInitialValue : 0), 0);
     if (minSegmentSize) {
       minShownValue = this._getArrangeMinShownValue(points, total);
     }
-    that._applyArrangeCorrection(points, minShownValue, total);
+    this._applyArrangeCorrection(points, minShownValue, total);
   },
   correctPosition(correction, canvas) {
     _each(this._points, (_, point) => {
@@ -306021,11 +307637,10 @@ const pie = exports.pie = _extend({}, barSeries, {
   },
   _applyVisibleArea: _noop,
   _animate(firstDrawing) {
-    const that = this;
-    const points = that._points;
+    const points = this._points;
     const pointsCount = points && points.length;
-    const completeFunc = function () {
-      that._animateComplete();
+    const completeFunc = () => {
+      this._animateComplete();
     };
     let animatePoint;
     if (firstDrawing) {
@@ -306064,12 +307679,8 @@ exports["default"] = void 0;
 var _extend2 = __webpack_require__(35306);
 var _symbol_point = _interopRequireDefault(__webpack_require__(8731));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const _extend = _extend2.extend;
 const _math = Math;
@@ -306096,16 +307707,15 @@ function getLabelOrientation(point) {
 }
 var _default = exports["default"] = _extend({}, _symbol_point.default, {
   correctCoordinates(correctOptions) {
-    const that = this;
     const correction = _floor(correctOptions.offset - correctOptions.width / 2);
-    if (that._options.rotated) {
-      that.height = correctOptions.width;
-      that.yCorrection = correction;
-      that.xCorrection = null;
+    if (this._options.rotated) {
+      this.height = correctOptions.width;
+      this.yCorrection = correction;
+      this.xCorrection = null;
     } else {
-      that.width = correctOptions.width;
-      that.xCorrection = correction;
-      that.yCorrection = null;
+      this.width = correctOptions.width;
+      this.xCorrection = correction;
+      this.yCorrection = null;
     }
   },
   _calculateVisibility(x, y, width, height) {
@@ -306119,11 +307729,11 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
   },
   _cacheVisibility(x, y, minY, rotated) {
     const size = Math.abs(y - minY);
-    y = Math.min(y, minY);
+    const clampedY = Math.min(y, minY);
     if (rotated) {
-      this._calculateVisibility(y, x, size, this.height);
+      this._calculateVisibility(clampedY, x, size, this.height);
     } else {
-      this._calculateVisibility(x, y, this.width, size);
+      this._calculateVisibility(x, clampedY, this.width, size);
     }
   },
   _getGraphicBBox(location) {
@@ -306156,16 +307766,15 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return position;
   },
   _getLabelCoords(label) {
-    const that = this;
     let coords;
-    if (that.initialValue === 0 && that.series.isFullStackedSeries()) {
+    if (this.initialValue === 0 && this.series.isFullStackedSeries()) {
       if (!this._options.rotated) {
-        coords = that._getLabelCoordOfPosition(label, TOP);
+        coords = this._getLabelCoordOfPosition(label, TOP);
       } else {
-        coords = that._getLabelCoordOfPosition(label, RIGHT);
+        coords = this._getLabelCoordOfPosition(label, RIGHT);
       }
     } else if (label.getLayoutOptions().position === 'inside') {
-      coords = that._getLabelCoordOfPosition(label, 'inside');
+      coords = this._getLabelCoordOfPosition(label, 'inside');
     } else {
       coords = _symbol_point.default._getLabelCoords.call(this, label);
     }
@@ -306190,43 +307799,41 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return this._options.label.showForZeroValues || this.initialValue;
   },
   _drawMarker(renderer, group, animationEnabled) {
-    const that = this;
-    const style = that._getStyle();
-    const r = that._options.cornerRadius;
+    const style = this._getStyle();
+    const r = this._options.cornerRadius;
     const {
       rotated
-    } = that._options;
+    } = this._options;
     let {
       x,
       y,
       width,
       height
-    } = that.getMarkerCoords();
+    } = this.getMarkerCoords();
     if (animationEnabled) {
       if (rotated) {
         width = 0;
-        x = that.defaultX;
+        x = this.defaultX;
       } else {
         height = 0;
-        y = that.defaultY;
+        y = this.defaultY;
       }
     }
-    that.graphic = renderer.rect(x, y, width, height).attr({
+    this.graphic = renderer.rect(x, y, width, height).attr({
       rx: r,
       ry: r
     }).smartAttr(style).data({
-      'chart-data-point': that
+      'chart-data-point': this
     }).append(group);
   },
   _getSettingsForTracker() {
-    const that = this;
     let {
       y,
       height,
       x,
       width
-    } = that;
-    if (that._options.rotated) {
+    } = this;
+    if (this._options.rotated) {
       if (width === 1) {
         width = DEFAULT_BAR_TRACKER_SIZE;
         x -= CORRECTING_BAR_TRACKER_VALUE;
@@ -306328,41 +307935,41 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
   },
   // TODO check & rework
   _translate() {
-    const that = this;
     const {
       rotated
-    } = that._options;
+    } = this._options;
     const valAxis = rotated ? 'x' : 'y';
     const argAxis = rotated ? 'y' : 'x';
     const valIntervalName = rotated ? 'width' : 'height';
     const argIntervalName = rotated ? 'height' : 'width';
-    const argTranslator = that._getArgTranslator();
-    const valTranslator = that._getValTranslator();
-    const argVisibleArea = that.series.getArgumentAxis().getVisibleArea();
-    const valVisibleArea = that.series.getValueAxis().getVisibleArea();
-    let arg = argTranslator.translate(that.argument);
-    let val = valTranslator.translate(that.value, 1);
-    let minVal = valTranslator.translate(that.minValue, -1);
-    that[argAxis] = arg = arg === null ? arg : arg + (that[`${argAxis}Correction`] || 0);
-    that[`v${valAxis}`] = val;
-    that[`v${argAxis}`] = arg + that[argIntervalName] / 2;
+    const argTranslator = this._getArgTranslator();
+    const valTranslator = this._getValTranslator();
+    const argVisibleArea = this.series.getArgumentAxis().getVisibleArea();
+    const valVisibleArea = this.series.getValueAxis().getVisibleArea();
+    let arg = argTranslator.translate(this.argument);
+    let val = valTranslator.translate(this.value, 1);
+    let minVal = valTranslator.translate(this.minValue, -1);
+    arg = arg === null ? arg : arg + (this[`${argAxis}Correction`] || 0);
+    this[argAxis] = arg;
+    this[`v${valAxis}`] = val;
+    this[`v${argAxis}`] = arg + this[argIntervalName] / 2;
     this._cacheVisibility(arg, val, minVal, rotated);
-    val = that._truncateCoord(val, valVisibleArea);
-    minVal = that._truncateCoord(minVal, valVisibleArea);
-    that[valIntervalName] = _abs(val - minVal);
+    val = this._truncateCoord(val, valVisibleArea);
+    minVal = this._truncateCoord(minVal, valVisibleArea);
+    this[valIntervalName] = _abs(val - minVal);
     val = val < minVal ? val : minVal;
-    that[valAxis] = val === null ? val : val + (that[`${valAxis}Correction`] || 0);
-    that[`min${valAxis.toUpperCase()}`] = minVal === null ? minVal : minVal + (that[`${valAxis}Correction`] || 0);
-    that[`default${valAxis.toUpperCase()}`] = valTranslator.translate(CANVAS_POSITION_DEFAULT);
-    that._translateErrorBars(argVisibleArea);
-    if (that.inVisibleArea && that[argAxis] !== null) {
+    this[valAxis] = val === null ? val : val + (this[`${valAxis}Correction`] || 0);
+    this[`min${valAxis.toUpperCase()}`] = minVal === null ? minVal : minVal + (this[`${valAxis}Correction`] || 0);
+    this[`default${valAxis.toUpperCase()}`] = valTranslator.translate(CANVAS_POSITION_DEFAULT);
+    this._translateErrorBars(argVisibleArea);
+    if (this.inVisibleArea && this[argAxis] !== null) {
       const [minArg, maxArg] = argVisibleArea;
-      if (that[argAxis] < minArg) {
-        that[argIntervalName] -= minArg - that[argAxis];
-        that[argAxis] = minArg;
+      if (this[argAxis] < minArg) {
+        this[argIntervalName] -= minArg - this[argAxis];
+        this[argAxis] = minArg;
       }
-      if (that[argAxis] + that[argIntervalName] > maxArg) {
-        that[argIntervalName] = maxArg - that[argAxis];
+      if (this[argAxis] + this[argIntervalName] > maxArg) {
+        this[argIntervalName] = maxArg - this[argAxis];
       }
     }
   },
@@ -306370,34 +307977,33 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     this.graphic.smartAttr(_extend({}, style, !animationEnabled ? this.getMarkerCoords() : {}));
   },
   getMarkerCoords() {
-    const that = this;
     let {
       x
-    } = that;
+    } = this;
     const {
       y
-    } = that;
+    } = this;
     let {
       width,
       height
-    } = that;
-    const argAxis = that.series.getArgumentAxis();
+    } = this;
+    const argAxis = this.series.getArgumentAxis();
     const {
       rotated
-    } = that._options;
+    } = this._options;
     if (argAxis.getAxisPosition) {
       const axisOptions = argAxis.getOptions();
       const edgeOffset = Math.round(axisOptions.width / 2);
       const argAxisPosition = argAxis.getAxisPosition();
       if (axisOptions.visible) {
         if (!rotated) {
-          height -= that.minY === that.defaultY && that.minY === argAxisPosition - argAxis.getAxisShift() ? edgeOffset : 0;
-          height < 0 && (height = 0);
+          height -= this.minY === this.defaultY && this.minY === argAxisPosition - argAxis.getAxisShift() ? edgeOffset : 0;
+          height = height < 0 ? 0 : height;
         } else {
-          const isStartFromAxis = that.minX === that.defaultX && that.minX === argAxisPosition - argAxis.getAxisShift();
+          const isStartFromAxis = this.minX === this.defaultX && this.minX === argAxisPosition - argAxis.getAxisShift();
           x += isStartFromAxis ? edgeOffset : 0;
           width -= isStartFromAxis ? edgeOffset : 0;
-          width < 0 && (width = 0);
+          width = width < 0 ? 0 : width;
         }
       }
     }
@@ -306409,8 +308015,7 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     };
   },
   coordsIn(x, y) {
-    const that = this;
-    return x >= that.x && x <= that.x + that.width && y >= that.y && y <= that.y + that.height;
+    return x >= this.x && x <= this.x + this.width && y >= this.y && y <= this.y + this.height;
   }
 });
 
@@ -306445,8 +308050,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable guard-for-in */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const mixins = {};
@@ -306539,7 +308142,9 @@ let Point = exports.Point = class Point {
   }
   updateData(dataItem) {
     const argumentWasChanged = this.argument !== dataItem.argument;
-    this.argument = this.initialArgument = this.originalArgument = dataItem.argument;
+    this.originalArgument = dataItem.argument;
+    this.argument = this.originalArgument;
+    this.initialArgument = this.originalArgument;
     this.tag = dataItem.tag;
     this.index = dataItem.index;
     this._dataItem = dataItem;
@@ -306548,7 +308153,9 @@ let Point = exports.Point = class Point {
     this.highError = dataItem.highError;
     this.aggregationInfo = dataItem.aggregationInfo;
     this._updateData(dataItem, argumentWasChanged);
-    !this.hasValue() && this.setInvisibility();
+    if (!this.hasValue()) {
+      this.setInvisibility();
+    }
     this._fillStyle();
     this._updateLabelData();
   }
@@ -306568,7 +308175,9 @@ let Point = exports.Point = class Point {
       this._needClearingOnDraw = false;
     }
     if (!this._hasGraphic()) {
-      this.getMarkerVisibility() && !this.series.autoHidePointMarkers && this._drawMarker(renderer, groups.markers, animationEnabled, firstDrawing);
+      if (this.getMarkerVisibility() && !this.series.autoHidePointMarkers) {
+        this._drawMarker(renderer, groups.markers, animationEnabled, firstDrawing);
+      }
     } else {
       this._updateMarker(animationEnabled, this._getStyle(), groups.markers);
     }
@@ -306672,7 +308281,9 @@ let Point = exports.Point = class Point {
       this._needDeletingOnDraw = true;
       this._needClearingOnDraw = false;
       if (oldType) {
-        this._checkLabelsChanging(oldType, newType) && this.deleteLabel();
+        if (this._checkLabelsChanging(oldType, newType)) {
+          this.deleteLabel();
+        }
         this._resetType(mixins[pointTypes[widgetType][oldType]]);
       }
       this._setType(mixins[newPointTypeMixin]);
@@ -306724,7 +308335,9 @@ let Point = exports.Point = class Point {
   }
   animate(complete, settings, partitionDuration) {
     if (!this.graphic) {
-      complete && complete();
+      if (complete) {
+        complete();
+      }
       return;
     }
     this.graphic.animate(settings, {
@@ -306785,9 +308398,17 @@ let Point = exports.Point = class Point {
   dispose() {
     this.deleteMarker();
     this.deleteLabel();
-    this._errorBar && this._errorBar.dispose();
+    if (this._errorBar) {
+      this._errorBar.dispose();
+    }
     // @ts-expect-error dispose() drops the references
-    this._options = this._styles = this.series = this._errorBar = null;
+    this._options = null;
+    // @ts-expect-error dispose() drops the references
+    this._styles = null;
+    // @ts-expect-error dispose() drops the references
+    this.series = null;
+    // @ts-expect-error dispose() drops the references
+    this._errorBar = null;
   }
   getTooltipFormatObject(tooltip, stackPoints) {
     const tooltipFormatObject = this._getFormatObject(tooltip);
@@ -306907,12 +308528,8 @@ exports["default"] = void 0;
 var _extend2 = __webpack_require__(35306);
 var _symbol_point = _interopRequireDefault(__webpack_require__(8731));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
 
 const _extend = _extend2.extend;
 const MIN_BUBBLE_HEIGHT = 20;
@@ -306921,29 +308538,27 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     this.bubbleSize = diameter / 2;
   },
   _drawMarker(renderer, group, animationEnabled) {
-    const that = this;
     const attr = _extend({
-      translateX: that.x,
-      translateY: that.y
-    }, that._getStyle());
-    that.graphic = renderer.circle(0, 0, animationEnabled ? 0 : that.bubbleSize).smartAttr(attr).data({
-      'chart-data-point': that
+      translateX: this.x,
+      translateY: this.y
+    }, this._getStyle());
+    this.graphic = renderer.circle(0, 0, animationEnabled ? 0 : this.bubbleSize).smartAttr(attr).data({
+      'chart-data-point': this
     }).append(group);
   },
   getTooltipParams(location) {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     if (!graphic) {
-      return;
+      return undefined;
     }
     const {
       height
     } = graphic.getBBox();
     return {
-      x: that.x,
-      y: that.y,
+      x: this.x,
+      y: this.y,
       offset: height < MIN_BUBBLE_HEIGHT || location === 'edge' ? height / 2 : 0
     };
   },
@@ -306954,22 +308569,22 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
   },
   _updateData(data) {
     _symbol_point.default._updateData.call(this, data);
-    this.size = this.initialSize = data.size;
+    this.initialSize = data.size;
+    this.size = this.initialSize;
   },
   _getGraphicBBox() {
-    const that = this;
-    return that._getSymbolBBox(that.x, that.y, that.bubbleSize);
+    return this._getSymbolBBox(this.x, this.y, this.bubbleSize);
   },
   _updateMarker(animationEnabled, style) {
-    const that = this;
+    let markerStyle = style;
     if (!animationEnabled) {
-      style = _extend({
-        r: that.bubbleSize,
-        translateX: that.x,
-        translateY: that.y
-      }, style);
+      markerStyle = _extend({
+        r: this.bubbleSize,
+        translateX: this.x,
+        translateY: this.y
+      }, markerStyle);
     }
-    that.graphic.smartAttr(style);
+    this.graphic.smartAttr(markerStyle);
   },
   _getFormatObject(tooltip) {
     const formatObject = _symbol_point.default._getFormatObject.call(this, tooltip);
@@ -307006,15 +308621,9 @@ var _extend2 = __webpack_require__(35306);
 var _bar_point = _interopRequireDefault(__webpack_require__(9820));
 var _symbol_point = _interopRequireDefault(__webpack_require__(8731));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const _math = Math;
 const _abs = _math.abs;
@@ -307024,82 +308633,76 @@ const _round = _math.round;
 const DEFAULT_FINANCIAL_TRACKER_MARGIN = 2;
 var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default, {
   _getContinuousPoints(openCoord, closeCoord) {
-    const that = this;
     const {
       x
-    } = that;
-    const createPoint = that._options.rotated ? function (x, y) {
-      return [y, x];
-    } : function (x, y) {
-      return [x, y];
+    } = this;
+    const createPoint = this._options.rotated ? function (pointX, pointY) {
+      return [pointY, pointX];
+    } : function (pointX, pointY) {
+      return [pointX, pointY];
     };
     const {
       width
-    } = that;
-    const highCoord = that.highY;
+    } = this;
+    const highCoord = this.highY;
     const max = _abs(highCoord - openCoord) < _abs(highCoord - closeCoord) ? openCoord : closeCoord;
     const min = max === closeCoord ? openCoord : closeCoord;
     let points;
     if (min === max) {
-      points = createPoint(x, that.highY).concat(createPoint(x, that.lowY)).concat(createPoint(x, that.closeY)).concat(createPoint(x - width / 2, that.closeY)).concat(createPoint(x + width / 2, that.closeY)).concat(createPoint(x, that.closeY));
+      points = createPoint(x, this.highY).concat(createPoint(x, this.lowY)).concat(createPoint(x, this.closeY)).concat(createPoint(x - width / 2, this.closeY)).concat(createPoint(x + width / 2, this.closeY)).concat(createPoint(x, this.closeY));
     } else {
-      points = createPoint(x, that.highY).concat(createPoint(x, max)).concat(createPoint(x + width / 2, max)).concat(createPoint(x + width / 2, min)).concat(createPoint(x, min)).concat(createPoint(x, that.lowY)).concat(createPoint(x, min)).concat(createPoint(x - width / 2, min)).concat(createPoint(x - width / 2, max)).concat(createPoint(x, max));
+      points = createPoint(x, this.highY).concat(createPoint(x, max)).concat(createPoint(x + width / 2, max)).concat(createPoint(x + width / 2, min)).concat(createPoint(x, min)).concat(createPoint(x, this.lowY)).concat(createPoint(x, min)).concat(createPoint(x - width / 2, min)).concat(createPoint(x - width / 2, max)).concat(createPoint(x, max));
     }
     return points;
   },
   _getCrockPoints(y) {
-    const that = this;
     const {
       x
-    } = that;
-    const createPoint = that._options.rotated ? function (x, y) {
-      return [y, x];
-    } : function (x, y) {
-      return [x, y];
+    } = this;
+    const createPoint = this._options.rotated ? function (pointX, pointY) {
+      return [pointY, pointX];
+    } : function (pointX, pointY) {
+      return [pointX, pointY];
     };
-    return createPoint(x, that.highY).concat(createPoint(x, that.lowY)).concat(createPoint(x, y)).concat(createPoint(x - that.width / 2, y)).concat(createPoint(x + that.width / 2, y)).concat(createPoint(x, y));
+    return createPoint(x, this.highY).concat(createPoint(x, this.lowY)).concat(createPoint(x, y)).concat(createPoint(x - this.width / 2, y)).concat(createPoint(x + this.width / 2, y)).concat(createPoint(x, y));
   },
   _getPoints() {
-    const that = this;
     let points;
-    const closeCoord = that.closeY;
-    const openCoord = that.openY;
+    const closeCoord = this.closeY;
+    const openCoord = this.openY;
     if (closeCoord !== null && openCoord !== null) {
-      points = that._getContinuousPoints(openCoord, closeCoord);
+      points = this._getContinuousPoints(openCoord, closeCoord);
     } else if (openCoord === closeCoord) {
-      points = [that.x, that.highY, that.x, that.lowY];
+      points = [this.x, this.highY, this.x, this.lowY];
     } else {
-      points = that._getCrockPoints(openCoord !== null ? openCoord : closeCoord);
+      points = this._getCrockPoints(openCoord !== null ? openCoord : closeCoord);
     }
     return points;
   },
   getColor() {
-    var _that$series$getRende, _that$series;
-    const that = this;
-    const element = (_that$series$getRende = (_that$series = that.series).getRenderer) === null || _that$series$getRende === void 0 || (_that$series$getRende = _that$series$getRende.call(_that$series)) === null || _that$series$getRende === void 0 || (_that$series$getRende = _that$series$getRende.root) === null || _that$series$getRende === void 0 ? void 0 : _that$series$getRende.element;
-    return that._isReduction ? (0, _css_variables.paintedColor)(that._options.reduction.color, element) : (0, _css_variables.paintedColor)(that._styles.normal.stroke, element) || that.series.getColor();
+    var _this$series$getRende, _this$series;
+    const element = (_this$series$getRende = (_this$series = this.series).getRenderer) === null || _this$series$getRende === void 0 || (_this$series$getRende = _this$series$getRende.call(_this$series)) === null || _this$series$getRende === void 0 || (_this$series$getRende = _this$series$getRende.root) === null || _this$series$getRende === void 0 ? void 0 : _this$series$getRende.element;
+    return this._isReduction ? (0, _css_variables.paintedColor)(this._options.reduction.color, element) : (0, _css_variables.paintedColor)(this._styles.normal.stroke, element) || this.series.getColor();
   },
   _drawMarkerInGroup(group, attributes, renderer) {
-    const that = this;
-    that.graphic = renderer.path(that._getPoints(), 'area').attr({
+    this.graphic = renderer.path(this._getPoints(), 'area').attr({
       'stroke-linecap': 'square'
     }).attr(attributes).data({
-      'chart-data-point': that
+      'chart-data-point': this
     }).sharp().append(group);
   },
   _fillStyle() {
-    const that = this;
     const {
       styles
-    } = that._options;
-    if (that._isReduction && that._isPositive) {
-      that._styles = styles.reductionPositive;
-    } else if (that._isReduction) {
-      that._styles = styles.reduction;
-    } else if (that._isPositive) {
-      that._styles = styles.positive;
+    } = this._options;
+    if (this._isReduction && this._isPositive) {
+      this._styles = styles.reductionPositive;
+    } else if (this._isReduction) {
+      this._styles = styles.reduction;
+    } else if (this._isPositive) {
+      this._styles = styles.positive;
     } else {
-      that._styles = styles;
+      this._styles = styles;
     }
   },
   _getMinTrackerWidth() {
@@ -307111,18 +308714,21 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
     let {
       width
     } = correctOptions;
-    width = width < minWidth ? minWidth : width > maxWidth ? maxWidth : width;
+    if (width < minWidth) {
+      width = minWidth;
+    } else if (width > maxWidth) {
+      width = maxWidth;
+    }
     this.width = width + width % 2;
     this.xCorrection = correctOptions.offset;
   },
   _getMarkerGroup(group) {
-    const that = this;
     let markerGroup;
-    if (that._isReduction && that._isPositive) {
+    if (this._isReduction && this._isPositive) {
       markerGroup = group.reductionPositiveMarkersGroup;
-    } else if (that._isReduction) {
+    } else if (this._isReduction) {
       markerGroup = group.reductionMarkersGroup;
-    } else if (that._isPositive) {
+    } else if (this._isPositive) {
       markerGroup = group.defaultPositiveMarkersGroup;
     } else {
       markerGroup = group.defaultMarkersGroup;
@@ -307133,14 +308739,13 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
     this._drawMarkerInGroup(this._getMarkerGroup(group), this._getStyle(), renderer);
   },
   _getSettingsForTracker() {
-    const that = this;
     let {
       highY,
       lowY
-    } = that;
+    } = this;
     const {
       rotated
-    } = that._options;
+    } = this._options;
     let x;
     let y;
     let width;
@@ -307151,13 +308756,13 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
     }
     if (rotated) {
       x = _min(lowY, highY);
-      y = that.x - that.width / 2;
+      y = this.x - this.width / 2;
       width = _abs(lowY - highY);
-      height = that.width;
+      height = this.width;
     } else {
-      x = that.x - that.width / 2;
+      x = this.x - this.width / 2;
       y = _min(lowY, highY);
-      width = that.width;
+      width = this.width;
       height = _abs(lowY - highY);
     }
     return {
@@ -307168,22 +308773,21 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
     };
   },
   _getGraphicBBox(location) {
-    const that = this;
     const {
       rotated
-    } = that._options;
+    } = this._options;
     const {
       x,
       width
-    } = that;
+    } = this;
     let {
       lowY,
       highY
-    } = that;
+    } = this;
     if (location) {
-      const valVisibleArea = that.series.getValueAxis().getVisibleArea();
-      highY = that._truncateCoord(highY, valVisibleArea);
-      lowY = that._truncateCoord(lowY, valVisibleArea);
+      const valVisibleArea = this.series.getValueAxis().getVisibleArea();
+      highY = this._truncateCoord(highY, valVisibleArea);
+      lowY = this._truncateCoord(lowY, valVisibleArea);
     }
     const bBox = {
       x: !rotated ? x - _round(width / 2) : lowY,
@@ -307204,19 +308808,18 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
     return bBox;
   },
   getTooltipParams(location) {
-    const that = this;
-    if (that.graphic) {
-      const minValue = _min(that.lowY, that.highY);
-      const maxValue = _max(that.lowY, that.highY);
-      const visibleArea = that._getVisibleArea();
+    if (this.graphic) {
+      const minValue = _min(this.lowY, this.highY);
+      const maxValue = _max(this.lowY, this.highY);
+      const visibleArea = this._getVisibleArea();
       const {
         rotated
-      } = that._options;
+      } = this._options;
       const minVisible = rotated ? visibleArea.minX : visibleArea.minY;
       const maxVisible = rotated ? visibleArea.maxX : visibleArea.maxY;
       const min = _max(minVisible, minValue);
       const max = _min(maxVisible, maxValue);
-      const centerCoord = that.getCenterCoord();
+      const centerCoord = this.getCenterCoord();
       if (location === 'edge') {
         centerCoord[rotated ? 'x' : 'y'] = rotated ? max : min;
       }
@@ -307227,25 +308830,24 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
   },
   getCenterCoord() {
     if (this.graphic) {
-      const that = this;
       let x;
       let y;
-      const minValue = _min(that.lowY, that.highY);
-      const maxValue = _max(that.lowY, that.highY);
-      const visibleArea = that._getVisibleArea();
+      const minValue = _min(this.lowY, this.highY);
+      const maxValue = _max(this.lowY, this.highY);
+      const visibleArea = this._getVisibleArea();
       const {
         rotated
-      } = that._options;
+      } = this._options;
       const minVisible = rotated ? visibleArea.minX : visibleArea.minY;
       const maxVisible = rotated ? visibleArea.maxX : visibleArea.maxY;
       const min = _max(minVisible, minValue);
       const max = _min(maxVisible, maxValue);
       const center = min + (max - min) / 2;
       if (rotated) {
-        y = that.x;
+        y = this.x;
         x = center;
       } else {
-        x = that.x;
+        x = this.x;
         y = center;
       }
       return {
@@ -307264,7 +308866,9 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
   _translate() {
     const valTranslator = this._getValTranslator();
     const x = this._getArgTranslator().translate(this.argument);
-    this.vx = this.vy = this.x = x === null ? x : x + (this.xCorrection || 0);
+    this.x = x === null ? x : x + (this.xCorrection || 0);
+    this.vx = this.x;
+    this.vy = this.x;
     this.openY = this.openValue !== null ? valTranslator.translate(this.openValue) : null;
     this.highY = valTranslator.translate(this.highValue);
     this.lowY = valTranslator.translate(this.lowValue);
@@ -307278,102 +308882,104 @@ var _default = exports["default"] = (0, _extend2.extend)({}, _bar_point.default,
     }
   },
   getCrosshairData(x, y) {
-    const that = this;
     const {
       rotated
-    } = that._options;
+    } = this._options;
     const origY = rotated ? x : y;
     let yValue;
     const {
       argument
-    } = that;
+    } = this;
     let coords;
     let coord = 'low';
-    if (_abs(that.lowY - origY) < _abs(Number(that.closeY) - origY)) {
-      yValue = that.lowY;
+    if (_abs(this.lowY - origY) < _abs(Number(this.closeY) - origY)) {
+      yValue = this.lowY;
     } else {
-      yValue = that.closeY;
+      yValue = this.closeY;
       coord = 'close';
     }
-    if (_abs(Number(yValue) - origY) >= _abs(Number(that.openY) - origY)) {
-      yValue = that.openY;
+    if (_abs(Number(yValue) - origY) >= _abs(Number(this.openY) - origY)) {
+      yValue = this.openY;
       coord = 'open';
     }
-    if (_abs(Number(yValue) - origY) >= _abs(that.highY - origY)) {
-      yValue = that.highY;
+    if (_abs(Number(yValue) - origY) >= _abs(this.highY - origY)) {
+      yValue = this.highY;
       coord = 'high';
     }
     if (rotated) {
       coords = {
-        y: that.vy,
+        y: this.vy,
         x: yValue,
-        xValue: that[`${coord}Value`],
+        xValue: this[`${coord}Value`],
         yValue: argument
       };
     } else {
       coords = {
-        x: that.vx,
+        x: this.vx,
         y: yValue,
         xValue: argument,
-        yValue: that[`${coord}Value`]
+        yValue: this[`${coord}Value`]
       };
     }
-    coords.axis = that.series.axis;
+    coords.axis = this.series.axis;
     return coords;
   },
   _updateData(data) {
-    const that = this;
-    const label = that._label;
+    const label = this._label;
     const reductionColor = this._options.reduction.color;
-    that.value = that.initialValue = data.reductionValue;
-    that.originalValue = data.value;
-    that.lowValue = that.originalLowValue = data.lowValue;
-    that.highValue = that.originalHighValue = data.highValue;
-    that.openValue = that.originalOpenValue = data.openValue;
-    that.closeValue = that.originalCloseValue = data.closeValue;
-    that._isPositive = data.openValue < data.closeValue;
-    that._isReduction = data.isReduction;
-    if (that._isReduction) {
+    this.initialValue = data.reductionValue;
+    this.value = this.initialValue;
+    this.originalValue = data.value;
+    this.originalLowValue = data.lowValue;
+    this.lowValue = this.originalLowValue;
+    this.originalHighValue = data.highValue;
+    this.highValue = this.originalHighValue;
+    this.originalOpenValue = data.openValue;
+    this.openValue = this.originalOpenValue;
+    this.originalCloseValue = data.closeValue;
+    this.closeValue = this.originalCloseValue;
+    this._isPositive = data.openValue < data.closeValue;
+    this._isReduction = data.isReduction;
+    if (this._isReduction) {
       label.setColor(reductionColor);
     }
   },
   _updateMarker(animationEnabled, style, group) {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     graphic.attr({
-      points: that._getPoints()
+      points: this._getPoints()
     }).smartAttr(style).sharp();
-    group && graphic.append(that._getMarkerGroup(group));
+    if (group) {
+      graphic.append(this._getMarkerGroup(group));
+    }
   },
   _getLabelFormatObject() {
-    const that = this;
     return {
-      openValue: that.openValue,
-      highValue: that.highValue,
-      lowValue: that.lowValue,
-      closeValue: that.closeValue,
-      reductionValue: that.initialValue,
-      argument: that.initialArgument,
-      value: that.initialValue,
-      seriesName: that.series.name,
-      originalOpenValue: that.originalOpenValue,
-      originalCloseValue: that.originalCloseValue,
-      originalLowValue: that.originalLowValue,
-      originalHighValue: that.originalHighValue,
-      originalArgument: that.originalArgument,
-      point: that
+      openValue: this.openValue,
+      highValue: this.highValue,
+      lowValue: this.lowValue,
+      closeValue: this.closeValue,
+      reductionValue: this.initialValue,
+      argument: this.initialArgument,
+      value: this.initialValue,
+      seriesName: this.series.name,
+      originalOpenValue: this.originalOpenValue,
+      originalCloseValue: this.originalCloseValue,
+      originalLowValue: this.originalLowValue,
+      originalHighValue: this.originalHighValue,
+      originalArgument: this.originalArgument,
+      point: this
     };
   },
   _getFormatObject(tooltip) {
-    const that = this;
-    const highValue = tooltip.formatValue(that.highValue);
-    const openValue = tooltip.formatValue(that.openValue);
-    const closeValue = tooltip.formatValue(that.closeValue);
-    const lowValue = tooltip.formatValue(that.lowValue);
+    const highValue = tooltip.formatValue(this.highValue);
+    const openValue = tooltip.formatValue(this.openValue);
+    const closeValue = tooltip.formatValue(this.closeValue);
+    const lowValue = tooltip.formatValue(this.lowValue);
     const symbolMethods = _symbol_point.default;
-    const formatObject = symbolMethods._getFormatObject.call(that, tooltip);
+    const formatObject = symbolMethods._getFormatObject.call(this, tooltip);
     return (0, _extend2.extend)({}, formatObject, {
       valueText: `h: ${highValue}${openValue !== '' ? ` o: ${openValue}` : ''}${closeValue !== '' ? ` c: ${closeValue}` : ''} l: ${lowValue}`,
       highValueText: highValue,
@@ -307410,10 +309016,6 @@ var _display_format_parser = __webpack_require__(77198);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const _format = _format_helper.default.format;
@@ -307582,7 +309184,9 @@ function selectStrategy(figure) {
   return figure.angle !== undefined && piePointStrategy || figure.r !== undefined && symbolPointStrategy || barPointStrategy;
 }
 function disposeItem(obj, field) {
-  obj[field] && obj[field].dispose();
+  if (obj[field]) {
+    obj[field].dispose();
+  }
   obj[field] = null;
 }
 function checkBackground(background) {
@@ -307621,7 +309225,10 @@ function formatText(data, options) {
   if (data.reductionValue !== undefined) {
     data.reductionValueText = _format(data.reductionValue, format);
   }
-  return options.customizeText ? options.customizeText.call(data, data) : options.displayFormat ? (0, _display_format_parser.processDisplayFormat)(options.displayFormat, data) : data.valueText;
+  if (options.customizeText) {
+    return options.customizeText.call(data, data);
+  }
+  return options.displayFormat ? (0, _display_format_parser.processDisplayFormat)(options.displayFormat, data) : data.valueText;
 }
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let Label = exports.Label = class Label {
@@ -307654,16 +309261,25 @@ let Label = exports.Label = class Label {
   }
   dispose() {
     disposeItem(this, '_group');
-    this._data = this._options = this._textContent = this._visible = this._insideGroup = null;
-    this._text = this._background = this._connector = this._figure = null;
+    this._data = null;
+    this._options = null;
+    this._textContent = null;
+    this._visible = null;
+    this._insideGroup = null;
+    this._text = null;
+    this._background = null;
+    this._connector = null;
+    this._figure = null;
   }
   // The following method is required because we support partial visibility for labels
   // entire labels group can be hidden and any particular label can be visible at the same time
   // in order to do that label must have visibility:"visible" attribute
   _setVisibility(value, state) {
-    this._group && this._group.attr({
-      visibility: value
-    });
+    if (this._group) {
+      this._group.attr({
+        visibility: value
+      });
+    }
     this._visible = state;
   }
   isVisible() {
@@ -307681,14 +309297,17 @@ let Label = exports.Label = class Label {
     if (this._point.hasValue()) {
       this._holdVisibility = !!holdVisible;
       this._show();
-      correctPosition && this._point.correctLabelPosition(this);
+      if (correctPosition) {
+        this._point.correctLabelPosition(this);
+      }
     }
   }
   _show() {
     const renderer = this._renderer;
     const container = this._container;
     const options = this._options || {};
-    const text = this._textContent = formatText(this._data, options) || null;
+    const text = formatText(this._data, options) || null;
+    this._textContent = text;
     if (text) {
       if (!this._group) {
         this._group = renderer.g().append(container);
@@ -307701,9 +309320,11 @@ let Label = exports.Label = class Label {
         this._background.attr(options.background);
         // The following is because "this._options" is shared between all labels and so cannot be
         // modified
-        this._color && this._background.attr({
-          fill: this._color
-        });
+        if (this._color) {
+          this._background.attr({
+            fill: this._color
+          });
+        }
       } else {
         disposeItem(this, '_background');
       }
@@ -307712,9 +309333,11 @@ let Label = exports.Label = class Label {
         this._connector.attr(options.connector);
         // The following is because "this._options" is shared between all labels and so cannot be
         // modified
-        this._color && this._connector.attr({
-          stroke: this._color
-        });
+        if (this._color) {
+          this._connector.attr({
+            stroke: this._color
+          });
+        }
       } else {
         disposeItem(this, '_connector');
       }
@@ -307736,7 +309359,9 @@ let Label = exports.Label = class Label {
   draw(isVisible) {
     if (this._getLabelVisibility(isVisible)) {
       this._show();
-      this._point && this._point.correctLabelPosition(this);
+      if (this._point) {
+        this._point.correctLabelPosition(this);
+      }
     } else {
       this._drawn = false;
       this._hide();
@@ -307755,8 +309380,8 @@ let Label = exports.Label = class Label {
     const rotationAngle = this._options.rotationAngle || 0;
     this._insideGroup.rotate(rotationAngle, bBox.x + bBox.width / 2, bBox.y + bBox.height / 2);
     // Angle is transformed from svg to right-handed cartesian space
-    bBox = (0, _utils.rotateBBox)(bBox, [bBox.x + bBox.width / 2, bBox.y + bBox.height / 2], -rotationAngle);
-    this._bBox = bBox;
+    const backgroundBBox = (0, _utils.rotateBBox)(bBox, [bBox.x + bBox.width / 2, bBox.y + bBox.height / 2], -rotationAngle);
+    this._bBox = backgroundBBox;
   }
   getFigureCenter() {
     const figure = this._figure;
@@ -307798,22 +309423,28 @@ let Label = exports.Label = class Label {
         rowCountChanged = true;
         this._rowCount = rowCount;
       }
-      result.textIsEmpty && disposeItem(this, '_background');
+      if (result.textIsEmpty) {
+        disposeItem(this, '_background');
+      }
     }
     this._updateBackground(this._text.getBBox());
     return rowCountChanged;
   }
   resetEllipsis() {
-    this._text && this._text.restoreText();
+    if (this._text) {
+      this._text.restoreText();
+    }
     this._updateBackground(this._text.getBBox());
   }
   setTrackerData(point) {
     this._text.data({
       'chart-data-point': point
     });
-    this._background && this._background.data({
-      'chart-data-point': point
-    });
+    if (this._background) {
+      this._background.data({
+        'chart-data-point': point
+      });
+    }
   }
   hideInsideLabel(coords) {
     return this._point.hideInsideLabel(this, coords);
@@ -307880,13 +309511,8 @@ var _consts = _interopRequireDefault(__webpack_require__(44235));
 var _utils = __webpack_require__(98013);
 var _symbol_point = _interopRequireDefault(__webpack_require__(8731));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const _extend = _extend2.extend;
 const _round = Math.round;
@@ -307897,33 +309523,32 @@ const _abs = Math.abs;
 const RADIAL_LABEL_INDENT = _consts.default.radialLabelIndent;
 var _default = exports["default"] = _extend({}, _symbol_point.default, {
   _updateData(data, argumentChanged) {
-    const that = this;
     _symbol_point.default._updateData.call(this, data);
-    if (argumentChanged || !(0, _type.isDefined)(that._visible)) {
-      that._visible = true;
+    if (argumentChanged || !(0, _type.isDefined)(this._visible)) {
+      this._visible = true;
     }
-    that.minValue = that.initialMinValue = that.originalMinValue = (0, _type.isDefined)(data.minValue) ? data.minValue : 0;
+    this.originalMinValue = (0, _type.isDefined)(data.minValue) ? data.minValue : 0;
+    this.minValue = this.originalMinValue;
+    this.initialMinValue = this.originalMinValue;
   },
   animate(complete, duration, delay) {
-    const that = this;
-    that.graphic.animate({
-      x: that.centerX,
-      y: that.centerY,
-      outerRadius: that.radiusOuter,
-      innerRadius: that.radiusInner,
-      startAngle: that.toAngle,
-      endAngle: that.fromAngle
+    this.graphic.animate({
+      x: this.centerX,
+      y: this.centerY,
+      outerRadius: this.radiusOuter,
+      innerRadius: this.radiusInner,
+      startAngle: this.toAngle,
+      endAngle: this.fromAngle
     }, {
       delay,
       partitionDuration: duration
     }, complete);
   },
   correctPosition(correction) {
-    const that = this;
-    that.correctRadius(correction);
-    that.correctLabelRadius(correction.radiusOuter + RADIAL_LABEL_INDENT);
-    that.centerX = correction.centerX;
-    that.centerY = correction.centerY;
+    this.correctRadius(correction);
+    this.correctLabelRadius(correction.radiusOuter + RADIAL_LABEL_INDENT);
+    this.centerX = correction.centerX;
+    this.centerY = correction.centerY;
   },
   correctRadius(correction) {
     this.radiusInner = correction.radiusInner;
@@ -307933,24 +309558,22 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     this.radiusLabels = radiusLabels;
   },
   correctValue(correction, percent, base) {
-    const that = this;
-    that.value = (base || that.normalInitialValue) + correction;
-    that.minValue = correction;
-    that.percent = percent;
-    that._label.setDataField('percent', percent);
+    this.value = (base || this.normalInitialValue) + correction;
+    this.minValue = correction;
+    this.percent = percent;
+    this._label.setDataField('percent', percent);
   },
   _updateLabelData() {
     this._label.setData(this._getLabelFormatObject());
   },
   _getShiftLabelCoords() {
-    const that = this;
-    const bBox = that._label.getBoundingRect();
-    const coord = that._getLabelCoords(that._label);
-    const visibleArea = that._getVisibleArea();
-    if (that._isLabelDrawingWithoutPoints) {
-      return that._checkLabelPosition(coord, bBox, visibleArea);
+    const bBox = this._label.getBoundingRect();
+    const coord = this._getLabelCoords(this._label);
+    const visibleArea = this._getVisibleArea();
+    if (this._isLabelDrawingWithoutPoints) {
+      return this._checkLabelPosition(coord, bBox, visibleArea);
     }
-    return that._getLabelExtraCoord(coord, that._checkVerticalLabelPosition(coord, bBox, visibleArea), bBox);
+    return this._getLabelExtraCoord(coord, this._checkVerticalLabelPosition(coord, bBox, visibleArea), bBox);
   },
   _getLabelPosition(options) {
     return options.position;
@@ -307965,53 +309588,50 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
       width: 0,
       height: 0
     };
-    const that = this;
-    const angleFunctions = (0, _utils.getCosAndSin)(that.middleAngle);
+    const angleFunctions = (0, _utils.getCosAndSin)(this.middleAngle);
     const {
       radiusInner,
       radiusOuter
-    } = that;
+    } = this;
     const columnsPosition = position === 'columns';
     let rad;
     let x;
     if (position === 'inside') {
       rad = radiusInner + (radiusOuter - radiusInner) / 2 + radialOffset;
-      x = that.centerX + rad * angleFunctions.cos - bBox.width / 2;
+      x = this.centerX + rad * angleFunctions.cos - bBox.width / 2;
     } else {
       rad = elementRadius + radialOffset;
       if (angleFunctions.cos > 0.1 || columnsPosition && angleFunctions.cos >= 0) {
-        x = that.centerX + rad * angleFunctions.cos;
+        x = this.centerX + rad * angleFunctions.cos;
       } else if (angleFunctions.cos < -0.1 || columnsPosition && angleFunctions.cos < 0) {
-        x = that.centerX + rad * angleFunctions.cos - bBox.width;
+        x = this.centerX + rad * angleFunctions.cos - bBox.width;
       } else {
-        x = that.centerX + rad * angleFunctions.cos - bBox.width / 2;
+        x = this.centerX + rad * angleFunctions.cos - bBox.width / 2;
       }
     }
     return {
       x,
-      y: _round(that.centerY - rad * angleFunctions.sin - bBox.height / 2)
+      y: _round(this.centerY - rad * angleFunctions.sin - bBox.height / 2)
     };
   },
   _getLabelCoords(label) {
-    const that = this;
     const bBox = label.getBoundingRect();
     const options = label.getLayoutOptions();
-    const position = that._getLabelPosition(options);
-    return that._getElementCoords(position, that.radiusLabels, options.radialOffset, bBox);
+    const position = this._getLabelPosition(options);
+    return this._getElementCoords(position, this.radiusLabels, options.radialOffset, bBox);
   },
   _correctLabelCoord(coord, moveLabelsFromCenter) {
-    const that = this;
-    const label = that._label;
+    const label = this._label;
     const bBox = label.getBoundingRect();
     const labelWidth = bBox.width;
     const options = label.getLayoutOptions();
-    const visibleArea = that._getVisibleArea();
+    const visibleArea = this._getVisibleArea();
     const rightBorderX = visibleArea.maxX - labelWidth;
     const leftBorderX = visibleArea.minX;
-    const angleOfPoint = (0, _utils.normalizeAngle)(that.middleAngle);
+    const angleOfPoint = (0, _utils.normalizeAngle)(this.middleAngle);
     const {
       centerX
-    } = that;
+    } = this;
     const {
       connectorOffset
     } = options;
@@ -308045,11 +309665,10 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     this._isLabelDrawingWithoutPoints = false;
   },
   updateLabelCoord(moveLabelsFromCenter) {
-    const that = this;
-    const bBox = that._label.getBoundingRect();
-    let coord = that._correctLabelCoord(bBox, moveLabelsFromCenter);
-    coord = that._checkHorizontalLabelPosition(coord, bBox, that._getVisibleArea());
-    that._label.shift(_round(coord.x), _round(bBox.y));
+    const bBox = this._label.getBoundingRect();
+    let coord = this._correctLabelCoord(bBox, moveLabelsFromCenter);
+    coord = this._checkHorizontalLabelPosition(coord, bBox, this._getVisibleArea());
+    this._label.shift(_round(coord.x), _round(bBox.y));
   },
   _checkVerticalLabelPosition(coord, box, visibleArea) {
     const {
@@ -308097,10 +309716,9 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     };
   },
   applyWordWrap(moveLabelsFromCenter) {
-    const that = this;
-    const label = that._label;
+    const label = this._label;
     const box = label.getBoundingRect();
-    const visibleArea = that._getVisibleArea();
+    const visibleArea = this._getVisibleArea();
     const {
       position
     } = label.getLayoutOptions();
@@ -308108,13 +309726,13 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
       width
     } = box;
     let rowCountChanged = false;
-    if (position === 'columns' && that.series.index > 0) {
-      width = visibleArea.maxX - that.centerX - that.radiusLabels;
+    if (position === 'columns' && this.series.index > 0) {
+      width = visibleArea.maxX - this.centerX - this.radiusLabels;
     } else if (position === 'inside') {
       if (width > visibleArea.maxX - visibleArea.minX) {
         width = visibleArea.maxX - visibleArea.minX;
       }
-    } else if (moveLabelsFromCenter && box.x < that.centerX && box.width + box.x > that.centerX) {
+    } else if (moveLabelsFromCenter && box.x < this.centerX && box.width + box.x > this.centerX) {
       width = Math.floor((visibleArea.maxX - visibleArea.minX) / 2);
     } else if (box.x + width > visibleArea.maxX) {
       width = visibleArea.maxX - box.x;
@@ -308130,87 +309748,89 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     this._label.setTrackerData(this);
   },
   _checkLabelPosition(coord, bBox, visibleArea) {
-    coord = this._checkHorizontalLabelPosition(coord, bBox, visibleArea);
-    return this._checkVerticalLabelPosition(coord, bBox, visibleArea);
+    const labelCoord = this._checkHorizontalLabelPosition(coord, bBox, visibleArea);
+    return this._checkVerticalLabelPosition(labelCoord, bBox, visibleArea);
   },
   _getLabelConnector() {
-    const that = this;
-    const rad = that.radiusOuter;
-    const seriesStyle = that._options.styles.normal;
+    const rad = this.radiusOuter;
+    const seriesStyle = this._options.styles.normal;
     const strokeWidthBy2 = seriesStyle['stroke-width'] / 2;
-    const borderWidth = that.series.getOptions().containerBackgroundColor === seriesStyle.stroke ? _round(strokeWidthBy2) : _round(-strokeWidthBy2);
-    const angleFunctions = (0, _utils.getCosAndSin)(_round(that.middleAngle));
+    const borderWidth = this.series.getOptions().containerBackgroundColor === seriesStyle.stroke ? _round(strokeWidthBy2) : _round(-strokeWidthBy2);
+    const angleFunctions = (0, _utils.getCosAndSin)(_round(this.middleAngle));
     return {
-      x: _round(that.centerX + (rad - borderWidth) * angleFunctions.cos),
-      y: _round(that.centerY - (rad - borderWidth) * angleFunctions.sin),
-      angle: that.middleAngle
+      x: _round(this.centerX + (rad - borderWidth) * angleFunctions.cos),
+      y: _round(this.centerY - (rad - borderWidth) * angleFunctions.sin),
+      angle: this.middleAngle
     };
   },
   _drawMarker(renderer, group, animationEnabled, firstDrawing) {
-    const that = this;
     let {
       radiusOuter,
       radiusInner,
       fromAngle,
       toAngle
-    } = that;
+    } = this;
     if (animationEnabled) {
-      radiusInner = radiusOuter = 0;
+      radiusInner = 0;
+      radiusOuter = 0;
       if (!firstDrawing) {
-        fromAngle = toAngle = that.shiftedAngle;
+        fromAngle = this.shiftedAngle;
+        toAngle = fromAngle;
       }
     }
-    that.graphic = renderer.arc(that.centerX, that.centerY, radiusInner, radiusOuter, toAngle, fromAngle).attr({
+    this.graphic = renderer.arc(this.centerX, this.centerY, radiusInner, radiusOuter, toAngle, fromAngle).attr({
       'stroke-linejoin': 'round'
-    }).smartAttr(that._getStyle()).data({
-      'chart-data-point': that
+    }).smartAttr(this._getStyle()).data({
+      'chart-data-point': this
     }).sharp().append(group);
   },
   getTooltipParams() {
-    const that = this;
-    const angleFunctions = (0, _utils.getCosAndSin)(that.middleAngle);
+    const angleFunctions = (0, _utils.getCosAndSin)(this.middleAngle);
     const {
       radiusInner,
       radiusOuter
-    } = that;
+    } = this;
     return {
-      x: that.centerX + (radiusInner + (radiusOuter - radiusInner) / 2) * angleFunctions.cos,
-      y: that.centerY - (radiusInner + (radiusOuter - radiusInner) / 2) * angleFunctions.sin,
+      x: this.centerX + (radiusInner + (radiusOuter - radiusInner) / 2) * angleFunctions.cos,
+      y: this.centerY - (radiusInner + (radiusOuter - radiusInner) / 2) * angleFunctions.sin,
       offset: 0
     };
   },
   _translate() {
-    const that = this;
-    const angle = that.shiftedAngle || 0;
+    const angle = this.shiftedAngle || 0;
     const {
       value,
       minValue
-    } = that;
-    const translator = that._getValTranslator();
-    that.fromAngle = translator.translate(minValue) + angle;
-    that.toAngle = translator.translate(value) + angle;
-    that.middleAngle = translator.translate((value - minValue) / 2 + minValue) + angle;
-    if (!that.isVisible()) {
-      that.middleAngle = that.toAngle = that.fromAngle = that.fromAngle || angle;
+    } = this;
+    const translator = this._getValTranslator();
+    this.fromAngle = translator.translate(minValue) + angle;
+    this.toAngle = translator.translate(value) + angle;
+    this.middleAngle = translator.translate((value - minValue) / 2 + minValue) + angle;
+    if (!this.isVisible()) {
+      this.fromAngle = this.fromAngle || angle;
+      this.middleAngle = this.fromAngle;
+      this.toAngle = this.fromAngle;
     }
   },
   getMarkerVisibility() {
     return true;
   },
   _updateMarker(animationEnabled, style, _, callback) {
-    const that = this;
+    let markerStyle = style;
     if (!animationEnabled) {
-      style = _extend({
-        x: that.centerX,
-        y: that.centerY,
-        outerRadius: that.radiusOuter,
-        innerRadius: that.radiusInner,
-        startAngle: that.toAngle,
-        endAngle: that.fromAngle
-      }, style);
+      markerStyle = _extend({
+        x: this.centerX,
+        y: this.centerY,
+        outerRadius: this.radiusOuter,
+        innerRadius: this.radiusInner,
+        startAngle: this.toAngle,
+        endAngle: this.fromAngle
+      }, markerStyle);
     }
-    that.graphic.smartAttr(style).sharp();
-    callback && callback();
+    this.graphic.smartAttr(markerStyle).sharp();
+    if (callback) {
+      callback();
+    }
   },
   getLegendStyles() {
     return this._styles.legendStyles;
@@ -308219,18 +309839,16 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return true;
   },
   hide() {
-    const that = this;
-    if (that._visible) {
-      that._visible = false;
-      that.hideTooltip();
-      that._options.visibilityChanged();
+    if (this._visible) {
+      this._visible = false;
+      this.hideTooltip();
+      this._options.visibilityChanged();
     }
   },
   show() {
-    const that = this;
-    if (!that._visible) {
-      that._visible = true;
-      that._options.visibilityChanged();
+    if (!this._visible) {
+      this._visible = true;
+      this._options.visibilityChanged();
     }
   },
   setInvisibility() {
@@ -308253,21 +309871,20 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return (0, _css_variables.paintedColor)(this._styles.normal.fill, (_this$series$getRende = (_this$series = this.series).getRenderer) === null || _this$series$getRende === void 0 || (_this$series$getRende = _this$series$getRende.call(_this$series)) === null || _this$series$getRende === void 0 || (_this$series$getRende = _this$series$getRende.root) === null || _this$series$getRende === void 0 ? void 0 : _this$series$getRende.element);
   },
   coordsIn(x, y) {
-    const that = this;
-    const lx = x - that.centerX;
-    const ly = y - that.centerY;
+    const lx = x - this.centerX;
+    const ly = y - this.centerY;
     const r = _sqrt(lx * lx + ly * ly);
-    const fromAngle = that.fromAngle % 360;
-    const toAngle = that.toAngle % 360;
+    const fromAngle = this.fromAngle % 360;
+    const toAngle = this.toAngle % 360;
     let angle;
-    if (r < that.radiusInner || r > that.radiusOuter || r === 0) {
+    if (r < this.radiusInner || r > this.radiusOuter || r === 0) {
       return false;
     }
     angle = _acos(lx / r) * DEG * (ly > 0 ? -1 : 1);
     if (angle < 0) {
       angle += 360;
     }
-    if (fromAngle === toAngle && _abs(that.toAngle - that.fromAngle) > 1E-4) {
+    if (fromAngle === toAngle && _abs(this.toAngle - this.fromAngle) > 1E-4) {
       return true;
     }
     return fromAngle >= toAngle ? angle <= fromAngle && angle >= toAngle : !(angle >= fromAngle && angle <= toAngle);
@@ -308293,11 +309910,7 @@ var _bar_point = _interopRequireDefault(__webpack_require__(9820));
 var _pie_point = _interopRequireDefault(__webpack_require__(24431));
 var _symbol_point = _interopRequireDefault(__webpack_require__(8731));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const _extend = _extend2.extend;
 const _math = Math;
@@ -308347,41 +309960,46 @@ const polarSymbolPoint = exports.polarSymbolPoint = _extend({}, _symbol_point.de
     });
   },
   _translate() {
-    const that = this;
-    const center = that.series.getValueAxis().getCenter();
-    const coord = that._getCoords(that.argument, that.value);
-    const translator = that._getValTranslator();
+    const center = this.series.getValueAxis().getCenter();
+    const coord = this._getCoords(this.argument, this.value);
+    const translator = this._getValTranslator();
     const maxRadius = translator.isInverted() ? translator.translate(CANVAS_POSITION_START) : translator.translate(CANVAS_POSITION_END);
     const normalizedRadius = (0, _type.isDefined)(coord.radius) && coord.radius >= 0 ? coord.radius : null;
-    that.vx = (0, _utils.normalizeAngle)(coord.angle);
-    that.vy = that.radiusOuter = normalizedRadius;
-    that.radiusLabels = Number(normalizedRadius) + RADIAL_LABEL_INDENT;
-    that.radius = normalizedRadius;
-    that.middleAngle = -coord.angle;
-    that.angle = -coord.angle;
-    that.x = coord.x;
-    that.y = coord.y;
-    that.defaultX = that.centerX = center.x;
-    that.defaultY = that.centerY = center.y;
-    that._translateErrorBars();
-    that.inVisibleArea = that._checkRadiusForVisibleArea(normalizedRadius, maxRadius);
+    this.vx = (0, _utils.normalizeAngle)(coord.angle);
+    this.vy = normalizedRadius;
+    this.radiusOuter = normalizedRadius;
+    this.radiusLabels = Number(normalizedRadius) + RADIAL_LABEL_INDENT;
+    this.radius = normalizedRadius;
+    this.middleAngle = -coord.angle;
+    this.angle = -coord.angle;
+    this.x = coord.x;
+    this.y = coord.y;
+    this.centerX = center.x;
+    this.defaultX = this.centerX;
+    this.centerY = center.y;
+    this.defaultY = this.centerY;
+    this._translateErrorBars();
+    this.inVisibleArea = this._checkRadiusForVisibleArea(normalizedRadius, maxRadius);
   },
   _checkRadiusForVisibleArea(radius, maxRadius) {
     return (0, _type.isDefined)(radius) && radius <= maxRadius;
   },
   _translateErrorBars() {
-    const that = this;
     const {
       errorBars
-    } = that._options;
-    const translator = that._getValTranslator();
+    } = this._options;
+    const translator = this._getValTranslator();
     if (!errorBars) {
       return;
     }
-    (0, _type.isDefined)(that.lowError) && (that._lowErrorCoord = that.centerY - translator.translate(that.lowError));
-    (0, _type.isDefined)(that.highError) && (that._highErrorCoord = that.centerY - translator.translate(that.highError));
-    that._errorBarPos = that.centerX;
-    that._baseErrorBarPos = errorBars.type === 'stdDeviation' ? that._lowErrorCoord + (that._highErrorCoord - that._lowErrorCoord) / 2 : that.centerY - Number(that.radius);
+    if ((0, _type.isDefined)(this.lowError)) {
+      this._lowErrorCoord = this.centerY - translator.translate(this.lowError);
+    }
+    if ((0, _type.isDefined)(this.highError)) {
+      this._highErrorCoord = this.centerY - translator.translate(this.highError);
+    }
+    this._errorBarPos = this.centerX;
+    this._baseErrorBarPos = errorBars.type === 'stdDeviation' ? this._lowErrorCoord + (this._highErrorCoord - this._lowErrorCoord) / 2 : this.centerY - Number(this.radius);
   },
   _getTranslates(animationEnabled) {
     return animationEnabled ? this.getDefaultCoords() : {
@@ -308403,13 +310021,13 @@ const polarSymbolPoint = exports.polarSymbolPoint = _extend({}, _symbol_point.de
     return coord;
   },
   _checkLabelPosition(label, coord) {
-    const that = this;
-    const visibleArea = that._getVisibleArea();
-    const graphicBBox = that._getGraphicBBox();
-    if (that._isPointInVisibleArea(visibleArea, graphicBBox)) {
-      coord = that._moveLabelOnCanvas(coord, visibleArea, label.getBoundingRect());
+    let labelCoord = coord;
+    const visibleArea = this._getVisibleArea();
+    const graphicBBox = this._getGraphicBBox();
+    if (this._isPointInVisibleArea(visibleArea, graphicBBox)) {
+      labelCoord = this._moveLabelOnCanvas(labelCoord, visibleArea, label.getBoundingRect());
     }
-    return coord;
+    return labelCoord;
   },
   _getErrorBarSettings() {
     const settings = _symbol_point.default._getErrorBarSettings.call(this);
@@ -308436,23 +310054,26 @@ const polarBarPoint = exports.polarBarPoint = _extend({}, _bar_point.default, {
   _getLabelPosition: _pie_point.default._getLabelPosition,
   _getCoords: polarSymbolPoint._getCoords,
   _translate() {
-    const that = this;
-    const translator = that._getValTranslator();
+    const translator = this._getValTranslator();
     const businessRange = translator.getBusinessRange();
     const maxRadius = translator.isInverted() ? translator.translate(CANVAS_POSITION_START) : translator.translate(CANVAS_POSITION_END);
-    that.radiusInner = translator.translate(that.minValue);
-    polarSymbolPoint._translate.call(that);
-    if (that.radiusInner === null) {
-      that.radiusInner = that.radius = maxRadius;
-    } else if (that.radius === null) {
-      that.radius = that.value >= businessRange.minVisible ? maxRadius : 0;
-    } else if (that.radius > maxRadius) {
-      that.radius = maxRadius;
+    this.radiusInner = translator.translate(this.minValue);
+    polarSymbolPoint._translate.call(this);
+    if (this.radiusInner === null) {
+      this.radiusInner = maxRadius;
+      this.radius = maxRadius;
+    } else if (this.radius === null) {
+      this.radius = this.value >= businessRange.minVisible ? maxRadius : 0;
+    } else if (this.radius > maxRadius) {
+      this.radius = maxRadius;
     }
-    that.radiusOuter = that.radiusLabels = _max(that.radiusInner, that.radius);
-    that.radiusLabels += RADIAL_LABEL_INDENT;
-    that.radiusInner = that.defaultRadius = _math.min(that.radiusInner, that.radius);
-    that.middleAngle = that.angle = -(0, _utils.normalizeAngle)(that.middleAngleCorrection - that.angle);
+    this.radiusLabels = _max(this.radiusInner, this.radius);
+    this.radiusOuter = this.radiusLabels;
+    this.radiusLabels += RADIAL_LABEL_INDENT;
+    this.defaultRadius = _math.min(this.radiusInner, this.radius);
+    this.radiusInner = this.defaultRadius;
+    this.angle = -(0, _utils.normalizeAngle)(this.middleAngleCorrection - this.angle);
+    this.middleAngle = this.angle;
   },
   _checkRadiusForVisibleArea(radius) {
     return (0, _type.isDefined)(radius) || this._getValTranslator().translate(this.minValue) > 0;
@@ -308472,14 +310093,13 @@ const polarBarPoint = exports.polarBarPoint = _extend({}, _bar_point.default, {
     };
   },
   _drawMarker(renderer, group, animationEnabled) {
-    const that = this;
-    const styles = that._getStyle();
-    const coords = that.getMarkerCoords();
+    const styles = this._getStyle();
+    const coords = this.getMarkerCoords();
     let {
       innerRadius,
       outerRadius
     } = coords;
-    const start = that._getCoords(that.argument, CANVAS_POSITION_DEFAULT);
+    const start = this._getCoords(this.argument, CANVAS_POSITION_DEFAULT);
     let {
       x,
       y
@@ -308490,20 +310110,20 @@ const polarBarPoint = exports.polarBarPoint = _extend({}, _bar_point.default, {
       x = start.x;
       y = start.y;
     }
-    that.graphic = renderer.arc(x, y, innerRadius, outerRadius, coords.startAngle, coords.endAngle).attr(styles).data({
-      'chart-data-point': that
+    this.graphic = renderer.arc(x, y, innerRadius, outerRadius, coords.startAngle, coords.endAngle).attr(styles).data({
+      'chart-data-point': this
     }).append(group);
   },
   _checkLabelPosition(label, coord) {
-    const that = this;
-    const visibleArea = that._getVisibleArea();
-    const angleFunctions = (0, _utils.getCosAndSin)(that.middleAngle);
-    const x = that.centerX + that.defaultRadius * angleFunctions.cos;
-    const y = that.centerY - that.defaultRadius * angleFunctions.sin;
+    let labelCoord = coord;
+    const visibleArea = this._getVisibleArea();
+    const angleFunctions = (0, _utils.getCosAndSin)(this.middleAngle);
+    const x = this.centerX + this.defaultRadius * angleFunctions.cos;
+    const y = this.centerY - this.defaultRadius * angleFunctions.sin;
     if (x > visibleArea.minX && x < visibleArea.maxX && y > visibleArea.minY && y < visibleArea.maxY) {
-      coord = that._moveLabelOnCanvas(coord, visibleArea, label.getBoundingRect());
+      labelCoord = this._moveLabelOnCanvas(labelCoord, visibleArea, label.getBoundingRect());
     }
-    return coord;
+    return labelCoord;
   },
   _addLabelAlignmentAndOffset(label, coord) {
     return coord;
@@ -308536,7 +310156,6 @@ var _extend2 = __webpack_require__(35306);
 var _bar_point = _interopRequireDefault(__webpack_require__(9820));
 var _range_symbol_point = _interopRequireDefault(__webpack_require__(921));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
@@ -308568,16 +310187,15 @@ var _default = exports["default"] = _extend({}, _bar_point.default, {
     this._bottomLabel.draw(false);
   },
   getTooltipParams(location) {
-    const that = this;
     const edgeLocation = location === 'edge';
     let x;
     let y;
-    if (that._options.rotated) {
-      x = edgeLocation ? that.x + that.width : that.x + that.width / 2;
-      y = that.y + that.height / 2;
+    if (this._options.rotated) {
+      x = edgeLocation ? this.x + this.width : this.x + this.width / 2;
+      y = this.y + this.height / 2;
     } else {
-      x = that.x + that.width / 2;
-      y = edgeLocation ? that.y : that.y + that.height / 2;
+      x = this.x + this.width / 2;
+      y = edgeLocation ? this.y : this.y + this.height / 2;
     }
     return {
       x,
@@ -308586,13 +310204,12 @@ var _default = exports["default"] = _extend({}, _bar_point.default, {
     };
   },
   _translate() {
-    const that = this;
     const barMethods = _bar_point.default;
-    barMethods._translate.call(that);
-    if (that._options.rotated) {
-      that.width = that.width || 1;
+    barMethods._translate.call(this);
+    if (this._options.rotated) {
+      this.width = this.width || 1;
     } else {
-      that.height = that.height || 1;
+      this.height = this.height || 1;
     }
   },
   hasCoords: _range_symbol_point.default.hasCoords,
@@ -308634,11 +310251,8 @@ var _label = __webpack_require__(95390);
 var _symbol_point = _interopRequireDefault(__webpack_require__(8731));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const _extend = _extend2.extend;
@@ -308651,13 +310265,12 @@ const DEFAULT_IMAGE_WIDTH = 20;
 const DEFAULT_IMAGE_HEIGHT = 20;
 var _default = exports["default"] = _extend({}, _symbol_point.default, {
   deleteLabel() {
-    const that = this;
-    that._topLabel.dispose();
+    this._topLabel.dispose();
     // @ts-expect-error deleteLabel() drops the labels until _updateLabelOptions() creates new ones
-    that._topLabel = null;
-    that._bottomLabel.dispose();
+    this._topLabel = null;
+    this._bottomLabel.dispose();
     // @ts-expect-error deleteLabel() drops the labels until _updateLabelOptions() creates new ones
-    that._bottomLabel = null;
+    this._bottomLabel = null;
   },
   hideMarker(type) {
     const {
@@ -308677,10 +310290,9 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     this.hideMarker('bottom');
   },
   clearVisibility() {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     const topMarker = graphic && graphic.topMarker;
     const bottomMarker = graphic && graphic.bottomMarker;
     if (topMarker && topMarker.attr('visibility')) {
@@ -308695,15 +310307,18 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     }
   },
   clearMarker() {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     const topMarker = graphic && graphic.topMarker;
     const bottomMarker = graphic && graphic.bottomMarker;
-    const emptySettings = that._emptySettings;
-    topMarker && topMarker.attr(emptySettings);
-    bottomMarker && bottomMarker.attr(emptySettings);
+    const emptySettings = this._emptySettings;
+    if (topMarker) {
+      topMarker.attr(emptySettings);
+    }
+    if (bottomMarker) {
+      bottomMarker.attr(emptySettings);
+    }
   },
   _getLabelPosition(markerType) {
     let position;
@@ -308716,15 +310331,14 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return position;
   },
   _getLabelMinFormatObject() {
-    const that = this;
     return {
       index: 0,
-      argument: that.initialArgument,
-      value: that.initialMinValue,
-      seriesName: that.series.name,
-      originalValue: that.originalMinValue,
-      originalArgument: that.originalArgument,
-      point: that
+      argument: this.initialArgument,
+      value: this.initialMinValue,
+      seriesName: this.series.name,
+      originalValue: this.originalMinValue,
+      originalArgument: this.originalArgument,
+      point: this
     };
   },
   _updateLabelData() {
@@ -308734,11 +310348,12 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     this._bottomLabel.setData(this._getLabelMinFormatObject());
   },
   _updateLabelOptions() {
-    const that = this;
     const options = this._options.label;
-    (!that._topLabel || !that._bottomLabel) && that._createLabel();
-    that._topLabel.setOptions(options);
-    that._bottomLabel.setOptions(options);
+    if (!this._topLabel || !this._bottomLabel) {
+      this._createLabel();
+    }
+    this._topLabel.setOptions(options);
+    this._bottomLabel.setOptions(options);
   },
   _createLabel() {
     const options = {
@@ -308813,50 +310428,52 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     };
   },
   _checkLabelsOverlay(topLocation) {
-    const that = this;
-    const topCoords = that._topLabel.getBoundingRect();
-    const bottomCoords = that._bottomLabel.getBoundingRect();
+    const topCoords = this._topLabel.getBoundingRect();
+    const bottomCoords = this._bottomLabel.getBoundingRect();
     let corrections = {};
-    if (!that._options.rotated) {
+    if (!this._options.rotated) {
       if (topLocation === 'top') {
         if (this._checkOverlay(bottomCoords.y, topCoords.y, topCoords.height)) {
           corrections = this._getOverlayCorrections(topCoords, bottomCoords);
-          that._topLabel.shift(topCoords.x, corrections.coord1);
-          that._bottomLabel.shift(bottomCoords.x, corrections.coord2);
+          this._topLabel.shift(topCoords.x, corrections.coord1);
+          this._bottomLabel.shift(bottomCoords.x, corrections.coord2);
         }
       } else if (this._checkOverlay(topCoords.y, bottomCoords.y, bottomCoords.height)) {
         corrections = this._getOverlayCorrections(bottomCoords, topCoords);
-        that._topLabel.shift(topCoords.x, corrections.coord2);
-        that._bottomLabel.shift(bottomCoords.x, corrections.coord1);
+        this._topLabel.shift(topCoords.x, corrections.coord2);
+        this._bottomLabel.shift(bottomCoords.x, corrections.coord1);
       }
     } else if (topLocation === 'top') {
       if (this._checkOverlay(topCoords.x, bottomCoords.x, bottomCoords.width)) {
         corrections = this._getOverlayCorrections(bottomCoords, topCoords);
-        that._topLabel.shift(corrections.coord2, topCoords.y);
-        that._bottomLabel.shift(corrections.coord1, bottomCoords.y);
+        this._topLabel.shift(corrections.coord2, topCoords.y);
+        this._bottomLabel.shift(corrections.coord1, bottomCoords.y);
       }
     } else if (this._checkOverlay(bottomCoords.x, topCoords.x, topCoords.width)) {
       corrections = this._getOverlayCorrections(topCoords, bottomCoords);
-      that._topLabel.shift(corrections.coord1, topCoords.y);
-      that._bottomLabel.shift(corrections.coord2, bottomCoords.y);
+      this._topLabel.shift(corrections.coord1, topCoords.y);
+      this._bottomLabel.shift(corrections.coord2, bottomCoords.y);
     }
   },
   _drawLabel() {
-    const that = this;
     const labels = [];
-    const notInverted = that._options.rotated ? that.x >= that.minX : that.y < that.minY;
-    const customVisibility = that._getCustomLabelVisibility();
-    const topLabel = that._topLabel;
-    const bottomLabel = that._bottomLabel;
+    const notInverted = this._options.rotated ? this.x >= this.minX : this.y < this.minY;
+    const customVisibility = this._getCustomLabelVisibility();
+    const topLabel = this._topLabel;
+    const bottomLabel = this._bottomLabel;
     topLabel.pointPosition = notInverted ? 'top' : 'bottom';
     bottomLabel.pointPosition = notInverted ? 'bottom' : 'top';
-    if ((that.series.getLabelVisibility() || customVisibility) && that.hasValue() && customVisibility !== false) {
-      that.visibleTopMarker !== false && labels.push(topLabel);
-      that.visibleBottomMarker !== false && labels.push(bottomLabel);
+    if ((this.series.getLabelVisibility() || customVisibility) && this.hasValue() && customVisibility !== false) {
+      if (this.visibleTopMarker !== false) {
+        labels.push(topLabel);
+      }
+      if (this.visibleBottomMarker !== false) {
+        labels.push(bottomLabel);
+      }
       (0, _iterator.each)(labels, (_, label) => {
         label.draw(true);
       });
-      that._checkLabelsOverlay(that._topLabel.pointPosition);
+      this._checkLabelsOverlay(this._topLabel.pointPosition);
     } else {
       topLabel.draw(false);
       bottomLabel.draw(false);
@@ -308866,7 +310483,8 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     const image = {};
     if ((0, _type.isDefined)(imageOption)) {
       if (typeof imageOption === 'string') {
-        image.top = image.bottom = imageOption;
+        image.top = imageOption;
+        image.bottom = imageOption;
       } else {
         image.top = {
           url: typeof imageOption.url === 'string' ? imageOption.url : imageOption.url && imageOption.url.rangeMaxPoint,
@@ -308883,37 +310501,36 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return image;
   },
   _checkSymbol(oldOptions, newOptions) {
-    const that = this;
     const oldSymbol = oldOptions.symbol;
     const newSymbol = newOptions.symbol;
     const symbolChanged = oldSymbol === 'circle' && newSymbol !== 'circle' || oldSymbol !== 'circle' && newSymbol === 'circle';
-    const oldImages = that._getImage(oldOptions.image);
-    const newImages = that._getImage(newOptions.image);
-    const topImageChanged = that._checkImage(oldImages.top) !== that._checkImage(newImages.top);
-    const bottomImageChanged = that._checkImage(oldImages.bottom) !== that._checkImage(newImages.bottom);
+    const oldImages = this._getImage(oldOptions.image);
+    const newImages = this._getImage(newOptions.image);
+    const topImageChanged = this._checkImage(oldImages.top) !== this._checkImage(newImages.top);
+    const bottomImageChanged = this._checkImage(oldImages.bottom) !== this._checkImage(newImages.bottom);
     return symbolChanged || topImageChanged || bottomImageChanged;
   },
   _getSettingsForTwoMarkers(style) {
-    const that = this;
-    const options = that._options;
-    const x = options.rotated ? _min(that.x, that.minX) : that.x;
-    const y = options.rotated ? that.y : _min(that.y, that.minY);
+    const options = this._options;
+    const x = options.rotated ? _min(this.x, this.minX) : this.x;
+    const y = options.rotated ? this.y : _min(this.y, this.minY);
     const radius = style.r;
-    const points = that._populatePointShape(options.symbol, radius);
+    const points = this._populatePointShape(options.symbol, radius);
     const settings = {
       top: _extend({
-        translateX: x + that.width,
+        translateX: x + this.width,
         translateY: y,
         r: radius
       }, style),
       bottom: _extend({
         translateX: x,
-        translateY: y + that.height,
+        translateY: y + this.height,
         r: radius
       }, style)
     };
     if (points) {
-      settings.top.points = settings.bottom.points = points;
+      settings.top.points = points;
+      settings.bottom.points = points;
     }
     return settings;
   },
@@ -308921,61 +310538,63 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return this.graphic && this.graphic.topMarker && this.graphic.bottomMarker;
   },
   _drawOneMarker(renderer, markerType, imageSettings, settings) {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     if (graphic[markerType]) {
-      that._updateOneMarker(markerType, settings);
+      this._updateOneMarker(markerType, settings);
     } else {
-      graphic[markerType] = that._createMarker(renderer, graphic, imageSettings, settings);
+      graphic[markerType] = this._createMarker(renderer, graphic, imageSettings, settings);
     }
   },
   _drawMarker(renderer, group, animationEnabled, firstDrawing, style) {
-    const that = this;
-    const settings = that._getSettingsForTwoMarkers(style || that._getStyle());
-    const image = that._getImage(that._options.image);
-    if (that._checkImage(image.top)) {
-      settings.top = that._getImageSettings(settings.top, image.top);
+    const settings = this._getSettingsForTwoMarkers(style || this._getStyle());
+    const image = this._getImage(this._options.image);
+    if (this._checkImage(image.top)) {
+      settings.top = this._getImageSettings(settings.top, image.top);
     }
-    if (that._checkImage(image.bottom)) {
-      settings.bottom = that._getImageSettings(settings.bottom, image.bottom);
+    if (this._checkImage(image.bottom)) {
+      settings.bottom = this._getImageSettings(settings.bottom, image.bottom);
     }
     // @ts-expect-error _updateMarker() redraws without a renderer, the graphic exists then
-    that.graphic = that.graphic || renderer.g().append(group);
-    that.visibleTopMarker && that._drawOneMarker(renderer, 'topMarker', image.top, settings.top);
-    that.visibleBottomMarker && that._drawOneMarker(renderer, 'bottomMarker', image.bottom, settings.bottom);
+    this.graphic = this.graphic || renderer.g().append(group);
+    if (this.visibleTopMarker) {
+      this._drawOneMarker(renderer, 'topMarker', image.top, settings.top);
+    }
+    if (this.visibleBottomMarker) {
+      this._drawOneMarker(renderer, 'bottomMarker', image.bottom, settings.bottom);
+    }
   },
   _getSettingsForTracker(radius) {
-    const that = this;
     const {
       rotated
-    } = that._options;
+    } = this._options;
     return {
-      translateX: rotated ? _min(that.x, that.minX) - radius : that.x - radius,
-      translateY: rotated ? that.y - radius : _min(that.y, that.minY) - radius,
-      width: that.width + 2 * radius,
-      height: that.height + 2 * radius
+      translateX: rotated ? _min(this.x, this.minX) - radius : this.x - radius,
+      translateY: rotated ? this.y - radius : _min(this.y, this.minY) - radius,
+      width: this.width + 2 * radius,
+      height: this.height + 2 * radius
     };
   },
   isInVisibleArea() {
-    const that = this;
     const {
       rotated
-    } = that._options;
-    const argument = !rotated ? that.x : that.y;
-    const maxValue = !rotated ? _max(that.minY, that.y) : _max(that.minX, that.x);
-    const minValue = !rotated ? _min(that.minY, that.y) : _min(that.minX, that.x);
+    } = this._options;
+    const argument = !rotated ? this.x : this.y;
+    const maxValue = !rotated ? _max(this.minY, this.y) : _max(this.minX, this.x);
+    const minValue = !rotated ? _min(this.minY, this.y) : _min(this.minX, this.x);
     let tmp;
     let visibleTopMarker;
     let visibleBottomMarker;
     let visibleRangeArea = true;
-    const visibleArgArea = that.series.getArgumentAxis().getVisibleArea();
-    const visibleValArea = that.series.getValueAxis().getVisibleArea();
+    const visibleArgArea = this.series.getArgumentAxis().getVisibleArea();
+    const visibleValArea = this.series.getValueAxis().getVisibleArea();
     const notVisibleByArg = visibleArgArea[1] < argument || visibleArgArea[0] > argument;
     const notVisibleByVal = visibleValArea[0] > minValue && visibleValArea[0] > maxValue || visibleValArea[1] < minValue && visibleValArea[1] < maxValue;
     if (notVisibleByArg || notVisibleByVal) {
-      visibleTopMarker = visibleBottomMarker = visibleRangeArea = false;
+      visibleTopMarker = false;
+      visibleBottomMarker = false;
+      visibleRangeArea = false;
     } else {
       visibleTopMarker = visibleValArea[0] <= minValue && visibleValArea[1] > minValue;
       visibleBottomMarker = visibleValArea[0] < maxValue && visibleValArea[1] >= maxValue;
@@ -308985,29 +310604,28 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
         visibleBottomMarker = tmp;
       }
     }
-    that.visibleTopMarker = visibleTopMarker;
-    that.visibleBottomMarker = visibleBottomMarker;
+    this.visibleTopMarker = visibleTopMarker;
+    this.visibleBottomMarker = visibleBottomMarker;
     return visibleRangeArea;
   },
   getTooltipParams() {
-    const that = this;
     let x;
     let y;
     const {
       rotated
-    } = that._options;
-    const minValue = !rotated ? _min(that.y, that.minY) : _min(that.x, that.minX);
+    } = this._options;
+    const minValue = !rotated ? _min(this.y, this.minY) : _min(this.x, this.minX);
     const side = !rotated ? 'height' : 'width';
-    const visibleArea = that._getVisibleArea();
+    const visibleArea = this._getVisibleArea();
     const minVisible = rotated ? visibleArea.minX : visibleArea.minY;
     const maxVisible = rotated ? visibleArea.maxX : visibleArea.maxY;
     const min = _max(minVisible, minValue);
-    const max = _min(maxVisible, minValue + that[side]);
+    const max = _min(maxVisible, minValue + this[side]);
     if (!rotated) {
-      x = that.x;
+      x = this.x;
       y = min + (max - min) / 2;
     } else {
-      y = that.y;
+      y = this.y;
       x = min + (max - min) / 2;
     }
     return {
@@ -309017,21 +310635,21 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     };
   },
   _translate() {
-    const that = this;
     const {
       rotated
-    } = that._options;
-    _symbol_point.default._translate.call(that);
-    that.height = rotated ? 0 : _abs(that.minY - that.y);
-    that.width = rotated ? _abs(that.x - that.minX) : 0;
+    } = this._options;
+    _symbol_point.default._translate.call(this);
+    this.height = rotated ? 0 : _abs(this.minY - this.y);
+    this.width = rotated ? _abs(this.x - this.minX) : 0;
   },
   hasCoords() {
     return _symbol_point.default.hasCoords.call(this) && !(this.minX === null || this.minY === null);
   },
   _updateData(data) {
-    const that = this;
-    _symbol_point.default._updateData.call(that, data);
-    that.minValue = that.initialMinValue = that.originalMinValue = data.minValue;
+    _symbol_point.default._updateData.call(this, data);
+    this.originalMinValue = data.minValue;
+    this.minValue = this.originalMinValue;
+    this.initialMinValue = this.originalMinValue;
   },
   _getImageSettings(settings, image) {
     return {
@@ -309043,10 +310661,9 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     };
   },
   getCrosshairData(x, y) {
-    const that = this;
     const {
       rotated
-    } = that._options;
+    } = this._options;
     const {
       minX,
       minY,
@@ -309055,9 +310672,9 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
       value,
       minValue,
       argument
-    } = that;
+    } = this;
     const coords = {
-      axis: that.series.axis,
+      axis: this.series.axis,
       x: vx,
       y: vy,
       yValue: value,
@@ -309078,33 +310695,34 @@ var _default = exports["default"] = _extend({}, _symbol_point.default, {
     return coords;
   },
   _updateOneMarker(markerType, settings) {
-    this.graphic && this.graphic[markerType] && this.graphic[markerType].attr(settings);
+    if (this.graphic && this.graphic[markerType]) {
+      this.graphic[markerType].attr(settings);
+    }
   },
   _updateMarker(animationEnabled, style) {
     this._drawMarker(undefined, undefined, false, false, style);
   },
   _getFormatObject(tooltip) {
-    const that = this;
     const {
       initialMinValue,
       initialValue,
       initialArgument
-    } = that;
-    const minValue = tooltip.formatValue(initialMinValue, undefined, that.series.valueType);
-    const value = tooltip.formatValue(initialValue, undefined, that.series.valueType);
+    } = this;
+    const minValue = tooltip.formatValue(initialMinValue, undefined, this.series.valueType);
+    const value = tooltip.formatValue(initialValue, undefined, this.series.valueType);
     return {
       argument: initialArgument,
-      argumentText: tooltip.formatValue(initialArgument, 'argument', that.series.argumentType),
+      argumentText: tooltip.formatValue(initialArgument, 'argument', this.series.argumentType),
       valueText: `${minValue} - ${value}`,
       rangeValue1Text: minValue,
       rangeValue2Text: value,
       rangeValue1: initialMinValue,
       rangeValue2: initialValue,
-      seriesName: that.series.name,
-      point: that,
-      originalMinValue: that.originalMinValue,
-      originalValue: that.originalValue,
-      originalArgument: that.originalArgument
+      seriesName: this.series.name,
+      point: this,
+      originalMinValue: this.originalMinValue,
+      originalValue: this.originalValue,
+      originalArgument: this.originalArgument
     };
   },
   getLabel() {
@@ -309152,35 +310770,32 @@ var _extend2 = __webpack_require__(35306);
 var _type = __webpack_require__(71374);
 var _candlestick_point = _interopRequireDefault(__webpack_require__(5882));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const _extend = _extend2.extend;
 const _isNumeric = _type.isNumeric;
 var _default = exports["default"] = _extend({}, _candlestick_point.default, {
   _getPoints() {
-    const that = this;
-    const createPoint = that._options.rotated ? function (x, y) {
+    const createPoint = this._options.rotated ? function (x, y) {
       return [y, x];
     } : function (x, y) {
       return [x, y];
     };
-    const openYExist = _isNumeric(that.openY);
-    const closeYExist = _isNumeric(that.closeY);
+    const openYExist = _isNumeric(this.openY);
+    const closeYExist = _isNumeric(this.closeY);
     const {
       x,
       width
-    } = that;
-    let points = createPoint(x, that.highY);
-    openYExist && (points = points.concat(createPoint(x, that.openY)));
-    openYExist && (points = points.concat(createPoint(x - width / 2, that.openY)));
-    openYExist && (points = points.concat(createPoint(x, that.openY)));
-    closeYExist && (points = points.concat(createPoint(x, that.closeY)));
-    closeYExist && (points = points.concat(createPoint(x + width / 2, that.closeY)));
-    closeYExist && (points = points.concat(createPoint(x, that.closeY)));
-    points = points.concat(createPoint(x, that.lowY));
+    } = this;
+    let points = createPoint(x, this.highY);
+    if (openYExist) {
+      points = points.concat(createPoint(x, this.openY), createPoint(x - width / 2, this.openY), createPoint(x, this.openY));
+    }
+    if (closeYExist) {
+      points = points.concat(createPoint(x, this.closeY), createPoint(x + width / 2, this.closeY), createPoint(x, this.closeY));
+    }
+    points = points.concat(createPoint(x, this.lowY));
     return points;
   },
   _drawMarkerInGroup(group, attributes, renderer) {
@@ -309214,12 +310829,8 @@ var _type = __webpack_require__(71374);
 var _window = __webpack_require__(59974);
 var _utils = __webpack_require__(98013);
 var _label = __webpack_require__(95390);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const _extend = _extend2.extend;
@@ -309260,10 +310871,9 @@ var _default = exports["default"] = {
     return this.graphic;
   },
   clearVisibility() {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     if (graphic && graphic.attr('visibility')) {
       graphic.attr({
         visibility: null
@@ -309274,25 +310884,28 @@ var _default = exports["default"] = {
     return this.inVisibleArea && this.series.isVisible();
   },
   setInvisibility() {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     if (graphic && graphic.attr('visibility') !== 'hidden') {
       graphic.attr({
         visibility: 'hidden'
       });
     }
-    that._errorBar && that._errorBar.attr({
-      visibility: 'hidden'
-    });
-    that._label.draw(false);
+    if (this._errorBar) {
+      this._errorBar.attr({
+        visibility: 'hidden'
+      });
+    }
+    this._label.draw(false);
   },
   clearMarker() {
     const {
       graphic
     } = this;
-    graphic && graphic.attr(this._emptySettings);
+    if (graphic) {
+      graphic.attr(this._emptySettings);
+    }
   },
   _createLabel() {
     this._label = new _label.Label({
@@ -309314,7 +310927,9 @@ var _default = exports["default"] = {
     this._label.setData(this._getLabelFormatObject());
   },
   _updateLabelOptions() {
-    !this._label && this._createLabel();
+    if (!this._label) {
+      this._createLabel();
+    }
     this._label.setOptions(this._options.label);
   },
   _checkImage(image) {
@@ -309352,23 +310967,25 @@ var _default = exports["default"] = {
     return this.x !== null && this.y !== null;
   },
   correctValue(correction) {
-    const that = this;
-    const axis = that.series.getValueAxis();
-    if (that.hasValue()) {
-      that.value = that.properValue = axis.validateUnit(that.initialValue.valueOf() + correction.valueOf());
-      that.minValue = axis.validateUnit(correction);
+    const axis = this.series.getValueAxis();
+    if (this.hasValue()) {
+      this.properValue = axis.validateUnit(this.initialValue.valueOf() + correction.valueOf());
+      this.value = this.properValue;
+      this.minValue = axis.validateUnit(correction);
     }
   },
   resetCorrection() {
-    this.value = this.properValue = this.initialValue;
+    this.properValue = this.initialValue;
+    this.value = this.properValue;
     this.minValue = CANVAS_POSITION_DEFAULT;
   },
   resetValue() {
-    const that = this;
-    if (that.hasValue()) {
-      that.value = that.properValue = that.initialValue = 0;
-      that.minValue = 0;
-      that._label.setDataField('value', that.value);
+    if (this.hasValue()) {
+      this.value = 0;
+      this.properValue = 0;
+      this.initialValue = 0;
+      this.minValue = 0;
+      this._label.setDataField('value', this.value);
     }
   },
   _getTranslates(animationEnabled) {
@@ -309409,11 +311026,10 @@ var _default = exports["default"] = {
     return marker;
   },
   _createMarker(renderer, group, image, settings) {
-    const that = this;
-    const marker = that._checkImage(image) ? that._createImageMarker(renderer, settings, image) : that._createSymbolMarker(renderer, settings);
+    const marker = this._checkImage(image) ? this._createImageMarker(renderer, settings, image) : this._createSymbolMarker(renderer, settings);
     if (marker) {
       marker.data({
-        'chart-data-point': that
+        'chart-data-point': this
       }).append(group);
     }
     return marker;
@@ -309440,15 +311056,14 @@ var _default = exports["default"] = {
     };
   },
   _getGraphicBBox() {
-    const that = this;
-    const options = that._options;
+    const options = this._options;
     const {
       x,
       y
-    } = that;
+    } = this;
     let bBox;
     if (options.visible) {
-      bBox = that._checkImage(options.image) ? that._getImageBBox(x, y) : that._getSymbolBBox(x, y, options.styles.normal.r);
+      bBox = this._checkImage(options.image) ? this._getImageBBox(x, y) : this._getSymbolBBox(x, y, options.styles.normal.r);
     } else {
       bBox = {
         x,
@@ -309465,17 +311080,15 @@ var _default = exports["default"] = {
     return this._checkLabelPosition(label, coord);
   },
   _drawLabel() {
-    const that = this;
-    const customVisibility = that._getCustomLabelVisibility();
-    const label = that._label;
-    const isVisible = that._showForZeroValues() && that.hasValue() && customVisibility !== false && (that.series.getLabelVisibility() || customVisibility);
+    const customVisibility = this._getCustomLabelVisibility();
+    const label = this._label;
+    const isVisible = this._showForZeroValues() && this.hasValue() && customVisibility !== false && (this.series.getLabelVisibility() || customVisibility);
     label.draw(!!isVisible);
   },
   correctLabelPosition(label) {
-    const that = this;
-    const coord = that._getShiftLabelCoords(label);
-    if (!that.hideInsideLabel(label, coord)) {
-      label.setFigureToDrawConnector(that._getLabelConnector(label.pointPosition));
+    const coord = this._getShiftLabelCoords(label);
+    if (!this.hideInsideLabel(label, coord)) {
+      label.setFigureToDrawConnector(this._getLabelConnector(label.pointPosition));
       label.shift(_round(coord.x), _round(coord.y));
     }
   },
@@ -309505,15 +311118,14 @@ var _default = exports["default"] = {
     return visibleArea.minX <= graphicBBox.x + graphicBBox.width && visibleArea.maxX >= graphicBBox.x && visibleArea.minY <= graphicBBox.y + graphicBBox.height && visibleArea.maxY >= graphicBBox.y;
   },
   _checkLabelPosition(label, coord) {
-    const that = this;
-    const visibleArea = that._getVisibleArea();
+    const visibleArea = this._getVisibleArea();
     const labelBBox = label.getBoundingRect();
-    const graphicBBox = that._getGraphicBBox(label.pointPosition);
-    const fullGraphicBBox = that._getGraphicBBox();
+    const graphicBBox = this._getGraphicBBox(label.pointPosition);
+    const fullGraphicBBox = this._getGraphicBBox();
     const isInside = label.getLayoutOptions().position === 'inside';
     const offset = LABEL_OFFSET;
-    if (that._isPointInVisibleArea(visibleArea, fullGraphicBBox)) {
-      if (!that._options.rotated) {
+    if (this._isPointInVisibleArea(visibleArea, fullGraphicBBox)) {
+      if (!this._options.rotated) {
         if (visibleArea.minX > coord.x) {
           coord.x = visibleArea.minX;
         }
@@ -309561,9 +311173,8 @@ var _default = exports["default"] = {
     return this._getLabelCoordOfPosition(label, this._getLabelPosition(label.pointPosition));
   },
   _getLabelCoordOfPosition(label, position) {
-    const that = this;
     const labelBBox = label.getBoundingRect();
-    const graphicBBox = that._getGraphicBBox(label.pointPosition);
+    const graphicBBox = this._getGraphicBBox(label.pointPosition);
     const offset = LABEL_OFFSET;
     const centerY = graphicBBox.height / 2 - labelBBox.height / 2;
     const centerX = graphicBBox.width / 2 - labelBBox.width / 2;
@@ -309601,14 +311212,13 @@ var _default = exports["default"] = {
     };
   },
   _drawMarker(renderer, group, animationEnabled) {
-    const that = this;
-    const options = that._options;
-    const translates = that._getTranslates(animationEnabled);
-    const style = that._getStyle();
-    that.graphic = that._createMarker(renderer, group, options.image, _extend({
+    const options = this._options;
+    const translates = this._getTranslates(animationEnabled);
+    const style = this._getStyle();
+    this.graphic = this._createMarker(renderer, group, options.image, _extend({
       translateX: translates.x,
       translateY: translates.y,
-      points: that._populatePointShape(options.symbol, style.r)
+      points: this._populatePointShape(options.symbol, style.r)
     }, style));
   },
   _getErrorBarSettings() {
@@ -309623,14 +311233,13 @@ var _default = exports["default"] = {
     if (!this._options.errorBars) {
       return;
     }
-    const that = this;
-    const options = that._options;
+    const options = this._options;
     const errorBarOptions = options.errorBars;
     const points = [];
     let settings;
-    const pos = that._errorBarPos;
-    let high = that._highErrorCoord;
-    let low = that._lowErrorCoord;
+    const pos = this._errorBarPos;
+    let high = this._highErrorCoord;
+    let low = this._lowErrorCoord;
     const displayMode = (0, _utils.normalizeEnum)(errorBarOptions.displayMode);
     const isHighDisplayMode = displayMode === 'high';
     const isLowDisplayMode = displayMode === 'low';
@@ -309643,106 +311252,128 @@ var _default = exports["default"] = {
       edgeLength = this._getErrorBarBaseEdgeLength() * errorBarOptions.edgeLength;
     }
     edgeLength = _floor(parseInt(edgeLength, 10) / 2);
-    highErrorOnly && (low = that._baseErrorBarPos);
-    lowErrorOnly && (high = that._baseErrorBarPos);
+    if (highErrorOnly) {
+      low = this._baseErrorBarPos;
+    }
+    if (lowErrorOnly) {
+      high = this._baseErrorBarPos;
+    }
     if (displayMode !== 'none' && (0, _type.isDefined)(high) && (0, _type.isDefined)(low) && (0, _type.isDefined)(pos)) {
-      !lowErrorOnly && points.push([pos - edgeLength, high, pos + edgeLength, high]);
+      if (!lowErrorOnly) {
+        points.push([pos - edgeLength, high, pos + edgeLength, high]);
+      }
       points.push([pos, high, pos, low]);
-      !highErrorOnly && points.push([pos + edgeLength, low, pos - edgeLength, low]);
-      options.rotated && (0, _iterator.each)(points, (_, p) => {
-        p.reverse();
-      });
-      settings = that._getErrorBarSettings(errorBarOptions);
-      if (!that._errorBar) {
-        that._errorBar = renderer.path(points, 'line').attr(settings).append(group);
+      if (!highErrorOnly) {
+        points.push([pos + edgeLength, low, pos - edgeLength, low]);
+      }
+      if (options.rotated) {
+        (0, _iterator.each)(points, (_, p) => {
+          p.reverse();
+        });
+      }
+      settings = this._getErrorBarSettings(errorBarOptions);
+      if (!this._errorBar) {
+        this._errorBar = renderer.path(points, 'line').attr(settings).append(group);
       } else {
         settings.points = points;
-        that._errorBar.attr(settings);
+        this._errorBar.attr(settings);
       }
-    } else {
-      that._errorBar && that._errorBar.attr({
+    } else if (this._errorBar) {
+      this._errorBar.attr({
         visibility: 'hidden'
       });
     }
   },
   getTooltipParams() {
-    const that = this;
     const {
       graphic
-    } = that;
+    } = this;
     return {
-      x: that.x,
-      y: that.y,
+      x: this.x,
+      y: this.y,
       offset: graphic ? graphic.getBBox().height / 2 : 0
     };
   },
   setPercentValue(absTotal, total, leftHoleTotal, rightHoleTotal) {
-    const that = this;
-    const valuePercent = that.value / absTotal || 0;
-    const minValuePercent = that.minValue / absTotal || 0;
+    const valuePercent = this.value / absTotal || 0;
+    const minValuePercent = this.minValue / absTotal || 0;
     const percent = valuePercent - minValuePercent;
-    that._label.setDataField('percent', percent);
-    that._label.setDataField('total', total);
-    if (that.series.isFullStackedSeries() && that.hasValue()) {
-      if (that.leftHole) {
-        that.leftHole /= absTotal - leftHoleTotal;
-        that.minLeftHole = Number(that.minLeftHole) / (absTotal - leftHoleTotal);
+    this._label.setDataField('percent', percent);
+    this._label.setDataField('total', total);
+    if (this.series.isFullStackedSeries() && this.hasValue()) {
+      if (this.leftHole) {
+        this.leftHole /= absTotal - leftHoleTotal;
+        this.minLeftHole = Number(this.minLeftHole) / (absTotal - leftHoleTotal);
       }
-      if (that.rightHole) {
-        that.rightHole /= absTotal - rightHoleTotal;
-        that.minRightHole = Number(that.minRightHole) / (absTotal - rightHoleTotal);
+      if (this.rightHole) {
+        this.rightHole /= absTotal - rightHoleTotal;
+        this.minRightHole = Number(this.minRightHole) / (absTotal - rightHoleTotal);
       }
-      that.value = that.properValue = valuePercent;
-      that.minValue = !minValuePercent ? that.minValue : minValuePercent;
+      this.value = valuePercent;
+      this.properValue = valuePercent;
+      this.minValue = !minValuePercent ? this.minValue : minValuePercent;
     }
   },
   _storeTrackerR() {
-    const that = this;
     const {
       r
-    } = that._options.styles.normal;
+    } = this._options.styles.normal;
     const minTrackerSize = (0, _window.hasProperty)('ontouchstart') ? 20 : 6;
-    that._options.trackerR = r < minTrackerSize ? minTrackerSize : r;
-    return that._options.trackerR;
+    this._options.trackerR = r < minTrackerSize ? minTrackerSize : r;
+    return this._options.trackerR;
   },
   _translateErrorBars() {
-    const that = this;
-    const options = that._options;
+    const options = this._options;
     const {
       rotated,
       errorBars
     } = options;
-    const translator = that._getValTranslator();
+    const translator = this._getValTranslator();
     if (!errorBars) {
       return;
     }
-    (0, _type.isDefined)(that.lowError) && (that._lowErrorCoord = translator.translate(that.lowError));
-    (0, _type.isDefined)(that.highError) && (that._highErrorCoord = translator.translate(that.highError));
-    that._errorBarPos = _floor(rotated ? that.vy : that.vx);
-    that._baseErrorBarPos = errorBars.type === 'stdDeviation' ? that._lowErrorCoord + (that._highErrorCoord - that._lowErrorCoord) / 2 : rotated ? that.vx : that.vy;
+    if ((0, _type.isDefined)(this.lowError)) {
+      this._lowErrorCoord = translator.translate(this.lowError);
+    }
+    if ((0, _type.isDefined)(this.highError)) {
+      this._highErrorCoord = translator.translate(this.highError);
+    }
+    this._errorBarPos = _floor(rotated ? this.vy : this.vx);
+    if (errorBars.type === 'stdDeviation') {
+      this._baseErrorBarPos = this._lowErrorCoord + (this._highErrorCoord - this._lowErrorCoord) / 2;
+    } else {
+      this._baseErrorBarPos = rotated ? this.vx : this.vy;
+    }
   },
   _translate() {
-    const that = this;
-    const valTranslator = that._getValTranslator();
-    const argTranslator = that._getArgTranslator();
-    if (that._options.rotated) {
-      that.vx = that.x = valTranslator.translate(that.value, undefined, true);
-      that.vy = that.y = argTranslator.translate(that.argument, undefined, true);
-      that.minX = valTranslator.translate(that.minValue, undefined, true);
-      that.defaultX = valTranslator.translate(CANVAS_POSITION_DEFAULT);
+    const valTranslator = this._getValTranslator();
+    const argTranslator = this._getArgTranslator();
+    if (this._options.rotated) {
+      this.x = valTranslator.translate(this.value, undefined, true);
+      this.vx = this.x;
+      this.y = argTranslator.translate(this.argument, undefined, true);
+      this.vy = this.y;
+      this.minX = valTranslator.translate(this.minValue, undefined, true);
+      this.defaultX = valTranslator.translate(CANVAS_POSITION_DEFAULT);
     } else {
-      that.vy = that.y = valTranslator.translate(that.value, undefined, true);
-      that.vx = that.x = argTranslator.translate(that.argument, undefined, true);
-      that.minY = valTranslator.translate(that.minValue, undefined, true);
-      that.defaultY = valTranslator.translate(CANVAS_POSITION_DEFAULT);
+      this.y = valTranslator.translate(this.value, undefined, true);
+      this.vy = this.y;
+      this.x = argTranslator.translate(this.argument, undefined, true);
+      this.vx = this.x;
+      this.minY = valTranslator.translate(this.minValue, undefined, true);
+      this.defaultY = valTranslator.translate(CANVAS_POSITION_DEFAULT);
     }
-    that._translateErrorBars();
-    that._calculateVisibility(that.x, that.y);
+    this._translateErrorBars();
+    this._calculateVisibility(this.x, this.y);
   },
   _updateData(data) {
-    const that = this;
-    that.value = that.properValue = that.initialValue = that.originalValue = data.value;
-    that.minValue = that.initialMinValue = that.originalMinValue = (0, _type.isDefined)(data.minValue) ? data.minValue : CANVAS_POSITION_DEFAULT;
+    this.originalValue = data.value;
+    this.value = this.originalValue;
+    this.properValue = this.originalValue;
+    this.initialValue = this.originalValue;
+    this.originalMinValue = (0, _type.isDefined)(data.minValue) ? data.minValue : CANVAS_POSITION_DEFAULT;
+    this.minValue = this.originalMinValue;
+    this.initialMinValue = this.originalMinValue;
   },
   _getImageSettings(image) {
     return {
@@ -309752,18 +311383,17 @@ var _default = exports["default"] = {
     };
   },
   getCrosshairData() {
-    const that = this;
-    const r = that._options.rotated;
-    const value = that.properValue;
+    const r = this._options.rotated;
+    const value = this.properValue;
     const {
       argument
-    } = that;
+    } = this;
     return {
-      x: that.vx,
-      y: that.vy,
+      x: this.vx,
+      y: this.vy,
       xValue: r ? value : argument,
       yValue: r ? argument : value,
-      axis: that.series.axis
+      axis: this.series.axis
     };
   },
   getPointRadius() {
@@ -309785,41 +311415,39 @@ var _default = exports["default"] = {
     return 0;
   },
   _updateMarker(animationEnabled, style) {
-    const that = this;
-    const options = that._options;
+    const options = this._options;
     let settings;
     const {
       image
     } = options;
-    const visibility = !that.isVisible() ? {
+    const visibility = !this.isVisible() ? {
       visibility: 'hidden'
     } : {};
-    if (that._checkImage(image)) {
+    if (this._checkImage(image)) {
       settings = _extend({}, {
         visibility: style.visibility
-      }, visibility, that._getImageSettings(image));
+      }, visibility, this._getImageSettings(image));
     } else {
       settings = _extend({}, style, visibility, {
-        points: that._populatePointShape(options.symbol, style.r)
+        points: this._populatePointShape(options.symbol, style.r)
       });
     }
     if (!animationEnabled) {
-      settings.translateX = that.x;
-      settings.translateY = that.y;
+      settings.translateX = this.x;
+      settings.translateY = this.y;
     }
-    that.graphic.attr(settings).sharp();
+    this.graphic.attr(settings).sharp();
   },
   _getLabelFormatObject() {
-    const that = this;
     return {
-      argument: that.initialArgument,
-      value: that.initialValue,
-      originalArgument: that.originalArgument,
-      originalValue: that.originalValue,
-      seriesName: that.series.name,
-      lowErrorValue: that.lowError,
-      highErrorValue: that.highError,
-      point: that
+      argument: this.initialArgument,
+      value: this.initialValue,
+      originalArgument: this.originalArgument,
+      originalValue: this.originalValue,
+      seriesName: this.series.name,
+      lowErrorValue: this.lowError,
+      highErrorValue: this.highError,
+      point: this
     };
   },
   _getLabelPosition() {
@@ -309832,11 +311460,10 @@ var _default = exports["default"] = {
     return rotated ? 'left' : 'bottom';
   },
   _getFormatObject(tooltip) {
-    const that = this;
-    const labelFormatObject = that._label.getData();
+    const labelFormatObject = this._label.getData();
     return _extend({}, labelFormatObject, {
-      argumentText: tooltip.formatValue(that.initialArgument, 'argument', that.series.argumentType),
-      valueText: tooltip.formatValue(that.initialValue, undefined, that.series.valueType)
+      argumentText: tooltip.formatValue(this.initialArgument, 'argument', this.series.argumentType),
+      valueText: tooltip.formatValue(this.initialValue, undefined, this.series.valueType)
     }, (0, _type.isDefined)(labelFormatObject.percent) ? {
       percentText: tooltip.formatValue(labelFormatObject.percent, 'percent')
     } : {}, (0, _type.isDefined)(labelFormatObject.total) ? {
@@ -309895,14 +311522,8 @@ var _area_series = __webpack_require__(38525);
 var _bar_series = __webpack_require__(48971);
 var _scatter_series = __webpack_require__(39294);
 /* eslint-disable no-self-compare */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const _extend = _extend2.extend;
 const barSeries = _bar_series.chart.bar;
@@ -309941,20 +311562,20 @@ const baseRangeSeries = {
         data
       } = _ref;
       if (!data.length) {
-        return;
+        return undefined;
       }
       const valueFields = series.getValueFields();
       const val1Field = valueFields[0];
       const val2Field = valueFields[1];
-      const result = data.reduce((result, item) => {
+      const result = data.reduce((acc, item) => {
         const val1 = item[val1Field];
         const val2 = item[val2Field];
         if (!(0, _type.isDefined)(val1) || !(0, _type.isDefined)(val2)) {
-          return result;
+          return acc;
         }
-        result[val1Field] = Math.min(result[val1Field], Math.min(val1, val2));
-        result[val2Field] = Math.max(result[val2Field], Math.max(val1, val2));
-        return result;
+        acc[val1Field] = Math.min(acc[val1Field], Math.min(val1, val2));
+        acc[val2Field] = Math.max(acc[val2Field], Math.max(val1, val2));
+        return acc;
       }, {
         [val1Field]: Infinity,
         [val2Field]: -Infinity,
@@ -309962,9 +311583,10 @@ const baseRangeSeries = {
       });
       if (!isFinite(result[val1Field]) || !isFinite(result[val2Field])) {
         if (data.filter(i => i[val1Field] === null && i[val2Field] === null).length === data.length) {
-          result[val1Field] = result[val2Field] = null;
+          result[val1Field] = null;
+          result[val2Field] = null;
         } else {
-          return;
+          return undefined;
         }
       }
       return result;
@@ -310036,29 +311658,37 @@ const rangeAreaSeries = _extend({}, areaSeries, {
   },
   _removeElement(element) {
     areaSeries._removeElement.call(this, element);
-    element.bottomLine && element.bottomLine.remove();
+    if (element.bottomLine) {
+      element.bottomLine.remove();
+    }
   },
   _drawElement(segment) {
-    const that = this;
-    const drawnElement = areaSeries._drawElement.call(that, segment);
-    drawnElement.bottomLine = that._bordersGroup && that._createBorderElement(segment.bottomLine, {
-      'stroke-width': that._styles.normal.border['stroke-width']
-    }).append(that._bordersGroup);
+    const drawnElement = areaSeries._drawElement.call(this, segment);
+    drawnElement.bottomLine = this._bordersGroup && this._createBorderElement(segment.bottomLine, {
+      'stroke-width': this._styles.normal.border['stroke-width']
+    }).append(this._bordersGroup);
     return drawnElement;
   },
   _applyStyle(style) {
-    const that = this;
-    const elementsGroup = that._elementsGroup;
-    const bordersGroup = that._bordersGroup;
-    elementsGroup && elementsGroup.smartAttr(style.elements);
-    bordersGroup && bordersGroup.attr(style.border);
-    (that._graphics || []).forEach(graphic => {
-      graphic.line && graphic.line.attr({
-        'stroke-width': style.border['stroke-width']
-      });
-      graphic.bottomLine && graphic.bottomLine.attr({
-        'stroke-width': style.border['stroke-width']
-      });
+    const elementsGroup = this._elementsGroup;
+    const bordersGroup = this._bordersGroup;
+    if (elementsGroup) {
+      elementsGroup.smartAttr(style.elements);
+    }
+    if (bordersGroup) {
+      bordersGroup.attr(style.border);
+    }
+    (this._graphics || []).forEach(graphic => {
+      if (graphic.line) {
+        graphic.line.attr({
+          'stroke-width': style.border['stroke-width']
+        });
+      }
+      if (graphic.bottomLine) {
+        graphic.bottomLine.attr({
+          'stroke-width': style.border['stroke-width']
+        });
+      }
     });
   },
   _updateElement(element, segment, animate, complete) {
@@ -310068,7 +311698,11 @@ const rangeAreaSeries = _extend({}, areaSeries, {
     const bottomBorderElement = element.bottomLine;
     areaSeries._updateElement.call(this, element, segment, animate, complete);
     if (bottomBorderElement) {
-      animate ? bottomBorderElement.animate(bottomLineParams) : bottomBorderElement.attr(bottomLineParams);
+      if (animate) {
+        bottomBorderElement.animate(bottomLineParams);
+      } else {
+        bottomBorderElement.attr(bottomLineParams);
+      }
     }
   }
 }, baseRangeSeries);
@@ -310097,17 +311731,11 @@ var _range_data_calculator = _interopRequireDefault(__webpack_require__(41971));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable no-self-compare */
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable guard-for-in */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const math = Math;
@@ -310149,16 +311777,16 @@ function calculateAvgErrorBars(result, data, series) {
   const lowValueField = errorBarsOptions.lowValueField || LOW_ERROR;
   const highValueField = errorBarsOptions.highValueField || HIGH_ERROR;
   if (series.areErrorBarsVisible() && errorBarsOptions.type === undefined) {
-    const fusionData = data.reduce((result, item) => {
+    const fusionData = data.reduce((sums, item) => {
       if ((0, _type.isDefined)(item[lowValueField])) {
-        result[0] += item[valueField] - item[lowValueField];
-        result[1] += 1;
+        sums[0] += item[valueField] - item[lowValueField];
+        sums[1] += 1;
       }
       if ((0, _type.isDefined)(item[highValueField])) {
-        result[2] += item[highValueField] - item[valueField];
-        result[3] += 1;
+        sums[2] += item[highValueField] - item[valueField];
+        sums[3] += 1;
       }
-      return result;
+      return sums;
     }, [0, 0, 0, 0]);
     if (fusionData[1]) {
       result[lowValueField] = result[valueField] - fusionData[0] / fusionData[1];
@@ -310170,19 +311798,20 @@ function calculateAvgErrorBars(result, data, series) {
   return result;
 }
 function calculateSumErrorBars(result, data, series) {
+  let errorBarsSum = result;
   const errorBarsOptions = series.getOptions().valueErrorBar;
   const lowValueField = errorBarsOptions.lowValueField || LOW_ERROR;
   const highValueField = errorBarsOptions.highValueField || HIGH_ERROR;
   if (series.areErrorBarsVisible() && errorBarsOptions.type === undefined) {
-    result[lowValueField] = 0;
-    result[highValueField] = 0;
-    result = data.reduce((result, item) => {
-      result[lowValueField] += item[lowValueField];
-      result[highValueField] += item[highValueField];
-      return result;
-    }, result);
+    errorBarsSum[lowValueField] = 0;
+    errorBarsSum[highValueField] = 0;
+    errorBarsSum = data.reduce((sums, item) => {
+      sums[lowValueField] += item[lowValueField];
+      sums[highValueField] += item[highValueField];
+      return sums;
+    }, errorBarsSum);
   }
-  return result;
+  return errorBarsSum;
 }
 function getMinMaxAggregator(compare) {
   return (_ref, series) => {
@@ -310194,14 +311823,15 @@ function getMinMaxAggregator(compare) {
     const valueField = series.getValueFields()[0];
     let targetData = data[0];
     targetData = data.reduce((result, item) => {
+      let extremum = result;
       const value = item[valueField];
-      if (result[valueField] === null) {
-        result = item;
+      if (extremum[valueField] === null) {
+        extremum = item;
       }
-      if (value !== null && compare(value, result[valueField])) {
+      if (value !== null && compare(value, extremum[valueField])) {
         return item;
       }
-      return result;
+      return extremum;
     }, targetData);
     return (0, _extend2.extend)({}, targetData, {
       [series.getArgumentField()]: series._getIntervalCenter(intervalStart, intervalEnd)
@@ -310249,9 +311879,14 @@ const baseScatterMethods = {
     settings['clip-path'] = this._forceClipping ? this._paneClipRectID : null;
   },
   _createGroup(groupName, parent, target, settings) {
-    const group = parent[groupName] = parent[groupName] || this._renderer.g();
-    target && group.append(target);
-    settings && group.attr(settings);
+    const group = parent[groupName] || this._renderer.g();
+    parent[groupName] = group;
+    if (target) {
+      group.append(target);
+    }
+    if (settings) {
+      group.attr(settings);
+    }
   },
   _applyClearingSettings(settings) {
     settings.opacity = null;
@@ -310263,17 +311898,15 @@ const baseScatterMethods = {
     }
   },
   _createGroups() {
-    const that = this;
-    that._createGroup('_markersGroup', that, that._group);
-    that._createGroup('_labelsGroup', that);
+    this._createGroup('_markersGroup', this, this._group);
+    this._createGroup('_labelsGroup', this);
   },
   _setMarkerGroupSettings() {
-    const that = this;
-    const settings = that._createPointStyles(that._getMarkerGroupOptions()).normal;
+    const settings = this._createPointStyles(this._getMarkerGroupOptions()).normal;
     settings.class = 'dxc-markers';
     settings.opacity = 1; // T172577
-    that._applyMarkerClipRect(settings);
-    that._markersGroup.attr(settings);
+    this._applyMarkerClipRect(settings);
+    this._markersGroup.attr(settings);
   },
   getVisibleArea() {
     return this._visibleArea;
@@ -310288,17 +311921,18 @@ const baseScatterMethods = {
       const pointCoord = parseInt(String(rotated ? p.vy : p.vx), 10);
       if (!cat[pointCoord]) {
         cat[pointCoord] = p;
+      } else if (Array.isArray(cat[pointCoord])) {
+        cat[pointCoord].push(p);
       } else {
-        Array.isArray(cat[pointCoord]) ? cat[pointCoord].push(p) : cat[pointCoord] = [cat[pointCoord], p];
+        cat[pointCoord] = [cat[pointCoord], p];
       }
     });
     return cat;
   },
   _createErrorBarGroup(animationEnabled) {
-    const that = this;
-    const errorBarOptions = that._options.valueErrorBar;
+    const errorBarOptions = this._options.valueErrorBar;
     let settings;
-    if (that.areErrorBarsVisible()) {
+    if (this.areErrorBarsVisible()) {
       settings = {
         class: 'dxc-error-bars',
         stroke: errorBarOptions.color,
@@ -310306,27 +311940,26 @@ const baseScatterMethods = {
         opacity: animationEnabled ? 0.001 : errorBarOptions.opacity || 1,
         'stroke-linecap': 'square',
         sharp: true,
-        'clip-path': that._forceClipping ? that._paneClipRectID : that._widePaneClipRectID
+        'clip-path': this._forceClipping ? this._paneClipRectID : this._widePaneClipRectID
       };
-      that._createGroup('_errorBarGroup', that, that._group, settings);
+      this._createGroup('_errorBarGroup', this, this._group, settings);
     }
   },
   _setGroupsSettings(animationEnabled) {
-    const that = this;
-    that._setMarkerGroupSettings();
-    that._setLabelGroupSettings(animationEnabled);
-    that._createErrorBarGroup(animationEnabled);
+    this._setMarkerGroupSettings();
+    this._setLabelGroupSettings(animationEnabled);
+    this._createErrorBarGroup(animationEnabled);
   },
   _getCreatingPointOptions() {
-    const that = this;
     let defaultPointOptions;
-    let creatingPointOptions = that._predefinedPointOptions;
+    let creatingPointOptions = this._predefinedPointOptions;
     let normalStyle;
     if (!creatingPointOptions) {
-      defaultPointOptions = that._getPointOptions();
-      that._predefinedPointOptions = creatingPointOptions = (0, _extend2.extend)(true, {
+      defaultPointOptions = this._getPointOptions();
+      creatingPointOptions = (0, _extend2.extend)(true, {
         styles: {}
       }, defaultPointOptions);
+      this._predefinedPointOptions = creatingPointOptions;
       normalStyle = defaultPointOptions.styles && defaultPointOptions.styles.normal || {};
       creatingPointOptions.styles = creatingPointOptions.styles || {};
       creatingPointOptions.styles.normal = {
@@ -310354,24 +311987,23 @@ const baseScatterMethods = {
     };
   },
   _createPointStyles(pointOptions) {
-    const that = this;
-    const mainPointColor = (0, _utils.extractColor)(pointOptions.color, true) || that._options.mainSeriesColor;
-    const containerColor = that._options.containerBackgroundColor;
-    const normalStyle = that._parsePointStyle(pointOptions, mainPointColor, mainPointColor);
+    const mainPointColor = (0, _utils.extractColor)(pointOptions.color, true) || this._options.mainSeriesColor;
+    const containerColor = this._options.containerBackgroundColor;
+    const normalStyle = this._parsePointStyle(pointOptions, mainPointColor, mainPointColor);
     normalStyle.visibility = pointOptions.visible ? 'visible' : 'hidden';
     return {
       labelColor: mainPointColor,
       normal: normalStyle,
-      hover: that._parsePointStyle(pointOptions.hoverStyle, containerColor, mainPointColor, pointOptions.size),
-      selection: that._parsePointStyle(pointOptions.selectionStyle, containerColor, mainPointColor, pointOptions.size)
+      hover: this._parsePointStyle(pointOptions.hoverStyle, containerColor, mainPointColor, pointOptions.size),
+      selection: this._parsePointStyle(pointOptions.selectionStyle, containerColor, mainPointColor, pointOptions.size)
     };
   },
   _checkData(data, skippedFields, fieldsToCheck) {
-    fieldsToCheck = fieldsToCheck || {
+    const checkedFields = fieldsToCheck || {
       value: this.getValueFields()[0]
     };
-    fieldsToCheck.argument = this.getArgumentField();
-    return checkFields(data, fieldsToCheck, skippedFields || {}) && data.value === data.value;
+    checkedFields.argument = this.getArgumentField();
+    return checkFields(data, checkedFields, skippedFields || {}) && data.value === data.value;
   },
   getArgumentRangeInitialValue() {
     const points = this.getPoints();
@@ -310432,23 +312064,25 @@ const baseScatterMethods = {
     }
   },
   _animateComplete() {
-    const that = this;
     const animationSettings = {
-      duration: that._defaultDuration
+      duration: this._defaultDuration
     };
-    that._labelsGroup && that._labelsGroup.animate({
-      opacity: 1
-    }, animationSettings);
-    that._errorBarGroup && that._errorBarGroup.animate({
-      opacity: that._options.valueErrorBar.opacity || 1
-    }, animationSettings);
+    if (this._labelsGroup) {
+      this._labelsGroup.animate({
+        opacity: 1
+      }, animationSettings);
+    }
+    if (this._errorBarGroup) {
+      this._errorBarGroup.animate({
+        opacity: this._options.valueErrorBar.opacity || 1
+      }, animationSettings);
+    }
   },
   _animate() {
-    const that = this;
-    const lastPointIndex = that._drawnPoints.length - 1;
-    (0, _iterator.each)(that._drawnPoints || [], (i, p) => {
+    const lastPointIndex = this._drawnPoints.length - 1;
+    (0, _iterator.each)(this._drawnPoints || [], (i, p) => {
       p.animate(i === lastPointIndex ? () => {
-        that._animateComplete();
+        this._animateComplete();
       } : undefined, {
         translateX: p.x,
         translateY: p.y
@@ -310475,7 +312109,7 @@ const baseScatterMethods = {
         intervalEnd
       } = _ref2;
       if (!data.length) {
-        return;
+        return undefined;
       }
       const valueField = series.getValueFields()[0];
       const aggregationResult = data.reduce((result, item) => {
@@ -310500,7 +312134,7 @@ const baseScatterMethods = {
         data
       } = _ref3;
       if (!data.length) {
-        return;
+        return undefined;
       }
       const valueField = series.getValueFields()[0];
       const aggregationResult = data.reduce((result, item) => {
@@ -310520,7 +312154,7 @@ const baseScatterMethods = {
         value = null;
       }
       if (aggregationResult[2] === data.length) {
-        return;
+        return undefined;
       }
       return calculateSumErrorBars({
         [valueField]: value,
@@ -310557,8 +312191,12 @@ const baseScatterMethods = {
     if (errorBarsOptions) {
       lowValueField = errorBarsOptions.lowValueField;
       highValueField = errorBarsOptions.highValueField;
-      (0, _type.isString)(lowValueField) && valueFields.push(lowValueField);
-      (0, _type.isString)(highValueField) && valueFields.push(highValueField);
+      if ((0, _type.isString)(lowValueField)) {
+        valueFields.push(lowValueField);
+      }
+      if ((0, _type.isString)(highValueField)) {
+        valueFields.push(highValueField);
+      }
     }
     return valueFields;
   },
@@ -310566,12 +312204,11 @@ const baseScatterMethods = {
     if (!this.areErrorBarsVisible()) {
       return;
     }
-    const that = this;
-    const options = that._options;
+    const options = this._options;
     const errorBarsOptions = options.valueErrorBar;
     const errorBarType = (0, _utils.normalizeEnum)(errorBarsOptions.type);
     let floatErrorValue = parseFloat(String(errorBarsOptions.value));
-    const valueField = that.getValueFields()[0];
+    const valueField = this.getValueFields()[0];
     let value;
     const lowValueField = errorBarsOptions.lowValueField || LOW_ERROR;
     const highValueField = errorBarsOptions.highValueField || HIGH_ERROR;
@@ -310628,7 +312265,9 @@ const baseScatterMethods = {
             break;
         }
     }
-    processDataItem && (0, _iterator.each)(data, processDataItem);
+    if (processDataItem) {
+      (0, _iterator.each)(data, processDataItem);
+    }
   },
   _patchMarginOptions(options) {
     const pointOptions = this._getCreatingPointOptions();
@@ -310646,37 +312285,38 @@ const baseScatterMethods = {
 };
 const chart = exports.chart = (0, _extend2.extend)({}, baseScatterMethods, {
   drawTrackers() {
-    const that = this;
     let trackers;
     let trackersGroup;
-    const segments = that._segments || [];
+    const segments = this._segments || [];
     const {
       rotated
-    } = that._options;
-    if (!that.isVisible()) {
+    } = this._options;
+    if (!this.isVisible()) {
       return;
     }
     if (segments.length) {
-      trackers = that._trackers = that._trackers || [];
-      trackersGroup = that._trackersGroup = (that._trackersGroup || that._renderer.g().attr({
+      trackers = this._trackers || [];
+      this._trackers = trackers;
+      trackersGroup = (this._trackersGroup || this._renderer.g().attr({
         fill: 'gray',
         opacity: 0.001,
         stroke: 'gray',
         class: 'dxc-trackers'
       })).attr({
         'clip-path': this._paneClipRectID || null
-      }).append(that._group);
+      }).append(this._group);
+      this._trackersGroup = trackersGroup;
       (0, _iterator.each)(segments, (i, segment) => {
         if (!trackers[i]) {
-          trackers[i] = that._drawTrackerElement(segment).data({
-            'chart-data-series': that
+          trackers[i] = this._drawTrackerElement(segment).data({
+            'chart-data-series': this
           }).append(trackersGroup);
         } else {
-          that._updateTrackerElement(segment, trackers[i]);
+          this._updateTrackerElement(segment, trackers[i]);
         }
       });
     }
-    that._trackersTranslator = that.groupPointsByCoords(rotated);
+    this._trackersTranslator = this.groupPointsByCoords(rotated);
   },
   _checkAxisVisibleAreaCoord(isArgument, coord) {
     const axis = isArgument ? this.getArgumentAxis() : this.getValueAxis();
@@ -310708,20 +312348,19 @@ const chart = exports.chart = (0, _extend2.extend)({}, baseScatterMethods, {
     return [];
   },
   _getNearestPointsByCoord(coord, isArgument) {
-    const that = this;
     const {
       rotated
-    } = that.getOptions();
+    } = this.getOptions();
     const isOpposite = !isArgument && !rotated || isArgument && rotated;
     const coordName = isOpposite ? 'vy' : 'vx';
-    const allPoints = that.getPoints();
-    const bezierPoints = that._getBezierPoints();
+    const allPoints = this.getPoints();
+    const bezierPoints = this._getBezierPoints();
     const nearestPoints = [];
     if (allPoints.length > 1) {
       allPoints.forEach((point, i) => {
         const nextPoint = allPoints[i + 1];
         if (nextPoint && (point[coordName] <= coord && nextPoint[coordName] >= coord || point[coordName] >= coord && nextPoint[coordName] <= coord)) {
-          nearestPoints.push(that._getNearestPoints(point, nextPoint, bezierPoints));
+          nearestPoints.push(this._getNearestPoints(point, nextPoint, bezierPoints));
         }
       });
     } else {
@@ -310758,13 +312397,12 @@ const chart = exports.chart = (0, _extend2.extend)({}, baseScatterMethods, {
     return point;
   },
   _applyVisibleArea() {
-    const that = this;
     const {
       rotated
-    } = that._options;
-    const visibleX = (rotated ? that.getValueAxis() : that.getArgumentAxis()).getVisibleArea();
-    const visibleY = (rotated ? that.getArgumentAxis() : that.getValueAxis()).getVisibleArea();
-    that._visibleArea = {
+    } = this._options;
+    const visibleX = (rotated ? this.getValueAxis() : this.getArgumentAxis()).getVisibleArea();
+    const visibleY = (rotated ? this.getArgumentAxis() : this.getValueAxis()).getVisibleArea();
+    this._visibleArea = {
       minX: visibleX[0],
       maxX: visibleX[1],
       minY: visibleY[0],
@@ -310799,9 +312437,8 @@ const polar = exports.polar = (0, _extend2.extend)({}, baseScatterMethods, {
     return chart.getNeighborPoint.call(this, pos.phi, pos.r);
   },
   _applyVisibleArea() {
-    const that = this;
-    const canvas = that.getValueAxis().getCanvas();
-    that._visibleArea = {
+    const canvas = this.getValueAxis().getCanvas();
+    this._visibleArea = {
       minX: canvas.left,
       maxX: canvas.width - canvas.right,
       minY: canvas.top,
@@ -310846,12 +312483,7 @@ var _area_series = __webpack_require__(38525);
 var _bar_series = __webpack_require__(48971);
 var _line_series = __webpack_require__(72016);
 /* eslint-disable prefer-spread */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const chartAreaSeries = _area_series.chart.area;
@@ -310880,12 +312512,12 @@ const fullStackedBarSeries = (0, _extend2.extend)({}, chartBarSeries, baseStacke
   _updateOptions: stackedBar._updateOptions
 });
 function clonePoint(point, value, minValue, position) {
-  point = (0, _object.clone)(point);
-  point.value = value;
-  point.minValue = minValue;
-  point.translate();
-  point.argument += position;
-  return point;
+  const clonedPoint = (0, _object.clone)(point);
+  clonedPoint.value = value;
+  clonedPoint.minValue = minValue;
+  clonedPoint.translate();
+  clonedPoint.argument += position;
+  return clonedPoint;
 }
 function preparePointsForStackedAreaSegment(points) {
   let i = 0;
@@ -310916,31 +312548,31 @@ const stackedAreaSeries = (0, _extend2.extend)({}, chartAreaSeries, baseStackedS
   }
 });
 function getPointsByArgFromPrevSeries(prevSeries, argument) {
+  let currentSeries = prevSeries;
   let result;
-  while (!result && prevSeries) {
-    result = prevSeries._segmentByArg && prevSeries._segmentByArg[argument]; // T357324
-    prevSeries = prevSeries._prevSeries;
+  while (!result && currentSeries) {
+    result = currentSeries._segmentByArg && currentSeries._segmentByArg[argument]; // T357324
+    currentSeries = currentSeries._prevSeries;
   }
   return result;
 }
 const stackedSplineAreaSeries = (0, _extend2.extend)({}, _area_series.chart.splinearea, baseStackedSeries, {
   _prepareSegment(points, rotated) {
-    const that = this;
     let areaSegment;
-    points = preparePointsForStackedAreaSegment(points);
-    if (!that._prevSeries || points.length === 1) {
-      areaSegment = _area_series.chart.splinearea._prepareSegment.call(this, points, rotated);
+    const stackedPoints = preparePointsForStackedAreaSegment(points);
+    if (!this._prevSeries || stackedPoints.length === 1) {
+      areaSegment = _area_series.chart.splinearea._prepareSegment.call(this, stackedPoints, rotated);
     } else {
-      const forwardPoints = _line_series.chart.spline._calculateBezierPoints(points, rotated);
-      let backwardPoints = (0, _utils.map)(points, p => Object.assign(p.getCoords(true), {
+      const forwardPoints = _line_series.chart.spline._calculateBezierPoints(stackedPoints, rotated);
+      let backwardPoints = (0, _utils.map)(stackedPoints, p => Object.assign(p.getCoords(true), {
         argument: p.argument
       }));
       let prevSeriesForwardPoints = [];
       const pointByArg = {};
       let i = 0;
-      const len = that._prevSeries._segments.length;
+      const len = this._prevSeries._segments.length;
       while (i < len) {
-        prevSeriesForwardPoints = prevSeriesForwardPoints.concat(that._prevSeries._segments[i].line);
+        prevSeriesForwardPoints = prevSeriesForwardPoints.concat(this._prevSeries._segments[i].line);
         i += 1;
       }
       (0, _iterator.each)(prevSeriesForwardPoints, (_, p) => {
@@ -310953,18 +312585,22 @@ const stackedSplineAreaSeries = (0, _extend2.extend)({}, _area_series.chart.spli
           }
         }
       });
-      that._prevSeries._segmentByArg = pointByArg;
+      this._prevSeries._segmentByArg = pointByArg;
       backwardPoints = _line_series.chart.spline._calculateBezierPoints(backwardPoints, rotated);
-      (0, _iterator.each)(backwardPoints, (i, p) => {
+      (0, _iterator.each)(backwardPoints, (pointIndex, p) => {
         const argument = p.argument.valueOf();
         let prevSeriesPoints;
-        if (i % 3 === 0) {
-          prevSeriesPoints = pointByArg[argument] || getPointsByArgFromPrevSeries(that._prevSeries, argument);
+        if (pointIndex % 3 === 0) {
+          prevSeriesPoints = pointByArg[argument] || getPointsByArgFromPrevSeries(this._prevSeries, argument);
           if (prevSeriesPoints) {
             const firstPrevSeriesPoint = prevSeriesPoints[0];
             const thirdPrevSeriesPoint = prevSeriesPoints[2];
-            backwardPoints[i - 1] && firstPrevSeriesPoint && (backwardPoints[i - 1] = firstPrevSeriesPoint);
-            backwardPoints[i + 1] && (backwardPoints[i + 1] = thirdPrevSeriesPoint || p);
+            if (backwardPoints[pointIndex - 1] && firstPrevSeriesPoint) {
+              backwardPoints[pointIndex - 1] = firstPrevSeriesPoint;
+            }
+            if (backwardPoints[pointIndex + 1]) {
+              backwardPoints[pointIndex + 1] = thirdPrevSeriesPoint || p;
+            }
           }
         }
       });
@@ -310972,7 +312608,7 @@ const stackedSplineAreaSeries = (0, _extend2.extend)({}, _area_series.chart.spli
         line: forwardPoints,
         area: [...forwardPoints, ...backwardPoints.reverse()]
       };
-      that._areaPointsToSplineAreaPoints(areaSegment.area);
+      this._areaPointsToSplineAreaPoints(areaSegment.area);
     }
     return areaSegment;
   },
@@ -312092,9 +313728,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable @typescript-eslint/prefer-nullish-coalescing */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
 const themes = {};
@@ -312105,16 +313738,15 @@ let currentThemeName = null;
 let defaultTheme;
 let nextCacheUid = 0;
 const widgetsCache = {};
-function getTheme(themeName) {
-  const name = (0, _utils.normalizeEnum)(themeName);
-  return themes[name] || themes[themesMapping[name] || currentTheme()];
-}
 function findThemeNameByName(name, scheme) {
   const fullThemeKey = `${name}.${scheme}`;
   return themesMapping[fullThemeKey] || themesSchemeMapping[fullThemeKey] || themesMapping[name];
 }
 function findThemeNameByPlatform(platform, version, scheme) {
   return findThemeNameByName(platform + version, scheme) || findThemeNameByName(platform, scheme);
+}
+function isPlatformThemeName(value) {
+  return typeof value === 'object' && value !== null && 'platform' in value && !!value.platform;
 }
 function currentTheme(themeName, colorScheme) {
   if (!arguments.length) {
@@ -312125,8 +313757,9 @@ function currentTheme(themeName, colorScheme) {
   // For chaining only
   return this;
 }
-function isPlatformThemeName(value) {
-  return typeof value === 'object' && value !== null && 'platform' in value && !!value.platform;
+function getTheme(themeName) {
+  const name = (0, _utils.normalizeEnum)(themeName);
+  return themes[name] || themes[themesMapping[name] || currentTheme()];
 }
 function getThemeInfo(themeName, splitter) {
   const k = themeName.indexOf(splitter);
@@ -312153,17 +313786,6 @@ function registerThemeName(themeName, targetThemeName) {
     themesMapping[name] = targetThemeName;
   }
 }
-function registerTheme(theme, baseThemeName) {
-  const themeName = (0, _utils.normalizeEnum)(theme && theme.name);
-  if (themeName) {
-    theme.isDefault && (defaultTheme = themeName);
-    registerThemeName(themeName, themeName);
-    themes[themeName] = _extend(true, {}, getTheme(baseThemeName), patchTheme(theme));
-  }
-}
-function registerThemeSchemeAlias(from, to) {
-  themesSchemeMapping[from] = to;
-}
 function mergeScalar(target, field, source, sourceValue) {
   const _value = (source === null || source === void 0 ? void 0 : source[field]) ?? sourceValue;
   if (_value !== undefined && target[field] === undefined) {
@@ -312176,9 +313798,35 @@ function mergeObject(target, field, source, sourceValue) {
     target[field] = _extend(true, {}, _value, target[field]);
   }
 }
+function patchAxes(theme) {
+  const commonAxisSettings = theme['chart:common:axis'];
+  const colorFieldName = 'color';
+  [commonAxisSettings.grid, commonAxisSettings.minorGrid].forEach(obj => {
+    mergeScalar(obj, colorFieldName, null, theme.gridColor);
+  });
+  [commonAxisSettings, commonAxisSettings.tick, commonAxisSettings.minorTick, commonAxisSettings.label.font].forEach(obj => {
+    mergeScalar(obj, colorFieldName, null, theme.axisColor);
+  });
+  mergeScalar(commonAxisSettings.title.font, colorFieldName, null, theme.secondaryTitleColor);
+  mergeScalar(theme.gauge.scale.label.font, colorFieldName, null, theme.axisColor);
+  mergeScalar(theme.gauge.scale.tick, colorFieldName, null, theme.backgroundColor);
+  mergeScalar(theme.gauge.scale.minorTick, colorFieldName, null, theme.backgroundColor);
+  mergeScalar(theme.rangeSelector.scale.label.font, colorFieldName, null, theme.axisColor);
+}
+function patchMapLayers(theme) {
+  const {
+    map
+  } = theme;
+  ['area', 'line', 'marker'].forEach(section => {
+    mergeObject(map, `layer:${section}`, null, map.layer);
+  });
+  ['dot', 'bubble', 'pie', 'image'].forEach(section => {
+    mergeObject(map, `layer:marker:${section}`, null, map['layer:marker']);
+  });
+}
 // TODO: Font initialization should be done here
 function patchTheme(theme) {
-  theme = _extend(true, {
+  const patchedTheme = _extend(true, {
     loadingIndicator: {
       font: {}
     },
@@ -312263,70 +313911,57 @@ function patchTheme(theme) {
     sparkline: {},
     bullet: {}
   }, theme);
-  mergeScalar(theme.loadingIndicator, 'backgroundColor', theme);
-  mergeScalar(theme.chart.commonSeriesSettings.candlestick, 'innerColor', null, theme.backgroundColor);
-  mergeScalar(theme.map.background, 'color', null, theme.backgroundColor);
-  mergeScalar(theme.title.font, 'color', null, theme.primaryTitleColor);
-  mergeObject(theme.title, 'subtitle', null, theme.title);
-  mergeScalar(theme.legend.font, 'color', null, theme.secondaryTitleColor);
-  mergeScalar(theme.legend.border, 'color', null, theme.gridColor);
-  patchAxes(theme);
+  mergeScalar(patchedTheme.loadingIndicator, 'backgroundColor', patchedTheme);
+  mergeScalar(patchedTheme.chart.commonSeriesSettings.candlestick, 'innerColor', null, patchedTheme.backgroundColor);
+  mergeScalar(patchedTheme.map.background, 'color', null, patchedTheme.backgroundColor);
+  mergeScalar(patchedTheme.title.font, 'color', null, patchedTheme.primaryTitleColor);
+  mergeObject(patchedTheme.title, 'subtitle', null, patchedTheme.title);
+  mergeScalar(patchedTheme.legend.font, 'color', null, patchedTheme.secondaryTitleColor);
+  mergeScalar(patchedTheme.legend.border, 'color', null, patchedTheme.gridColor);
+  patchAxes(patchedTheme);
   ['chart', 'pie', 'polar', 'gauge', 'barGauge', 'map', 'treeMap', 'funnel', 'rangeSelector', 'sparkline', 'bullet', 'sankey'].forEach(section => {
-    mergeScalar(theme[section], 'redrawOnResize', theme);
-    mergeScalar(theme[section], 'containerBackgroundColor', null, theme.backgroundColor);
-    mergeObject(theme[section], 'tooltip', theme);
-    mergeObject(theme[section], 'export', theme);
+    mergeScalar(patchedTheme[section], 'redrawOnResize', patchedTheme);
+    mergeScalar(patchedTheme[section], 'containerBackgroundColor', null, patchedTheme.backgroundColor);
+    mergeObject(patchedTheme[section], 'tooltip', patchedTheme);
+    mergeObject(patchedTheme[section], 'export', patchedTheme);
   });
   ['chart', 'pie', 'polar', 'gauge', 'barGauge', 'map', 'treeMap', 'funnel', 'rangeSelector', 'sankey'].forEach(section => {
-    mergeObject(theme[section], 'loadingIndicator', theme);
-    mergeObject(theme[section], 'legend', theme);
-    mergeObject(theme[section], 'title', theme);
+    mergeObject(patchedTheme[section], 'loadingIndicator', patchedTheme);
+    mergeObject(patchedTheme[section], 'legend', patchedTheme);
+    mergeObject(patchedTheme[section], 'title', patchedTheme);
   });
   ['chart', 'pie', 'polar'].forEach(section => {
-    mergeObject(theme, section, null, theme['chart:common']);
+    mergeObject(patchedTheme, section, null, patchedTheme['chart:common']);
   });
   ['chart', 'polar'].forEach(section => {
-    theme[section] = theme[section] || {};
-    mergeObject(theme[section], 'commonAxisSettings', null, theme['chart:common:axis']);
+    patchedTheme[section] = patchedTheme[section] || {};
+    mergeObject(patchedTheme[section], 'commonAxisSettings', null, patchedTheme['chart:common:axis']);
   });
   ['chart', 'polar', 'map', 'pie'].forEach(section => {
-    theme[section] = theme[section] || {};
-    mergeObject(theme[section], 'commonAnnotationSettings', null, theme['chart:common:annotation']);
+    patchedTheme[section] = patchedTheme[section] || {};
+    mergeObject(patchedTheme[section], 'commonAnnotationSettings', null, patchedTheme['chart:common:annotation']);
   });
-  mergeObject(theme.rangeSelector.chart, 'commonSeriesSettings', theme.chart);
-  mergeObject(theme.rangeSelector.chart, 'dataPrepareSettings', theme.chart);
-  mergeScalar(theme.treeMap.group.border, 'color', null, theme.gridColor);
-  mergeScalar(theme.treeMap.tile.selectionStyle.border, 'color', null, theme.primaryTitleColor);
-  mergeScalar(theme.treeMap.group.selectionStyle.border, 'color', null, theme.primaryTitleColor);
-  mergeScalar(theme.map.legend, 'backgroundColor', theme);
-  patchMapLayers(theme);
-  return theme;
+  mergeObject(patchedTheme.rangeSelector.chart, 'commonSeriesSettings', patchedTheme.chart);
+  mergeObject(patchedTheme.rangeSelector.chart, 'dataPrepareSettings', patchedTheme.chart);
+  mergeScalar(patchedTheme.treeMap.group.border, 'color', null, patchedTheme.gridColor);
+  mergeScalar(patchedTheme.treeMap.tile.selectionStyle.border, 'color', null, patchedTheme.primaryTitleColor);
+  mergeScalar(patchedTheme.treeMap.group.selectionStyle.border, 'color', null, patchedTheme.primaryTitleColor);
+  mergeScalar(patchedTheme.map.legend, 'backgroundColor', patchedTheme);
+  patchMapLayers(patchedTheme);
+  return patchedTheme;
 }
-function patchAxes(theme) {
-  const commonAxisSettings = theme['chart:common:axis'];
-  const colorFieldName = 'color';
-  [commonAxisSettings.grid, commonAxisSettings.minorGrid].forEach(obj => {
-    mergeScalar(obj, colorFieldName, null, theme.gridColor);
-  });
-  [commonAxisSettings, commonAxisSettings.tick, commonAxisSettings.minorTick, commonAxisSettings.label.font].forEach(obj => {
-    mergeScalar(obj, colorFieldName, null, theme.axisColor);
-  });
-  mergeScalar(commonAxisSettings.title.font, colorFieldName, null, theme.secondaryTitleColor);
-  mergeScalar(theme.gauge.scale.label.font, colorFieldName, null, theme.axisColor);
-  mergeScalar(theme.gauge.scale.tick, colorFieldName, null, theme.backgroundColor);
-  mergeScalar(theme.gauge.scale.minorTick, colorFieldName, null, theme.backgroundColor);
-  mergeScalar(theme.rangeSelector.scale.label.font, colorFieldName, null, theme.axisColor);
+function registerTheme(theme, baseThemeName) {
+  const themeName = (0, _utils.normalizeEnum)(theme && theme.name);
+  if (themeName) {
+    if (theme.isDefault) {
+      defaultTheme = themeName;
+    }
+    registerThemeName(themeName, themeName);
+    themes[themeName] = _extend(true, {}, getTheme(baseThemeName), patchTheme(theme));
+  }
 }
-function patchMapLayers(theme) {
-  const {
-    map
-  } = theme;
-  ['area', 'line', 'marker'].forEach(section => {
-    mergeObject(map, `layer:${section}`, null, map.layer);
-  });
-  ['dot', 'bubble', 'pie', 'image'].forEach(section => {
-    mergeObject(map, `layer:marker:${section}`, null, map['layer:marker']);
-  });
+function registerThemeSchemeAlias(from, to) {
+  themesSchemeMapping[from] = to;
 }
 function addCacheItem(target) {
   nextCacheUid += 1;
@@ -312366,9 +314001,7 @@ Object.defineProperty(exports, "__esModule", ({
 exports["default"] = void 0;
 var _math = __webpack_require__(12220);
 var _type = __webpack_require__(71374);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable no-param-reassign */
 
 const {
   round
@@ -312379,12 +314012,11 @@ function getValue(value) {
 const MIN_VALID_SCALE_OFFSET = 0.05;
 var _default = exports["default"] = {
   translate(category, directionOffset) {
-    const that = this;
-    const canvasOptions = that._canvasOptions;
-    const categoryIndex = that._categoriesToPoints[category === null || category === void 0 ? void 0 : category.valueOf()];
-    const specialValue = that.translateSpecialCase(category);
+    const canvasOptions = this._canvasOptions;
+    const categoryIndex = this._categoriesToPoints[category === null || category === void 0 ? void 0 : category.valueOf()];
+    const specialValue = this.translateSpecialCase(category);
     const startPointIndex = canvasOptions.startPointIndex || 0;
-    const stickInterval = that._options.stick ? 0 : 0.5;
+    const stickInterval = this._options.stick ? 0 : 0.5;
     if ((0, _type.isDefined)(specialValue)) {
       return round(specialValue);
     }
@@ -312392,9 +314024,9 @@ var _default = exports["default"] = {
     if (!categoryIndex && categoryIndex !== 0) {
       return null;
     }
-    directionOffset = directionOffset || 0;
-    const stickDelta = categoryIndex + stickInterval - startPointIndex + directionOffset * 0.5;
-    return round(that._calculateProjection(canvasOptions.interval * stickDelta));
+    const offset = directionOffset || 0;
+    const stickDelta = categoryIndex + stickInterval - startPointIndex + offset * 0.5;
+    return round(this._calculateProjection(canvasOptions.interval * stickDelta));
   },
   getInterval() {
     return this._canvasOptions.interval;
@@ -312404,23 +314036,23 @@ var _default = exports["default"] = {
     return 1 - (1 - scale) / (0.75 + this.visibleCategories.length / this._categories.length);
   },
   zoom(translate, scale) {
-    const that = this;
-    const scaleOffset = Math.abs(Math.abs(scale) - 1);
-    const isZoomIn = scale > 1;
-    if (scale !== 1 && scaleOffset < MIN_VALID_SCALE_OFFSET) {
-      scale = this.getMinScale(isZoomIn);
+    let newScale = scale;
+    const scaleOffset = Math.abs(Math.abs(newScale) - 1);
+    const isZoomIn = newScale > 1;
+    if (newScale !== 1 && scaleOffset < MIN_VALID_SCALE_OFFSET) {
+      newScale = this.getMinScale(isZoomIn);
     }
-    const categories = that._categories;
-    const canvasOptions = that._canvasOptions;
+    const categories = this._categories;
+    const canvasOptions = this._canvasOptions;
     const {
       stick
-    } = that._options;
+    } = this._options;
     const {
       invert
     } = canvasOptions;
-    const interval = canvasOptions.interval * scale;
+    const interval = canvasOptions.interval * newScale;
     const translateCategories = translate / interval;
-    const visibleCount = (that.visibleCategories || []).length;
+    const visibleCount = (this.visibleCategories || []).length;
     let startCategoryIndex = parseInt(String((canvasOptions.startPointIndex || 0) + translateCategories + 0.5), 10);
     const categoriesLength = parseInt(String((0, _math.adjust)(canvasOptions.canvasLength / interval) + (stick ? 1 : 0)), 10) || 1;
     let endCategoryIndex;
@@ -312439,37 +314071,35 @@ var _default = exports["default"] = {
       }
     }
     const newVisibleCategories = categories.slice(parseInt(String(startCategoryIndex), 10), parseInt(String(endCategoryIndex), 10));
-    const newInterval = that._getDiscreteInterval(newVisibleCategories.length, canvasOptions);
-    scale = newInterval / canvasOptions.interval;
-    translate = that.translate(!invert ? newVisibleCategories[0] : newVisibleCategories[newVisibleCategories.length - 1]) * scale - (canvasOptions.startPoint + (stick ? 0 : newInterval / 2));
+    const newInterval = this._getDiscreteInterval(newVisibleCategories.length, canvasOptions);
+    newScale = newInterval / canvasOptions.interval;
+    const newTranslate = this.translate(!invert ? newVisibleCategories[0] : newVisibleCategories[newVisibleCategories.length - 1]) * newScale - (canvasOptions.startPoint + (stick ? 0 : newInterval / 2));
     return {
       min: newVisibleCategories[0],
       max: newVisibleCategories[newVisibleCategories.length - 1],
-      translate,
-      scale
+      translate: newTranslate,
+      scale: newScale
     };
   },
   getMinScale(zoom) {
-    const that = this;
-    const canvasOptions = that._canvasOptions;
-    let categoriesLength = (that.visibleCategories || that._categories).length;
+    const canvasOptions = this._canvasOptions;
+    let categoriesLength = (this.visibleCategories || this._categories).length;
     categoriesLength += (parseInt(String(categoriesLength * 0.1), 10) || 1) * (zoom ? -2 : 2);
     return canvasOptions.canvasLength / (Math.max(categoriesLength, 1) * canvasOptions.interval);
   },
   getScale(min, max) {
-    const that = this;
-    const canvasOptions = that._canvasOptions;
-    const visibleArea = that.getCanvasVisibleArea();
-    const stickOffset = !that._options.stick && 1;
-    let minPoint = (0, _type.isDefined)(min) ? that.translate(min, -stickOffset) : null;
-    let maxPoint = (0, _type.isDefined)(max) ? that.translate(max, +stickOffset) : null;
+    const canvasOptions = this._canvasOptions;
+    const visibleArea = this.getCanvasVisibleArea();
+    const stickOffset = !this._options.stick && 1;
+    let minPoint = (0, _type.isDefined)(min) ? this.translate(min, -stickOffset) : null;
+    let maxPoint = (0, _type.isDefined)(max) ? this.translate(max, +stickOffset) : null;
     if (minPoint === null) {
       minPoint = canvasOptions.invert ? visibleArea.max : visibleArea.min;
     }
     if (maxPoint === null) {
       maxPoint = canvasOptions.invert ? visibleArea.min : visibleArea.max;
     }
-    return that.canvasLength / Math.abs(maxPoint - minPoint);
+    return this.canvasLength / Math.abs(maxPoint - minPoint);
   },
   // dxRangeSelector
   isValid(value) {
@@ -312563,42 +314193,40 @@ exports["default"] = void 0;
 var _date = __webpack_require__(55594);
 var _math = __webpack_require__(12220);
 var _type = __webpack_require__(71374);
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable no-param-reassign */
 
 const {
   floor
 } = Math;
 var _default = exports["default"] = {
   _intervalize(value, interval) {
-    if (!(0, _type.isDefined)(value)) {
+    let intervalValue = value;
+    if (!(0, _type.isDefined)(intervalValue)) {
       return undefined;
     }
     if (this._businessRange.dataType === 'datetime') {
-      if ((0, _type.isNumeric)(value)) {
-        value = new Date(value);
+      if ((0, _type.isNumeric)(intervalValue)) {
+        intervalValue = new Date(intervalValue);
       } else {
-        value = new Date(value.getTime());
+        intervalValue = new Date(intervalValue.getTime());
       }
-      value = _date.dateUtils.correctDateWithUnitBeginning(value, interval, null, this._options.firstDayOfWeek);
+      intervalValue = _date.dateUtils.correctDateWithUnitBeginning(intervalValue, interval, null, this._options.firstDayOfWeek);
     } else {
-      value = (0, _math.adjust)(floor((0, _math.adjust)(value / interval)) * interval, interval);
+      intervalValue = (0, _math.adjust)(floor((0, _math.adjust)(intervalValue / interval)) * interval, interval);
     }
-    return value;
+    return intervalValue;
   },
   translate(bp, direction, skipRound, interval) {
-    const that = this;
-    const specialValue = that.translateSpecialCase(bp);
+    const specialValue = this.translateSpecialCase(bp);
     if ((0, _type.isDefined)(specialValue)) {
       return Math.round(specialValue);
     }
-    interval = interval || that._options.interval;
+    const actualInterval = interval || this._options.interval;
     // TODO B253861
-    if (!that.isValid(bp, interval)) {
+    if (!this.isValid(bp, actualInterval)) {
       return null;
     }
-    return that.to(bp, direction, skipRound, interval);
+    return this.to(bp, direction, skipRound, actualInterval);
   },
   getInterval() {
     return Math.round(this._canvasOptions.ratioOfCanvasRange * (this._businessRange.interval || Math.abs(this._canvasOptions.rangeMax - this._canvasOptions.rangeMin)));
@@ -312616,35 +314244,33 @@ var _default = exports["default"] = {
     return this._parse(value);
   },
   isValid(value, interval) {
-    const that = this;
-    const co = that._canvasOptions;
+    const co = this._canvasOptions;
     let {
       rangeMin
     } = co;
     let {
       rangeMax
     } = co;
-    interval = interval || that._options.interval;
+    const actualInterval = interval || this._options.interval;
     if (value === null || isNaN(value)) {
       return false;
     }
-    value = that._businessRange.dataType === 'datetime' && (0, _type.isNumeric)(value) ? new Date(value) : value;
-    if (interval !== that._options.interval) {
-      rangeMin = that._intervalize(rangeMin, interval);
-      rangeMax = that._intervalize(rangeMax, interval);
+    const checkedValue = this._businessRange.dataType === 'datetime' && (0, _type.isNumeric)(value) ? new Date(value) : value;
+    if (actualInterval !== this._options.interval) {
+      rangeMin = this._intervalize(rangeMin, actualInterval);
+      rangeMax = this._intervalize(rangeMax, actualInterval);
     }
-    if (value.valueOf() < rangeMin || value.valueOf() >= _date.dateUtils.addInterval(rangeMax, interval)) {
+    if (checkedValue.valueOf() < rangeMin || checkedValue.valueOf() >= _date.dateUtils.addInterval(rangeMax, actualInterval)) {
       return false;
     }
     return true;
   },
   to(bp, direction, skipRound, interval) {
-    const that = this;
-    interval = interval || that._options.interval;
-    const v1 = that._intervalize(bp, interval);
-    const v2 = _date.dateUtils.addInterval(v1, interval);
-    let res = that._to(v1, skipRound);
-    const p2 = that._to(v2, skipRound);
+    const actualInterval = interval || this._options.interval;
+    const v1 = this._intervalize(bp, actualInterval);
+    const v2 = _date.dateUtils.addInterval(v1, actualInterval);
+    let res = this._to(v1, skipRound);
+    const p2 = this._to(v2, skipRound);
     if (!direction) {
       res = floor((res + p2) / 2);
     } else if (direction > 0) {
@@ -312666,18 +314292,17 @@ var _default = exports["default"] = {
     return this._conversionValue(projectedValue, skipRound);
   },
   from(position, direction) {
-    const that = this;
-    const origInterval = that._options.interval;
+    const origInterval = this._options.interval;
     let interval = origInterval;
-    const co = that._canvasOptions;
+    const co = this._canvasOptions;
     const rMin = co.rangeMinVisible;
     const rMax = co.rangeMaxVisible;
     let value;
-    if (that._businessRange.dataType === 'datetime') {
+    if (this._businessRange.dataType === 'datetime') {
       interval = _date.dateUtils.dateToMilliseconds(origInterval);
     }
-    value = that._calculateUnProjection((position - that._canvasOptions.startPoint) / that._canvasOptions.ratioOfCanvasRange);
-    value = that._intervalize(_date.dateUtils.addInterval(value, interval / 2, direction > 0), origInterval);
+    value = this._calculateUnProjection((position - this._canvasOptions.startPoint) / this._canvasOptions.ratioOfCanvasRange);
+    value = this._intervalize(_date.dateUtils.addInterval(value, interval / 2, direction > 0), origInterval);
     if (value < rMin) {
       value = rMin;
     } else if (value > rMax) {
@@ -312751,11 +314376,7 @@ exports.Range = void 0;
 var _extend = __webpack_require__(35306);
 var _type = __webpack_require__(71374);
 var _utils = __webpack_require__(98013);
-/* eslint-disable @typescript-eslint/no-this-alias */
-/* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const _isDefined = _type.isDefined;
 const _isDate = _type.isDate;
@@ -312785,37 +314406,40 @@ function compareAndReplace(thisValue, otherValue, setValue, compare) {
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let Range = exports.Range = class Range {
   constructor(range) {
-    range && (0, _extend.extend)(this, range);
+    if (range) {
+      (0, _extend.extend)(this, range);
+    }
   }
   addRange(otherRange) {
-    const that = this;
     const {
       categories
-    } = that;
+    } = this;
     const otherCategories = otherRange.categories;
-    const isDiscrete = that[axisTypeSelector] === 'discrete';
-    const compareAndReplaceByField = function (field, compare) {
-      compareAndReplace(that[field], otherRange[field], value => {
-        that[field] = value;
+    const isDiscrete = this[axisTypeSelector] === 'discrete';
+    const compareAndReplaceByField = (field, compare) => {
+      compareAndReplace(this[field], otherRange[field], value => {
+        this[field] = value;
       }, compare);
     };
-    const controlValuesByVisibleBounds = function (valueField, visibleValueField, compare) {
-      compareAndReplace(that[valueField], that[visibleValueField], value => {
-        _isDefined(that[valueField]) && (that[valueField] = value);
+    const controlValuesByVisibleBounds = (valueField, visibleValueField, compare) => {
+      compareAndReplace(this[valueField], this[visibleValueField], value => {
+        if (_isDefined(this[valueField])) {
+          this[valueField] = value;
+        }
       }, compare);
     };
-    const checkField = function (field) {
-      that[field] = that[field] || otherRange[field];
+    const checkField = field => {
+      this[field] = this[field] || otherRange[field];
     };
     checkField('invert');
     checkField('containsConstantLine');
     checkField(axisTypeSelector);
     checkField('dataType');
     checkField('isSpacedMargin');
-    if (that[axisTypeSelector] === 'logarithmic') {
+    if (this[axisTypeSelector] === 'logarithmic') {
       checkField(baseSelector);
     } else {
-      that[baseSelector] = undefined;
+      this[baseSelector] = undefined;
     }
     compareAndReplaceByField(minSelector, otherLessThan);
     compareAndReplaceByField(maxSelector, otherGreaterThan);
@@ -312834,48 +314458,54 @@ let Range = exports.Range = class Range {
       controlValuesByVisibleBounds(maxSelector, minVisibleSelector, otherGreaterThan);
     }
     if (categories === undefined) {
-      that.categories = otherCategories;
+      this.categories = otherCategories;
     } else {
-      that.categories = otherCategories ? (0, _utils.unique)(categories.concat(otherCategories)) : categories;
+      this.categories = otherCategories ? (0, _utils.unique)(categories.concat(otherCategories)) : categories;
     }
-    if (that[axisTypeSelector] === 'logarithmic') {
+    if (this[axisTypeSelector] === 'logarithmic') {
       checkField('allowNegatives');
       compareAndReplaceByField('linearThreshold', otherLessThan);
     }
-    return that;
+    return this;
   }
   isEmpty() {
     return (!_isDefined(this[minSelector]) || !_isDefined(this[maxSelector])) && (!this.categories || this.categories.length === 0);
   }
   correctValueZeroLevel() {
-    const that = this;
-    if (_isDate(that[maxSelector]) || _isDate(that[minSelector])) {
-      return that;
+    if (_isDate(this[maxSelector]) || _isDate(this[minSelector])) {
+      return this;
     }
-    function setZeroLevel(min, max) {
-      that[min] < 0 && that[max] < 0 && (that[max] = 0);
-      that[min] > 0 && that[max] > 0 && (that[min] = 0);
-    }
+    const setZeroLevel = (min, max) => {
+      if (this[min] < 0 && this[max] < 0) {
+        this[max] = 0;
+      }
+      if (this[min] > 0 && this[max] > 0) {
+        this[min] = 0;
+      }
+    };
     setZeroLevel(minSelector, maxSelector);
     setZeroLevel(minVisibleSelector, maxVisibleSelector);
-    return that;
+    return this;
   }
   sortCategories(sort) {
-    if (sort === false || !this.categories) {
+    let sortFunction = sort;
+    if (sortFunction === false || !this.categories) {
       return;
     }
-    if (Array.isArray(sort)) {
-      const sortValues = sort.map(item => item.valueOf());
+    if (Array.isArray(sortFunction)) {
+      const sortValues = sortFunction.map(item => item.valueOf());
       const filteredSeriesCategories = this.categories.filter(item => !sortValues.includes(item.valueOf()));
-      this.categories = sort.concat(filteredSeriesCategories);
+      this.categories = sortFunction.concat(filteredSeriesCategories);
     } else {
-      const notAFunction = !_isFunction(sort);
+      const notAFunction = !_isFunction(sortFunction);
       if (notAFunction && this.dataType !== 'string') {
-        sort = (a, b) => a.valueOf() - b.valueOf();
+        sortFunction = (a, b) => a.valueOf() - b.valueOf();
       } else if (notAFunction) {
-        sort = false;
+        sortFunction = false;
       }
-      sort && this.categories.sort(sort);
+      if (sortFunction) {
+        this.categories.sort(sortFunction);
+      }
     }
   }
 };
@@ -312892,7 +314522,6 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports.Translator1D = void 0;
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 const _Number = Number;
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let Translator1D = exports.Translator1D = class Translator1D {
@@ -312940,7 +314569,9 @@ let Translator1D = exports.Translator1D = class Translator1D {
   }
   translate(value) {
     let ratio = (_Number(value) - this._domain1) / this._domainDelta;
-    this.inverted && (ratio = 1 - ratio);
+    if (this.inverted) {
+      ratio = 1 - ratio;
+    }
     return ratio >= 0 && ratio <= 1 ? this._codomain1 + ratio * this._codomainDelta : NaN;
   }
   adjust(value) {
@@ -312984,11 +314615,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const _abs = Math.abs;
 const CANVAS_PROP = ['width', 'height', 'left', 'top', 'bottom', 'right'];
@@ -313015,17 +314641,18 @@ const makeCategoriesToPoints = function (categories) {
   return categoriesToPoints;
 };
 const validateBusinessRange = function (businessRange) {
-  if (!(businessRange instanceof _range.Range)) {
-    businessRange = new _range.Range(businessRange);
+  let range = businessRange;
+  if (!(range instanceof _range.Range)) {
+    range = new _range.Range(range);
   }
   function validate(valueSelector, baseValueSelector) {
-    if (!(0, _type.isDefined)(businessRange[valueSelector]) && (0, _type.isDefined)(businessRange[baseValueSelector])) {
-      businessRange[valueSelector] = businessRange[baseValueSelector];
+    if (!(0, _type.isDefined)(range[valueSelector]) && (0, _type.isDefined)(range[baseValueSelector])) {
+      range[valueSelector] = range[baseValueSelector];
     }
   }
   validate('minVisible', 'min');
   validate('maxVisible', 'max');
-  return businessRange;
+  return range;
 };
 function prepareBreaks(breaks, range) {
   const transform = range.axisType === 'logarithmic' ? function (value) {
@@ -313240,7 +314867,8 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
   }
   _prepareCanvasOptions() {
     const businessRange = this._businessRange;
-    const canvasOptions = this._canvasOptions = getCanvasBounds(businessRange);
+    const canvasOptions = getCanvasBounds(businessRange);
+    this._canvasOptions = canvasOptions;
     const canvas = this._canvas;
     const breaks = this._breaks;
     let length;
@@ -313341,9 +314969,12 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
     return canvasOptions.invert ? canvasOptions.endPoint - distance : canvasOptions.startPoint + distance;
   }
   _calculateUnProjection(distance) {
+    let resultDistance = distance;
     const canvasOptions = this._canvasOptions;
-    this._businessRange.dataType === 'datetime' && (distance = Math.round(distance));
-    return canvasOptions.invert ? canvasOptions.rangeMaxVisible.valueOf() - distance : canvasOptions.rangeMinVisible.valueOf() + distance;
+    if (this._businessRange.dataType === 'datetime') {
+      resultDistance = Math.round(resultDistance);
+    }
+    return canvasOptions.invert ? canvasOptions.rangeMaxVisible.valueOf() - resultDistance : canvasOptions.rangeMinVisible.valueOf() + resultDistance;
   }
   getMinBarSize(minBarSize) {
     const visibleArea = this.getCanvasVisibleArea();
@@ -313351,7 +314982,10 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
     return _abs(this.from(visibleArea.min) - (!(0, _type.isDefined)(minValue) ? this.from(visibleArea.max) : minValue));
   }
   checkMinBarSize(value, minShownValue) {
-    return _abs(value) < minShownValue ? value >= 0 ? minShownValue : -minShownValue : value;
+    if (_abs(value) < minShownValue) {
+      return value >= 0 ? minShownValue : -minShownValue;
+    }
+    return value;
   }
   translate(bp, direction, skipRound) {
     const specialValue = this.translateSpecialCase(bp);
@@ -313365,9 +314999,9 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
   }
   getInterval(interval) {
     const canvasOptions = this._canvasOptions;
-    interval = interval ?? this._businessRange.interval;
-    if (interval) {
-      return Math.round(canvasOptions.ratioOfCanvasRange * interval);
+    const actualInterval = interval ?? this._businessRange.interval;
+    if (actualInterval) {
+      return Math.round(canvasOptions.ratioOfCanvasRange * actualInterval);
     }
     return Math.round(canvasOptions.endPoint - canvasOptions.startPoint);
   }
@@ -313385,49 +315019,49 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
     const isInverted = this.isInverted();
     let newStart = (startPoint + translate) / scale;
     let newEnd = (endPoint + translate) / scale;
-    wholeRange = wholeRange || {};
-    const minPoint = this.to(isInverted ? wholeRange.endValue : wholeRange.startValue);
-    const maxPoint = this.to(isInverted ? wholeRange.startValue : wholeRange.endValue);
+    const fullRange = wholeRange || {};
+    const minPoint = this.to(isInverted ? fullRange.endValue : fullRange.startValue);
+    const maxPoint = this.to(isInverted ? fullRange.startValue : fullRange.endValue);
     let min;
     let max;
     if (minPoint > newStart) {
       newEnd -= newStart - minPoint;
       newStart = minPoint;
-      min = isInverted ? wholeRange.endValue : wholeRange.startValue;
+      min = isInverted ? fullRange.endValue : fullRange.startValue;
     }
     if (maxPoint < newEnd) {
       newStart -= newEnd - maxPoint;
       newEnd = maxPoint;
-      max = isInverted ? wholeRange.startValue : wholeRange.endValue;
+      max = isInverted ? fullRange.startValue : fullRange.endValue;
     }
     if (maxPoint - minPoint < newEnd - newStart) {
       newStart = minPoint;
       newEnd = maxPoint;
     }
-    translate = (endPoint - startPoint) * newStart / (newEnd - newStart) - startPoint;
-    scale = (startPoint + translate) / newStart || 1;
+    const newTranslate = (endPoint - startPoint) * newStart / (newEnd - newStart) - startPoint;
+    const newScale = (startPoint + newTranslate) / newStart || 1;
     min = (0, _type.isDefined)(min) ? min : (0, _math.adjust)(this.from(newStart, 1));
     max = (0, _type.isDefined)(max) ? max : (0, _math.adjust)(this.from(newEnd, -1));
-    if (scale <= 1) {
-      min = this._correctValueAboutBreaks(min, scale === 1 ? translate : -1);
-      max = this._correctValueAboutBreaks(max, scale === 1 ? translate : 1);
+    if (newScale <= 1) {
+      min = this._correctValueAboutBreaks(min, newScale === 1 ? newTranslate : -1);
+      max = this._correctValueAboutBreaks(max, newScale === 1 ? newTranslate : 1);
     }
     if (min > max) {
-      min = min > wholeRange.endValue ? wholeRange.endValue : min;
-      max = max < wholeRange.startValue ? wholeRange.startValue : max;
+      min = min > fullRange.endValue ? fullRange.endValue : min;
+      max = max < fullRange.startValue ? fullRange.startValue : max;
     } else {
-      min = min < wholeRange.startValue ? wholeRange.startValue : min;
-      max = max > wholeRange.endValue ? wholeRange.endValue : max;
+      min = min < fullRange.startValue ? fullRange.startValue : min;
+      max = max > fullRange.endValue ? fullRange.endValue : max;
     }
     return {
       min,
       max,
-      translate: (0, _math.adjust)(translate),
-      scale: (0, _math.adjust)(scale)
+      translate: (0, _math.adjust)(newTranslate),
+      scale: (0, _math.adjust)(newScale)
     };
   }
   _correctValueAboutBreaks(value, direction) {
-    const br = this._userBreaks.filter(br => value >= br.from && value <= br.to);
+    const br = this._userBreaks.filter(userBreak => value >= userBreak.from && value <= userBreak.to);
     if (br.length) {
       return direction > 0 ? br[0].to : br[0].from;
     }
@@ -313442,8 +315076,10 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
     const isLogarithmic = this._businessRange.axisType === 'logarithmic';
     let newMin = canvasOptions.rangeMinVisible.valueOf() - correction;
     let newMax = canvasOptions.rangeMaxVisible.valueOf() + correction;
-    newMin = isLogarithmic ? (0, _math.adjust)((0, _utils.raiseToExt)(newMin, canvasOptions.base)) : isDateTime ? new Date(newMin) : newMin;
-    newMax = isLogarithmic ? (0, _math.adjust)((0, _utils.raiseToExt)(newMax, canvasOptions.base)) : isDateTime ? new Date(newMax) : newMax;
+    const linearMin = isDateTime ? new Date(newMin) : newMin;
+    newMin = isLogarithmic ? (0, _math.adjust)((0, _utils.raiseToExt)(newMin, canvasOptions.base)) : linearMin;
+    const linearMax = isDateTime ? new Date(newMax) : newMax;
+    newMax = isLogarithmic ? (0, _math.adjust)((0, _utils.raiseToExt)(newMax, canvasOptions.base)) : linearMax;
     return {
       min: newMin,
       max: newMax,
@@ -313472,27 +315108,27 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
     if (canvasOptions.rangeMax === canvasOptions.rangeMin) {
       return 1;
     }
-    val1 = (0, _type.isDefined)(val1) ? this.fromValue(val1) : canvasOptions.rangeMin;
-    val2 = (0, _type.isDefined)(val2) ? this.fromValue(val2) : canvasOptions.rangeMax;
-    return (canvasOptions.rangeMax - canvasOptions.rangeMin) / Math.abs(val1 - val2);
+    const start = (0, _type.isDefined)(val1) ? this.fromValue(val1) : canvasOptions.rangeMin;
+    const end = (0, _type.isDefined)(val2) ? this.fromValue(val2) : canvasOptions.rangeMax;
+    return (canvasOptions.rangeMax - canvasOptions.rangeMin) / Math.abs(start - end);
   }
   // dxRangeSelector
   isValid(value) {
     const co = this._canvasOptions;
-    value = this.fromValue(value);
-    return value !== null && !isNaN(value) && value.valueOf() + co.rangeDoubleError >= co.rangeMin && value.valueOf() - co.rangeDoubleError <= co.rangeMax;
+    const parsedValue = this.fromValue(value);
+    return parsedValue !== null && !isNaN(parsedValue) && parsedValue.valueOf() + co.rangeDoubleError >= co.rangeMin && parsedValue.valueOf() - co.rangeDoubleError <= co.rangeMax;
   }
   getCorrectValue(value, direction) {
     const breaks = this._breaks;
     let prop;
-    value = this.fromValue(value);
+    const parsedValue = this.fromValue(value);
     if (breaks) {
-      prop = this._checkValueAboutBreaks(breaks, value, 'trFrom', 'trTo', this._checkingMethodsAboutBreaks[0]);
+      prop = this._checkValueAboutBreaks(breaks, parsedValue, 'trFrom', 'trTo', this._checkingMethodsAboutBreaks[0]);
       if (prop.inBreak === true) {
         return this.toValue(direction > 0 ? prop.break.trTo : prop.break.trFrom);
       }
     }
-    return this.toValue(value);
+    return this.toValue(parsedValue);
   }
   to(bp, direction, skipRound) {
     const range = this.getBusinessRange();
@@ -313502,7 +315138,7 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
       }
       return this.translateSpecialCase(bp === 0 && this._options.shiftZeroValue ? 'canvas_position_default' : 'canvas_position_middle');
     }
-    bp = this.fromValue(bp);
+    const businessValue = this.fromValue(bp);
     const canvasOptions = this._canvasOptions;
     const breaks = this._breaks;
     let prop = {
@@ -313510,7 +315146,7 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
     };
     let commonBreakSize = 0;
     if (breaks !== undefined) {
-      prop = this._checkValueAboutBreaks(breaks, bp, 'trFrom', 'trTo', this._checkingMethodsAboutBreaks[0]);
+      prop = this._checkValueAboutBreaks(breaks, businessValue, 'trFrom', 'trTo', this._checkingMethodsAboutBreaks[0]);
       commonBreakSize = (0, _type.isDefined)(prop.breaksSize) ? prop.breaksSize : 0;
     }
     if (prop.inBreak === true) {
@@ -313522,7 +315158,7 @@ let _Translator2d = exports.Translator2D = class _Translator2d {
       }
       return null;
     }
-    return this._conversionValue(this._calculateProjection((bp - canvasOptions.rangeMinVisible - prop.length) * canvasOptions.ratioOfCanvasRange + commonBreakSize), skipRound);
+    return this._conversionValue(this._calculateProjection((businessValue - canvasOptions.rangeMinVisible - prop.length) * canvasOptions.ratioOfCanvasRange + commonBreakSize), skipRound);
   }
   from(pos, direction) {
     const breaks = this._breaks;
@@ -313598,13 +315234,9 @@ var _extend2 = __webpack_require__(35306);
 var _node = _interopRequireDefault(__webpack_require__(35300));
 var _tree_map = _interopRequireDefault(__webpack_require__(23114));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const proto = _tree_map.default.prototype;
 const nodeProto = _node.default.prototype;
@@ -313614,8 +315246,34 @@ proto._eventsMap.onNodesInitialized = {
 proto._eventsMap.onNodesRendering = {
   name: 'nodesRendering'
 };
+function change(node, codes) {
+  const {
+    ctx
+  } = node;
+  ctx.suspend();
+  ctx.change(codes);
+  ctx.resume();
+}
+function collectNodes(node, list) {
+  const {
+    nodes
+  } = node;
+  let i;
+  const ii = nodes === null || nodes === void 0 ? void 0 : nodes.length;
+  for (i = 0; i < ii; i += 1) {
+    list.push(nodes[i].proxy);
+    collectNodes(nodes[i], list);
+  }
+}
+function updateValue(node, value) {
+  let currentNode = node;
+  const delta = value - currentNode.value;
+  while (currentNode) {
+    currentNode.value += delta;
+    currentNode = currentNode.parent;
+  }
+}
 proto._createProxyType = function () {
-  const that = this;
   let nodes;
   class Proxy {
     constructor(node) {
@@ -313658,87 +315316,58 @@ proto._createProxyType = function () {
     }
     value(arg) {
       const node = nodes[this._id];
-      let result;
       if (arg !== undefined) {
         updateValue(node, arg > 0 ? Number(arg) : 0);
         change(node, ['TILING']);
-        result = this;
-      } else {
-        result = node.value;
+        return this;
       }
-      return result;
+      return node.value;
     }
     label(arg) {
       const node = nodes[this._id];
-      let result;
       if (arg !== undefined) {
         node.customLabel = arg ? String(arg) : null;
         change(node, ['LABELS']);
-        result = this;
-      } else {
-        result = node.customLabel || node.label;
+        return this;
       }
-      return result;
+      return node.customLabel || node.label;
     }
     customize(settings) {
       const node = nodes[this._id];
       if (settings) {
         node._custom = node._custom || {};
         (0, _extend2.extend)(true, node._custom, settings);
-        node._partialState = node._partialLabelState = null;
+        node._partialState = null;
+        node._partialLabelState = null;
       }
       change(node, ['TILES', 'LABELS']);
       return this;
     }
     resetCustomization() {
       const node = nodes[this._id];
-      node._custom = node._partialState = node._partialLabelState = null;
+      node._custom = null;
+      node._partialState = null;
+      node._partialLabelState = null;
       change(node, ['TILES', 'LABELS']);
       return this;
     }
   }
-  that._extendProxyType(Proxy.prototype);
+  this._extendProxyType(Proxy.prototype);
   // TODO: Find a way to make the following methods exist one per module rather then one per
   // instance
-  that._handlers.beginBuildNodes = function () {
-    nodes = that._nodes;
-    that._root.proxy = new Proxy(that._root);
+  this._handlers.beginBuildNodes = () => {
+    nodes = this._nodes;
+    this._root.proxy = new Proxy(this._root);
   };
-  that._handlers.buildNode = function (node) {
+  this._handlers.buildNode = function (node) {
     node.proxy = new Proxy(node);
   };
-  that._handlers.endBuildNodes = function () {
-    that._eventTrigger('nodesInitialized', {
-      root: that._root.proxy
+  this._handlers.endBuildNodes = () => {
+    this._eventTrigger('nodesInitialized', {
+      root: this._root.proxy
     });
   };
 };
-function change(node, codes) {
-  const {
-    ctx
-  } = node;
-  ctx.suspend();
-  ctx.change(codes);
-  ctx.resume();
-}
-function collectNodes(node, list) {
-  const {
-    nodes
-  } = node;
-  let i;
-  const ii = nodes === null || nodes === void 0 ? void 0 : nodes.length;
-  for (i = 0; i < ii; i += 1) {
-    list.push(nodes[i].proxy);
-    collectNodes(nodes[i], list);
-  }
-}
-function updateValue(node, value) {
-  const delta = value - node.value;
-  while (node) {
-    node.value += delta;
-    node = node.parent;
-  }
-}
 proto._extendProxyType = _common.noop;
 const {
   _resetNodes
@@ -313751,23 +315380,13 @@ proto._resetNodes = function () {
 };
 const _updateStyles = nodeProto.updateStyles;
 nodeProto.updateStyles = function () {
-  const that = this;
-  _updateStyles.call(that);
-  if (that._custom) {
-    that._partialState = !that.ctx.forceReset && that._partialState || that.ctx.calculateState(that._custom);
-    (0, _extend2.extend)(true, that.state, that._partialState);
+  _updateStyles.call(this);
+  if (this._custom) {
+    this._partialState = !this.ctx.forceReset && this._partialState || this.ctx.calculateState(this._custom);
+    (0, _extend2.extend)(true, this.state, this._partialState);
   }
 };
 const _updateLabelStyle = nodeProto.updateLabelStyle;
-nodeProto.updateLabelStyle = function () {
-  const that = this;
-  const custom = that._custom;
-  _updateLabelStyle.call(that);
-  if (custom !== null && custom !== void 0 && custom.label) {
-    that._partialLabelState = !that.ctx.forceReset && that._partialLabelState || calculatePartialLabelState(that, custom.label);
-    that.labelState = (0, _extend2.extend)(true, {}, that.labelState, that._partialLabelState);
-  }
-};
 function calculatePartialLabelState(node, settings) {
   const state = node.ctx.calculateLabelState(settings);
   if ('visible' in settings) {
@@ -313775,6 +315394,14 @@ function calculatePartialLabelState(node, settings) {
   }
   return state;
 }
+nodeProto.updateLabelStyle = function () {
+  const custom = this._custom;
+  _updateLabelStyle.call(this);
+  if (custom !== null && custom !== void 0 && custom.label) {
+    this._partialLabelState = !this.ctx.forceReset && this._partialLabelState || calculatePartialLabelState(this, custom.label);
+    this.labelState = (0, _extend2.extend)(true, {}, this.labelState, this._partialLabelState);
+  }
+};
 proto.getRootNode = function () {
   return this._root.proxy;
 };
@@ -313800,16 +315427,7 @@ exports["default"] = void 0;
 var _colorizing = __webpack_require__(18920);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
-function discreteColorizer(options, themeManager, root) {
-  const palette = themeManager.createPalette(options.palette, {
-    useHighlight: true,
-    extensionMode: options.paletteExtensionMode,
-    count: options.colorizeGroups ? getNodesCount(root) : getLeafsCount(root)
-  });
-  return (options.colorizeGroups ? discreteGroupColorizer : discreteLeafColorizer)(palette, root);
-}
 function getLeafsCount(root) {
   const allNodes = root.nodes.slice();
   let i;
@@ -313869,6 +315487,14 @@ function discreteGroupColorizer(palette, root) {
     return colors[node._id];
   };
 }
+function discreteColorizer(options, themeManager, root) {
+  const palette = themeManager.createPalette(options.palette, {
+    useHighlight: true,
+    extensionMode: options.paletteExtensionMode,
+    count: options.colorizeGroups ? getNodesCount(root) : getLeafsCount(root)
+  });
+  return (options.colorizeGroups ? discreteGroupColorizer : discreteLeafColorizer)(palette, root);
+}
 (0, _colorizing.addColorizer)('discrete', discreteColorizer);
 var _default = exports["default"] = discreteColorizer;
 
@@ -313884,12 +315510,10 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports["default"] = void 0;
 var _colorizing = __webpack_require__(18920);
-/* eslint-disable no-return-assign */
 /* eslint-disable prefer-spread */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const _min = Math.min;
 const _max = Math.max;
@@ -313920,16 +315544,19 @@ function createGuessingColorizer(getColor, getValue) {
     const {
       parent
     } = node;
-    return getColor(node, ranges[parent._id] || (ranges[parent._id] = calculateRange(parent.nodes, getValue)));
+    if (!ranges[parent._id]) {
+      ranges[parent._id] = calculateRange(parent.nodes, getValue);
+    }
+    return getColor(node, ranges[parent._id]);
   };
 }
 function gradientColorizer(options, themeManager) {
   const palette = themeManager.createGradientPalette(options.palette);
   const getValue = (0, _colorizing.createColorCodeGetter)(options);
-  return 'range' in options ? createSimpleColorizer(getColor, getRangeData(options.range || [])) : createGuessingColorizer(getColor, getValue);
   function getColor(node, arg) {
     return palette.getColor((getValue(node) - arg[0]) / arg[1]);
   }
+  return 'range' in options ? createSimpleColorizer(getColor, getRangeData(options.range || [])) : createGuessingColorizer(getColor, getValue);
 }
 (0, _colorizing.addColorizer)('gradient', gradientColorizer);
 var _default = exports["default"] = gradientColorizer;
@@ -313950,7 +315577,6 @@ exports.getColorizer = getColorizer;
 exports.setDefaultColorizer = setDefaultColorizer;
 var _common = __webpack_require__(42291);
 var _utils = __webpack_require__(98013);
-/* eslint-disable no-return-assign */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 
@@ -313964,7 +315590,11 @@ function wrapLeafColorGetter(getter) {
 function wrapGroupColorGetter(getter) {
   return function (node) {
     const parent = !node.isNode() && node.parent;
-    return parent ? parent._groupColor = parent._groupColor || getter(parent) : undefined;
+    if (!parent) {
+      return undefined;
+    }
+    parent._groupColor = parent._groupColor || getter(parent);
+    return parent._groupColor;
   };
 }
 function getColorizer(options, themeManager, root) {
@@ -314086,17 +315716,16 @@ var _helpers = __webpack_require__(19105);
 var _tree_map = _interopRequireDefault(__webpack_require__(23114));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 
 const proto = _tree_map.default.prototype;
 proto._eventsMap.onDrill = {
   name: 'drill'
 };
-(0, _helpers.expand)(proto, '_extendProxyType', function (proto) {
+(0, _helpers.expand)(proto, '_extendProxyType', function (proxyProto) {
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- for nested functions
   const that = this;
-  proto.drillDown = function () {
+  proxyProto.drillDown = function () {
     that._drillToNode(this._id);
   };
 });
@@ -314104,17 +315733,16 @@ proto._eventsMap.onDrill = {
   this._drilldownIndex = -1;
 });
 proto._drillToNode = function (index) {
-  const that = this;
   let node;
-  if (that._drilldownIndex !== index) {
-    node = that._nodes[index] || that._root;
+  if (this._drilldownIndex !== index) {
+    node = this._nodes[index] || this._root;
     if (node.nodes) {
-      that._drilldownIndex = index;
-      that._topNode = node;
-      that._context.suspend();
-      that._context.change(['MAX_DEPTH', 'NODES_RESET']);
-      that._context.resume();
-      that._eventTrigger('drill', {
+      this._drilldownIndex = index;
+      this._topNode = node;
+      this._context.suspend();
+      this._context.change(['MAX_DEPTH', 'NODES_RESET']);
+      this._context.resume();
+      this._eventTrigger('drill', {
         node: node.proxy
       });
     }
@@ -314147,11 +315775,8 @@ var _common = __webpack_require__(78625);
 var _node = _interopRequireDefault(__webpack_require__(35300));
 var _tree_map = _interopRequireDefault(__webpack_require__(23114));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const proto = _tree_map.default.prototype;
 const nodeProto = _node.default.prototype;
@@ -314177,12 +315802,13 @@ _tree_map.default.addChange({
 });
 nodeProto.statesMap[1] = 1;
 nodeProto.additionalStates.push(1);
-(0, _helpers.expand)(proto, '_extendProxyType', function (proto) {
+(0, _helpers.expand)(proto, '_extendProxyType', function (proxyProto) {
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- for nested functions
   const that = this;
-  proto.setHover = function () {
+  proxyProto.setHover = function () {
     that._hoverNode(this._id);
   };
-  proto.isHovered = function () {
+  proxyProto.isHovered = function () {
     return that._hoverIndex === this._id;
   };
 });
@@ -314190,18 +315816,11 @@ nodeProto.additionalStates.push(1);
   this._hoverIndex = -1;
 });
 (0, _helpers.expand)(proto, '_changeGroupSettings', function () {
-  const that = this;
-  that._groupHoverEnabled = (0, _utils.parseScalar)(that._getOption('group').hoverEnabled, true);
-  if (!that._groupHoverEnabled) {
-    that.clearHover();
+  this._groupHoverEnabled = (0, _utils.parseScalar)(this._getOption('group').hoverEnabled, true);
+  if (!this._groupHoverEnabled) {
+    this.clearHover();
   }
 });
-proto._applyHoverState = function (index, state) {
-  setNodeStateRecursive(this._nodes[index], STATE_CODE, state);
-  this._eventTrigger('hoverChanged', {
-    node: this._nodes[index].proxy
-  });
-};
 function setNodeStateRecursive(node, code, state) {
   const nodes = node.isNode() && node.nodes;
   let i;
@@ -314211,24 +315830,29 @@ function setNodeStateRecursive(node, code, state) {
     setNodeStateRecursive(nodes[i], code, state);
   }
 }
+proto._applyHoverState = function (index, state) {
+  setNodeStateRecursive(this._nodes[index], STATE_CODE, state);
+  this._eventTrigger('hoverChanged', {
+    node: this._nodes[index].proxy
+  });
+};
 proto._hoverNode = function (index) {
-  const that = this;
-  const currentIndex = that._hoverIndex;
-  if (that._hoverEnabled && currentIndex !== index) {
-    if (!that._groupHoverEnabled && index >= 0 && that._nodes[index].isNode()) {
-      that.clearHover();
+  const currentIndex = this._hoverIndex;
+  if (this._hoverEnabled && currentIndex !== index) {
+    if (!this._groupHoverEnabled && index >= 0 && this._nodes[index].isNode()) {
+      this.clearHover();
       return;
     }
-    that._context.suspend();
-    that._hoverIndex = -1;
+    this._context.suspend();
+    this._hoverIndex = -1;
     if (currentIndex >= 0) {
-      that._applyHoverState(currentIndex, false);
+      this._applyHoverState(currentIndex, false);
     }
-    that._hoverIndex = index;
+    this._hoverIndex = index;
     if (index >= 0) {
-      that._applyHoverState(index, true);
+      this._applyHoverState(index, true);
     }
-    that._context.resume();
+    this._context.resume();
   }
 };
 proto.clearHover = function () {
@@ -314247,8 +315871,21 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports["default"] = void 0;
 var _extend2 = __webpack_require__(35306);
-/* eslint-disable @typescript-eslint/no-use-before-define */
-
+function updateLeaf(content, attrs) {
+  content.smartAttr(attrs);
+}
+function updateGroup(content, attrs) {
+  content.outer.attr({
+    stroke: attrs.stroke,
+    'stroke-width': attrs['stroke-width'],
+    'stroke-opacity': attrs['stroke-opacity']
+  });
+  content.inner.smartAttr({
+    fill: attrs.fill,
+    opacity: attrs.opacity,
+    hatching: attrs.hatching
+  });
+}
 const updateTile = [updateLeaf, updateGroup];
 class Node {
   isNode() {
@@ -314285,21 +315922,6 @@ class Node {
 (0, _extend2.extend)(Node.prototype, {
   value: 0
 });
-function updateLeaf(content, attrs) {
-  content.smartAttr(attrs);
-}
-function updateGroup(content, attrs) {
-  content.outer.attr({
-    stroke: attrs.stroke,
-    'stroke-width': attrs['stroke-width'],
-    'stroke-opacity': attrs['stroke-opacity']
-  });
-  content.inner.smartAttr({
-    fill: attrs.fill,
-    opacity: attrs.opacity,
-    hatching: attrs.hatching
-  });
-}
 var _default = exports["default"] = Node;
 
 /***/ },
@@ -314313,14 +315935,28 @@ var _tree_map = _interopRequireDefault(__webpack_require__(23114));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-syntax */
-/* eslint-disable guard-for-in */
 /* eslint-disable func-names */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const proto = _tree_map.default.prototype;
-proto._optionChangesMap.idField = proto._optionChangesMap.parentField = 'NODES_CREATE';
+proto._optionChangesMap.idField = 'NODES_CREATE';
+proto._optionChangesMap.parentField = 'NODES_CREATE';
+function treeFiller(context, items) {
+  let currentItem;
+  let i;
+  const {
+    struct
+  } = context;
+  let id;
+  for (i = 0; i < items.length; i += 1) {
+    currentItem = items[i];
+    id = currentItem[context.idField];
+    if (struct[id]) {
+      currentItem.items = struct[id].items;
+      struct[id] = null;
+      treeFiller(context, currentItem.items);
+    }
+  }
+}
 proto._processDataSourceItems = function (items) {
   let i;
   const struct = {};
@@ -314355,30 +315991,15 @@ proto._processDataSourceItems = function (items) {
     idField
   }, rootNodes);
   for (item in struct) {
-    struct[item] && rootNodes.push(struct[item]);
+    if (struct[item]) {
+      rootNodes.push(struct[item]);
+    }
   }
   return {
     items: rootNodes,
     isPlain: true
   };
 };
-function treeFiller(context, items) {
-  let currentItem;
-  let i;
-  const {
-    struct
-  } = context;
-  let id;
-  for (i = 0; i < items.length; i += 1) {
-    currentItem = items[i];
-    id = currentItem[context.idField];
-    if (struct[id]) {
-      currentItem.items = struct[id].items;
-      struct[id] = null;
-      treeFiller(context, currentItem.items);
-    }
-  }
-}
 
 /***/ },
 
@@ -314396,13 +316017,8 @@ var _node = _interopRequireDefault(__webpack_require__(35300));
 var _tree_map = _interopRequireDefault(__webpack_require__(23114));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable max-depth */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const proto = _tree_map.default.prototype;
 const nodeProto = _node.default.prototype;
@@ -314416,17 +316032,19 @@ proto._eventsMap.onSelectionChanged = {
 (0, _helpers.expand)(proto._handlers, 'calculateAdditionalStates', (states, options) => {
   states[2] = options.selectionStyle ? (0, _common.buildRectAppearance)(options.selectionStyle) : {};
 });
-nodeProto.statesMap[2] = nodeProto.statesMap[3] = STATE_CODE;
+nodeProto.statesMap[2] = STATE_CODE;
+nodeProto.statesMap[3] = STATE_CODE;
 nodeProto.additionalStates.push(2);
 (0, _helpers.expand)(proto, '_onNodesCreated', function () {
   this._selectionList.length = 0;
 });
-(0, _helpers.expand)(proto, '_extendProxyType', function (proto) {
+(0, _helpers.expand)(proto, '_extendProxyType', function (proxyProto) {
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- for nested functions
   const that = this;
-  proto.select = function (state) {
+  proxyProto.select = function (state) {
     that._selectNode(this._id, !!state);
   };
-  proto.isSelected = function () {
+  proxyProto.isSelected = function () {
     return that._selectionList.includes(this._id);
   };
   that._selectionList = [];
@@ -314434,29 +316052,35 @@ nodeProto.additionalStates.push(2);
 _tree_map.default.addChange({
   code: 'SELECTION_MODE',
   handler() {
-    const that = this;
-    const option = (0, _utils.normalizeEnum)(that._getOption('selectionMode', true));
-    const selectionList = that._selectionList;
+    const option = (0, _utils.normalizeEnum)(this._getOption('selectionMode', true));
+    const selectionList = this._selectionList;
     let tmp;
-    const mode = option === 'none' ? MODE_NONE : option === 'multiple' ? MODE_MULTIPLE : MODE_SINGLE;
+    let mode = MODE_SINGLE;
+    if (option === 'none') {
+      mode = MODE_NONE;
+    } else if (option === 'multiple') {
+      mode = MODE_MULTIPLE;
+    }
     if (mode === MODE_SINGLE && selectionList.length > 1) {
       tmp = selectionList.pop();
-      that.clearSelection();
+      this.clearSelection();
       selectionList.push(tmp);
     } else if (mode === MODE_NONE) {
-      that.clearSelection();
+      this.clearSelection();
     }
-    that._selectionMode = mode;
+    this._selectionMode = mode;
   },
   isThemeDependent: true,
   isOptionChange: true,
   option: 'selectionMode'
 });
-(0, _helpers.expand)(proto, '_applyTilesAppearance', function () {
-  if (this._selectionList.length) {
-    bringSelectedTilesToForeground(this._nodes, this._selectionList);
-  }
-});
+function leafToFront(content) {
+  content.toForeground();
+}
+function groupToFront(content) {
+  content.outer.toForeground();
+  content.inner.toForeground();
+}
 const tileToFront = [leafToFront, groupToFront];
 function bringSelectedTilesToForeground(nodes, selectionList) {
   let i;
@@ -314467,13 +316091,11 @@ function bringSelectedTilesToForeground(nodes, selectionList) {
     tileToFront[Number(node.isNode())](node.tile);
   }
 }
-function leafToFront(content) {
-  content.toForeground();
-}
-function groupToFront(content) {
-  content.outer.toForeground();
-  content.inner.toForeground();
-}
+(0, _helpers.expand)(proto, '_applyTilesAppearance', function () {
+  if (this._selectionList.length) {
+    bringSelectedTilesToForeground(this._nodes, this._selectionList);
+  }
+});
 proto._applySelectionState = function (index, state) {
   const node = this._nodes[index];
   node.setState(STATE_CODE, state);
@@ -314482,42 +316104,40 @@ proto._applySelectionState = function (index, state) {
   });
 };
 proto._selectNode = function (index, state) {
-  const that = this;
   let selectionList;
   let k;
   let tmp;
-  if (that._selectionMode !== MODE_NONE) {
-    that._context.suspend();
-    selectionList = that._selectionList;
+  if (this._selectionMode !== MODE_NONE) {
+    this._context.suspend();
+    selectionList = this._selectionList;
     k = selectionList.indexOf(index);
     if (state && k === -1) {
-      if (that._selectionMode === MODE_SINGLE) {
+      if (this._selectionMode === MODE_SINGLE) {
         if (selectionList.length) {
           tmp = selectionList.pop();
-          that._applySelectionState(tmp, false);
+          this._applySelectionState(tmp, false);
         }
       }
       selectionList.push(index);
-      that._applySelectionState(index, true);
+      this._applySelectionState(index, true);
     } else if (!state && k >= 0) {
       selectionList.splice(k, 1);
-      that._applySelectionState(index, false);
+      this._applySelectionState(index, false);
     }
-    that._context.resume();
+    this._context.resume();
   }
 };
 proto.clearSelection = function () {
-  const that = this;
-  const selectionList = that._selectionList;
+  const selectionList = this._selectionList;
   let i;
   const ii = selectionList.length;
-  if (that._selectionMode !== MODE_NONE) {
-    that._context.suspend();
+  if (this._selectionMode !== MODE_NONE) {
+    this._context.suspend();
     for (i = 0; i < ii; i += 1) {
-      that._applySelectionState(selectionList[i], false);
+      this._applySelectionState(selectionList[i], false);
     }
     selectionList.length = 0;
-    that._context.resume();
+    this._context.resume();
   }
 };
 
@@ -314537,7 +316157,6 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const proto = _tree_map.default.prototype;
 const nodeProto = _node.default.prototype;
@@ -314559,6 +316178,13 @@ nodeProto.statesMap = {
   0: 0
 };
 nodeProto.additionalStates = [];
+function buildAdditionalStates(states, base, source, list) {
+  let i;
+  const ii = list.length;
+  for (i = 0; i < ii; i += 1) {
+    states[list[i]] = (0, _extend2.extend)({}, base, source[list[i]]);
+  }
+}
 nodeProto._buildState = function (state, extra) {
   const states = {
     0: _buildState(state[0], extra)
@@ -314579,13 +316205,6 @@ nodeProto.setState = function (code, state) {
   }
   this.ctx.change(['TILES']);
 };
-function buildAdditionalStates(states, base, source, list) {
-  let i;
-  const ii = list.length;
-  for (i = 0; i < ii; i += 1) {
-    states[list[i]] = (0, _extend2.extend)({}, base, source[list[i]]);
-  }
-}
 
 /***/ },
 
@@ -314874,16 +316493,15 @@ var _helpers = __webpack_require__(19105);
 var _tooltip = __webpack_require__(94371);
 var _tree_map = _interopRequireDefault(__webpack_require__(23114));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-shadow */
 
 // PLUGINS_SECTION\
 
 const proto = _tree_map.default.prototype;
-(0, _helpers.expand)(proto, '_extendProxyType', function (proto) {
+(0, _helpers.expand)(proto, '_extendProxyType', function (proxyProto) {
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- for nested functions
   const that = this;
-  proto.showTooltip = function (coords) {
+  proxyProto.showTooltip = function (coords) {
     that._showTooltip(this._id, coords);
   };
 });
@@ -314903,11 +316521,10 @@ function getCoords(coords, rect, renderer) {
   return coords || rect && [(rect[0] + rect[2]) / 2 + offset.left, (rect[1] + rect[3]) / 2 + offset.top] || [-1000, -1000];
 }
 proto._showTooltip = function (index, coords) {
-  const that = this;
-  const tooltip = that._tooltip;
-  const node = that._nodes[index];
-  if (that._tooltipIndex === index) {
-    that._moveTooltip(node, coords);
+  const tooltip = this._tooltip;
+  const node = this._nodes[index];
+  if (this._tooltipIndex === index) {
+    this._moveTooltip(node, coords);
     return;
   }
   const callback = result => {
@@ -314917,7 +316534,7 @@ proto._showTooltip = function (index, coords) {
     if (!result) {
       tooltip.hide();
     }
-    that._tooltipIndex = result ? index : -1;
+    this._tooltipIndex = result ? index : -1;
   };
   const xy = getCoords(coords, node.rect, this._renderer);
   callback(tooltip.show({
@@ -314959,7 +316576,6 @@ var _helpers = __webpack_require__(19105);
 var _utils = __webpack_require__(98013);
 var _tree_map = _interopRequireDefault(__webpack_require__(23114));
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
@@ -314977,17 +316593,14 @@ const getDataKey = function () {
   return dataKey;
 };
 (0, _helpers.expand)(proto, '_initCore', function () {
-  const that = this;
   const dataKey = getDataKey();
-  const getProxy = function (index) {
-    return that._nodes[index].proxy;
-  };
-  that._tracker = new _tracker.Tracker({
-    widget: that,
-    root: that._renderer.root,
-    getNode(id) {
+  const getProxy = index => this._nodes[index].proxy;
+  this._tracker = new _tracker.Tracker({
+    widget: this,
+    root: this._renderer.root,
+    getNode: id => {
       const proxy = getProxy(id);
-      const interactWithGroup = (0, _utils.parseScalar)(that._getOption('interactWithGroup', true));
+      const interactWithGroup = (0, _utils.parseScalar)(this._getOption('interactWithGroup', true));
       return interactWithGroup && proxy.isLeaf() && proxy.getParent().isActive() ? proxy.getParent() : proxy;
     },
     getData(e) {
@@ -314996,11 +316609,11 @@ const getDataKey = function () {
       } = e;
       return (target.tagName === 'tspan' ? target.parentNode : target)[dataKey];
     },
-    click(e) {
-      that._eventTrigger('click', e);
+    click: e => {
+      this._eventTrigger('click', e);
     }
   });
-  that._handlers.setTrackerData = function (node, element) {
+  this._handlers.setTrackerData = function (node, element) {
     element.data(dataKey, node._id);
   };
 });
@@ -315603,33 +317216,34 @@ var _renderer = __webpack_require__(15232);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 
 const {
   floor
 } = Math;
 let prepareSegmentRectPoints = function (left, top, width, height, borderOptions) {
-  const maxSW = ~~((width < height ? width : height) / 2);
+  let rectLeft = left;
+  let rectTop = top;
+  let rectWidth = width;
+  let rectHeight = height;
+  const maxSW = ~~((rectWidth < rectHeight ? rectWidth : rectHeight) / 2);
   const sw = borderOptions.width || 0;
   const newSW = sw < maxSW ? sw : maxSW;
-  left += newSW / 2;
-  top += newSW / 2;
-  width -= newSW;
-  height -= newSW;
-  const right = left + width;
-  const bottom = top + height;
+  rectLeft += newSW / 2;
+  rectTop += newSW / 2;
+  rectWidth -= newSW;
+  rectHeight -= newSW;
+  const right = rectLeft + rectWidth;
+  const bottom = rectTop + rectHeight;
   const points = [];
   let segments = [];
   let segmentSequence;
   let visiblyOpt = 0;
   let prevSegmentVisibility = 0;
   const allSegment = {
-    top: [[left, top], [right, top]],
-    right: [[right, top], [right, bottom]],
-    bottom: [[right, bottom], [left, bottom]],
-    left: [[left, bottom], [left, top]]
+    top: [[rectLeft, rectTop], [right, rectTop]],
+    right: [[right, rectTop], [right, bottom]],
+    bottom: [[right, bottom], [rectLeft, bottom]],
+    left: [[rectLeft, bottom], [rectLeft, rectTop]]
   };
   (0, _iterator.each)(allSegment, seg => {
     const visibility = !!borderOptions[seg];
@@ -315653,13 +317267,15 @@ let prepareSegmentRectPoints = function (left, top, width, height, borderOptions
       segments = [];
     }
     if (segmentVisibility) {
-      (0, _iterator.each)(allSegment[seg].slice(prevSegmentVisibility), (_, segment) => {
+      (0, _iterator.each)(allSegment[seg].slice(prevSegmentVisibility), (segmentIndex, segment) => {
         segments = segments.concat(segment);
       });
     }
     prevSegmentVisibility = ~~segmentVisibility;
   });
-  segments.length && points.push(segments);
+  if (segments.length) {
+    points.push(segments);
+  }
   return {
     points: points.length === 1 ? points[0] : points,
     pathType: visiblyOpt === 15 ? 'area' : 'line'
@@ -315696,16 +317312,10 @@ var _utils = __webpack_require__(98013);
 var _utils2 = __webpack_require__(91548);
 /* eslint-disable import/no-import-module-exports */
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-globals */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-/* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable max-classes-per-file */
 
 const _math = Math;
@@ -315748,6 +317358,136 @@ const OFFSET_X = 30.5;
 const OFFSET_Y = 30.5;
 const TOTAL_WIDTH = 61;
 const TOTAL_HEIGHT = 274;
+function disposeCommand(command) {
+  delete command._owner;
+  command.update = function () {};
+  command.finish = function () {};
+}
+class ResetCommand {
+  constructor(owner, command) {
+    this._owner = owner;
+    this._command = command;
+  }
+  update(command) {
+    if (command !== this._command) {
+      disposeCommand(this);
+    }
+  }
+  finish() {
+    const flags = this._owner._flags;
+    this._owner._callbacks.reset(!!(flags & FLAG_CENTERING), !!(flags & FLAG_ZOOMING));
+    disposeCommand(this);
+  }
+}
+ResetCommand.flags = FLAG_CENTERING | FLAG_ZOOMING;
+class MoveCommand {
+  constructor(owner, command) {
+    let commandOwner = owner;
+    this._command = command;
+    let timeout;
+    const interval = 100;
+    let dx = 0;
+    let dy = 0;
+    switch (this._command) {
+      case COMMAND_MOVE_UP:
+        dy = -10;
+        break;
+      case COMMAND_MOVE_RIGHT:
+        dx = 10;
+        break;
+      case COMMAND_MOVE_DOWN:
+        dy = 10;
+        break;
+      case COMMAND_MOVE_LEFT:
+        dx = -10;
+        break;
+      default:
+        break;
+    }
+    function callback() {
+      commandOwner._callbacks.move([dx, dy]);
+      timeout = setTimeout(callback, interval);
+    }
+    this._stop = function () {
+      clearTimeout(timeout);
+      commandOwner._callbacks.endMove();
+      // @ts-expect-error stopping releases the method and the owner
+      this._stop = null;
+      // @ts-expect-error stopping releases the method and the owner
+      commandOwner = null;
+      return this;
+    };
+    commandOwner._callbacks.beginMove();
+    callback();
+  }
+  update(command) {
+    if (this._command !== command) {
+      this.finish();
+    }
+  }
+  finish() {
+    disposeCommand(this._stop());
+  }
+}
+MoveCommand.flags = FLAG_CENTERING;
+class ZoomCommand {
+  constructor(owner, command) {
+    let commandOwner = owner;
+    this._owner = commandOwner;
+    this._command = command;
+    let timeout;
+    const interval = 150;
+    const dZoom = this._command === COMMAND_ZOOM_IN ? 1 : -1;
+    function callback() {
+      commandOwner._adjustZoom(commandOwner._zoomFactor + dZoom);
+      timeout = setTimeout(callback, interval);
+    }
+    this._stop = function () {
+      clearTimeout(timeout);
+      // @ts-expect-error stopping releases the method and the owner
+      this._stop = null;
+      // @ts-expect-error stopping releases the method and the owner
+      commandOwner = null;
+      return this;
+    };
+    callback();
+  }
+  update(command) {
+    if (this._command !== command) {
+      this.finish();
+    }
+  }
+  finish() {
+    this._owner._applyZoom();
+    disposeCommand(this._stop());
+  }
+}
+ZoomCommand.flags = FLAG_ZOOMING;
+class ZoomDragCommand {
+  constructor(owner, command, arg) {
+    this._owner = owner;
+    this._zoomFactor = owner._zoomFactor;
+    this._pos = arg.y;
+  }
+  update(command, arg) {
+    const owner = this._owner;
+    owner._adjustZoom(this._zoomFactor + owner._zoomPartition * (this._pos - arg.y) / owner._sliderLineLength);
+  }
+  finish() {
+    this._owner._applyZoom();
+    disposeCommand(this);
+  }
+}
+ZoomDragCommand.flags = FLAG_ZOOMING;
+let COMMAND_TO_TYPE_MAP = {};
+COMMAND_TO_TYPE_MAP[COMMAND_RESET] = ResetCommand;
+COMMAND_TO_TYPE_MAP[COMMAND_MOVE_DOWN] = MoveCommand;
+COMMAND_TO_TYPE_MAP[COMMAND_MOVE_LEFT] = MoveCommand;
+COMMAND_TO_TYPE_MAP[COMMAND_MOVE_UP] = MoveCommand;
+COMMAND_TO_TYPE_MAP[COMMAND_MOVE_RIGHT] = MoveCommand;
+COMMAND_TO_TYPE_MAP[COMMAND_ZOOM_IN] = ZoomCommand;
+COMMAND_TO_TYPE_MAP[COMMAND_ZOOM_OUT] = ZoomCommand;
+COMMAND_TO_TYPE_MAP[COMMAND_ZOOM_DRAG] = ZoomDragCommand;
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let ControlBar = exports.ControlBar = class ControlBar {
   constructor(parameters) {
@@ -315763,45 +317503,49 @@ let ControlBar = exports.ControlBar = class ControlBar {
     this._root.linkRemove().linkOff();
     this._offProjection();
     this._offTracker();
-    // @ts-expect-error dispose releases the parameters, the root, the subscriptions and the
-    // callbacks
-    this._params = this._root = this._offProjection = this._offTracker = this._callbacks = null;
+    // @ts-expect-error dispose() drops the reference
+    this._params = null;
+    this._root = null;
+    // @ts-expect-error dispose() drops the reference
+    this._offProjection = null;
+    // @ts-expect-error dispose() drops the reference
+    this._offTracker = null;
+    // @ts-expect-error dispose() drops the reference
+    this._callbacks = null;
   }
   _subscribeToProjection(projection) {
-    const that = this;
-    that._offProjection = projection.on({
-      engine() {
-        that._update();
+    const updateZoom = () => {
+      this._adjustZoom(projection.getScaledZoom());
+    };
+    this._offProjection = projection.on({
+      engine: () => {
+        this._update();
       },
       zoom: updateZoom,
-      'max-zoom': function () {
-        that._zoomPartition = projection.getZoomScalePartition();
-        that._sliderUnitLength = that._sliderLineLength / that._zoomPartition;
+      'max-zoom': () => {
+        this._zoomPartition = projection.getZoomScalePartition();
+        this._sliderUnitLength = this._sliderLineLength / this._zoomPartition;
         updateZoom();
       }
     });
-    function updateZoom() {
-      that._adjustZoom(projection.getScaledZoom());
-    }
   }
   _subscribeToTracker(tracker) {
-    const that = this;
     let isActive = false;
-    that._offTracker = tracker.on({
-      start(arg) {
+    this._offTracker = tracker.on({
+      start: arg => {
         isActive = arg.data.name === EVENT_TARGET_TYPE;
         if (isActive) {
-          that._processStart(arg.data.index, arg);
+          this._processStart(arg.data.index, arg);
         }
       },
-      move(arg) {
+      move: arg => {
         if (isActive) {
-          that._processMove(arg.data.index, arg);
+          this._processMove(arg.data.index, arg);
         }
       },
-      end() {
+      end: () => {
         if (isActive) {
-          that._processEnd();
+          this._processEnd();
           isActive = false;
         }
       }
@@ -315835,10 +317579,14 @@ let ControlBar = exports.ControlBar = class ControlBar {
     this._root = renderer.g().attr({
       class: 'dxm-control-bar'
     }).linkOn(container, 'control-bar');
-    const panControl = this._panControl = (0, _utils2.createVisibilityGroup)(renderer, this._root, 'dxm-pan-control');
-    const zoomBar = this._zoomBar = (0, _utils2.createVisibilityGroup)(renderer, this._root, 'dxm-zoom-bar');
-    const trackersPan = this._trackersPan = (0, _utils2.createTracker)(renderer, this._root);
-    const trackersZoom = this._trackersZoom = (0, _utils2.createTracker)(renderer, this._root);
+    const panControl = (0, _utils2.createVisibilityGroup)(renderer, this._root, 'dxm-pan-control');
+    this._panControl = panControl;
+    const zoomBar = (0, _utils2.createVisibilityGroup)(renderer, this._root, 'dxm-zoom-bar');
+    this._zoomBar = zoomBar;
+    const trackersPan = (0, _utils2.createTracker)(renderer, this._root);
+    this._trackersPan = trackersPan;
+    const trackersZoom = (0, _utils2.createTracker)(renderer, this._root);
+    this._trackersZoom = trackersZoom;
     this._createTrackersPan(renderer, dataKey, trackersPan);
     this._createTrackersZoom(renderer, dataKey, trackersZoom);
     this._createPanControl(renderer, dataKey, panControl);
@@ -316014,131 +317762,20 @@ let ControlBar = exports.ControlBar = class ControlBar {
     }
   }
   _processMove(command, arg) {
-    this._command && this._command.update(command, arg);
+    if (this._command) {
+      this._command.update(command, arg);
+    }
   }
   _processEnd() {
-    this._command && this._command.finish();
+    if (this._command) {
+      this._command.finish();
+    }
     this._command = null;
   }
 };
 Object.assign(ControlBar.prototype, {
   _flags: 0
 });
-function disposeCommand(command) {
-  delete command._owner;
-  command.update = function () {};
-  command.finish = function () {};
-}
-class ResetCommand {
-  constructor(owner, command) {
-    this._owner = owner;
-    this._command = command;
-  }
-  update(command) {
-    command !== this._command && disposeCommand(this);
-  }
-  finish() {
-    const flags = this._owner._flags;
-    this._owner._callbacks.reset(!!(flags & FLAG_CENTERING), !!(flags & FLAG_ZOOMING));
-    disposeCommand(this);
-  }
-}
-ResetCommand.flags = FLAG_CENTERING | FLAG_ZOOMING;
-class MoveCommand {
-  constructor(owner, command) {
-    this._command = command;
-    let timeout;
-    const interval = 100;
-    let dx = 0;
-    let dy = 0;
-    switch (this._command) {
-      case COMMAND_MOVE_UP:
-        dy = -10;
-        break;
-      case COMMAND_MOVE_RIGHT:
-        dx = 10;
-        break;
-      case COMMAND_MOVE_DOWN:
-        dy = 10;
-        break;
-      case COMMAND_MOVE_LEFT:
-        dx = -10;
-        break;
-      default:
-        break;
-    }
-    function callback() {
-      owner._callbacks.move([dx, dy]);
-      timeout = setTimeout(callback, interval);
-    }
-    this._stop = function () {
-      clearTimeout(timeout);
-      owner._callbacks.endMove();
-      // @ts-expect-error stopping releases the method and the owner
-      this._stop = owner = null;
-      return this;
-    };
-    owner._callbacks.beginMove();
-    callback();
-  }
-  update(command) {
-    this._command !== command && this.finish();
-  }
-  finish() {
-    disposeCommand(this._stop());
-  }
-}
-MoveCommand.flags = FLAG_CENTERING;
-class ZoomCommand {
-  constructor(owner, command) {
-    this._owner = owner;
-    this._command = command;
-    let timeout;
-    const interval = 150;
-    const dZoom = this._command === COMMAND_ZOOM_IN ? 1 : -1;
-    function callback() {
-      owner._adjustZoom(owner._zoomFactor + dZoom);
-      timeout = setTimeout(callback, interval);
-    }
-    this._stop = function () {
-      clearTimeout(timeout);
-      // @ts-expect-error stopping releases the method and the owner
-      this._stop = owner = null;
-      return this;
-    };
-    callback();
-  }
-  update(command) {
-    this._command !== command && this.finish();
-  }
-  finish() {
-    this._owner._applyZoom();
-    disposeCommand(this._stop());
-  }
-}
-ZoomCommand.flags = FLAG_ZOOMING;
-class ZoomDragCommand {
-  constructor(owner, command, arg) {
-    this._owner = owner;
-    this._zoomFactor = owner._zoomFactor;
-    this._pos = arg.y;
-  }
-  update(command, arg) {
-    const owner = this._owner;
-    owner._adjustZoom(this._zoomFactor + owner._zoomPartition * (this._pos - arg.y) / owner._sliderLineLength);
-  }
-  finish() {
-    this._owner._applyZoom();
-    disposeCommand(this);
-  }
-}
-ZoomDragCommand.flags = FLAG_ZOOMING;
-let COMMAND_TO_TYPE_MAP = {};
-COMMAND_TO_TYPE_MAP[COMMAND_RESET] = ResetCommand;
-COMMAND_TO_TYPE_MAP[COMMAND_MOVE_DOWN] = COMMAND_TO_TYPE_MAP[COMMAND_MOVE_LEFT] = MoveCommand;
-COMMAND_TO_TYPE_MAP[COMMAND_MOVE_UP] = COMMAND_TO_TYPE_MAP[COMMAND_MOVE_RIGHT] = MoveCommand;
-COMMAND_TO_TYPE_MAP[COMMAND_ZOOM_IN] = COMMAND_TO_TYPE_MAP[COMMAND_ZOOM_OUT] = ZoomCommand;
-COMMAND_TO_TYPE_MAP[COMMAND_ZOOM_DRAG] = ZoomDragCommand;
 
 /***/ },
 
@@ -316191,9 +317828,6 @@ Object.defineProperty(exports, "__esModule", ({
 }));
 exports.DataExchanger = void 0;
 var _callbacks = __webpack_require__(772);
-/* eslint-disable no-return-assign */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
-
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let DataExchanger = exports.DataExchanger = class DataExchanger {
   constructor() {
@@ -316206,9 +317840,12 @@ let DataExchanger = exports.DataExchanger = class DataExchanger {
   }
   _get(category, name) {
     const store = this._store[category] || (this._store[category] = {});
-    return store[name] || (store[name] = {
-      callbacks: (0, _callbacks.Callbacks)()
-    });
+    if (!store[name]) {
+      store[name] = {
+        callbacks: (0, _callbacks.Callbacks)()
+      };
+    }
+    return store[name];
   }
   set(category, name, data) {
     const item = this._get(category, name);
@@ -316219,7 +317856,9 @@ let DataExchanger = exports.DataExchanger = class DataExchanger {
   bind(category, name, callback) {
     const item = this._get(category, name);
     item.callbacks.add(callback);
-    item.data && callback(item.data);
+    if (item.data) {
+      callback(item.data);
+    }
     return this;
   }
   unbind(category, name, callback) {
@@ -316244,15 +317883,14 @@ var _callbacks = __webpack_require__(772);
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable no-restricted-syntax */
 /* eslint-disable guard-for-in */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const eventEmitterMethods = {
   _initEvents() {
     const names = this._eventNames;
     let i;
     const ii = names.length;
-    const events = this._events = {};
+    const events = {};
+    this._events = events;
     for (i = 0; i < ii; i += 1) {
       events[names[i]] = (0, _callbacks.Callbacks)();
     }
@@ -316271,12 +317909,12 @@ const eventEmitterMethods = {
     for (name in handlers) {
       events[name].add(handlers[name]);
     }
-    return dispose;
     function dispose() {
       for (name in handlers) {
         events[name].remove(handlers[name]);
       }
     }
+    return dispose;
   },
   _fire(name, arg) {
     this._events[name].fire(arg);
@@ -316301,10 +317939,8 @@ Object.defineProperty(exports, "__esModule", ({
   value: true
 }));
 exports.GestureHandler = void 0;
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-multi-assign */
 const _ln = Math.log;
 const _LN2 = Math.LN2;
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
@@ -316312,7 +317948,8 @@ let GestureHandler = exports.GestureHandler = class GestureHandler {
   constructor(params) {
     this._projection = params.projection;
     this._renderer = params.renderer;
-    this._x = this._y = 0;
+    this._x = 0;
+    this._y = 0;
     this._subscribeToTracker(params.tracker);
   }
   dispose() {
@@ -316321,28 +317958,27 @@ let GestureHandler = exports.GestureHandler = class GestureHandler {
     this._offTracker = null;
   }
   _subscribeToTracker(tracker) {
-    const that = this;
     let isActive = false;
-    that._offTracker = tracker.on({
-      start(arg) {
+    this._offTracker = tracker.on({
+      start: arg => {
         // TODO: This is an implicit dependency on the ControlBar which must be removed
         isActive = arg.data.name !== 'control-bar';
         if (isActive) {
-          that._processStart(arg);
+          this._processStart(arg);
         }
       },
-      move(arg) {
+      move: arg => {
         if (isActive) {
-          that._processMove(arg);
+          this._processMove(arg);
         }
       },
-      end() {
+      end: () => {
         if (isActive) {
-          that._processEnd();
+          this._processEnd();
         }
       },
-      zoom(arg) {
-        that._processZoom(arg);
+      zoom: arg => {
+        this._processZoom(arg);
       }
     });
   }
@@ -316412,13 +318048,8 @@ Object.defineProperty(exports, "__esModule", ({
 exports.LayoutControl = void 0;
 var _iterator = __webpack_require__(80892);
 /* eslint-disable max-depth */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
-/* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable consistent-return */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 
 const _round = Math.round;
 const _min = Math.min;
@@ -316482,7 +318113,9 @@ function createCells(canvas, items) {
       cell.items = itemsList[i];
     } else {
       if (cell.center) {
-        cell.rect[0] = cell.rect[2] = (cell.rect[0] + cell.rect[2]) / 2;
+        const center = (cell.rect[0] + cell.rect[2]) / 2;
+        cell.rect[0] = center;
+        cell.rect[2] = center;
       } else {
         cell.rect[cell.horInversion ? 0 : 2] = cell.rect[cell.horInversion ? 2 : 0];
       }
@@ -316538,16 +318171,6 @@ function adjustCellSizes(cells) {
     }
   });
 }
-function adjustCellsAndApplyLayout(cells, forceMode) {
-  let hasHiddenItems = false;
-  adjustCellSizes(cells);
-  _each(cells, (_, cell) => {
-    if (cell.items) {
-      hasHiddenItems = applyCellLayout(cell, forceMode) || hasHiddenItems;
-    }
-  });
-  return hasHiddenItems;
-}
 function applyCellLayout(cell, forceMode) {
   const cellRect = cell.rect;
   const cellWidth = cellRect[2] - cellRect[0];
@@ -316571,7 +318194,8 @@ function applyCellLayout(cell, forceMode) {
     }
     if (xOffset + item.width > cellWidth) {
       yOffset += currentHeight;
-      xOffset = currentHeight = 0;
+      xOffset = 0;
+      currentHeight = 0;
     }
     if (yOffset + item.height > cellHeight) {
       moves.push(null);
@@ -316587,6 +318211,7 @@ function applyCellLayout(cell, forceMode) {
     totalR = _max(totalR, dx + item.width);
     totalB = _max(totalB, dy + item.height);
     moves.push([dx, dy]);
+    return undefined;
   });
   if (forceMode || !hasHiddenItems) {
     xOffset = 0;
@@ -316608,6 +318233,16 @@ function applyCellLayout(cell, forceMode) {
   }
   return hasHiddenItems;
 }
+function adjustCellsAndApplyLayout(cells, forceMode) {
+  let hasHiddenItems = false;
+  adjustCellSizes(cells);
+  _each(cells, (_, cell) => {
+    if (cell.items) {
+      hasHiddenItems = applyCellLayout(cell, forceMode) || hasHiddenItems;
+    }
+  });
+  return hasHiddenItems;
+}
 function applyLayout(canvas, items) {
   const cells = createCells(canvas, items);
   if (adjustCellsAndApplyLayout(cells)) {
@@ -316617,17 +318252,18 @@ function applyLayout(canvas, items) {
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let LayoutControl = exports.LayoutControl = class LayoutControl {
   constructor(widget) {
-    const that = this;
-    that._items = [];
-    that._suspended = 0;
-    that._widget = widget;
-    that._updateLayout = function () {
-      that._update();
+    this._items = [];
+    this._suspended = 0;
+    this._widget = widget;
+    this._updateLayout = () => {
+      this._update();
     };
   }
   dispose() {
     // @ts-expect-error dispose releases the items and the update callback
-    this._items = this._updateLayout = null;
+    this._items = null;
+    // @ts-expect-error dispose releases the items and the update callback
+    this._updateLayout = null;
   }
   setSize(canvas) {
     this._canvas = canvas;
@@ -316686,12 +318322,10 @@ var _extend2 = __webpack_require__(35306);
 var _iterator = __webpack_require__(80892);
 var _legend = __webpack_require__(56358);
 /* eslint-disable import/no-import-module-exports */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-multi-assign */
 /* eslint-disable max-classes-per-file */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 
@@ -316707,12 +318341,13 @@ function buildData(partition, values, field) {
   const list = [];
   let item;
   for (i = 0; i < ii; i += 1) {
-    // @ts-expect-error the item gets its value, states and visibility right below
-    list[i] = item = {
+    item = {
       start: partition[i],
       end: partition[i + 1],
       index: i
     };
+    // @ts-expect-error the item gets its value, states and visibility right below
+    list[i] = item;
     item[field] = values[i];
     item.states = {
       normal: {
@@ -316743,12 +318378,11 @@ let Legend = class Legend extends _legend.Legend {
         });
       }
     });
-    const that = this;
-    that._params = parameters;
-    that._root = root;
-    parameters.layoutControl.addItem(that);
-    that._onDataChanged = function (data) {
-      that._updateData(data);
+    this._params = parameters;
+    this._root = root;
+    parameters.layoutControl.addItem(this);
+    this._onDataChanged = data => {
+      this._updateData(data);
     };
   }
   dispose() {
@@ -316756,7 +318390,10 @@ let Legend = class Legend extends _legend.Legend {
     this._unbindData();
     this._root.linkRemove().linkOff();
     // @ts-expect-error dispose() drops the references
-    this._params = this._root = this._onDataChanged = null;
+    this._params = null;
+    this._root = null;
+    // @ts-expect-error dispose() drops the references
+    this._onDataChanged = null;
     return super.dispose();
   }
   // This method is called only by the layout
@@ -316812,7 +318449,9 @@ let LegendsControl = exports.LegendsControl = class LegendsControl {
       item.dispose();
     });
     // @ts-expect-error dispose() drops the references
-    this._params = this._items = null;
+    this._params = null;
+    // @ts-expect-error dispose() drops the references
+    this._items = null;
   }
   setOptions(options) {
     const optionList = options && options.length ? options : [];
@@ -316858,17 +318497,9 @@ var _utils = __webpack_require__(98013);
 /* eslint-disable max-depth */
 /* eslint-disable no-bitwise */
 /* eslint-disable prefer-spread */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable max-classes-per-file */
 // @ts-expect-error DataHelperMixin is absent from the common/data d.ts
@@ -316992,7 +318623,10 @@ function unwrapFromDataSource(source) {
 // nothing - callback is not triggered (it is because of charts).
 // So `null` or `undefined` is changed to empty array.
 function wrapToDataSource(option) {
-  return option ? isGeoJsonObject(option) ? [option] : option : [];
+  if (!option) {
+    return [];
+  }
+  return isGeoJsonObject(option) ? [option] : option;
 }
 function customizeHandles(proxies, callback, widget) {
   callback.call(widget, proxies);
@@ -317060,7 +318694,8 @@ let selectStrategy = function (options, data) {
     sample = data.geometry(data.item(0));
     type = strategiesByType[type] ? type : guessTypeByData(sample);
     _extend(strategy, strategiesByType[type]);
-    strategy.fullType = strategy.type = type;
+    strategy.fullType = type;
+    strategy.type = type;
     if (strategiesByGeometry[type]) {
       _extend(strategy, strategiesByGeometry[type](sample));
     }
@@ -317075,6 +318710,96 @@ let selectStrategy = function (options, data) {
 };
 function applyElementState(figure, styles, state, field) {
   figure[field].attr(styles[field][state]);
+}
+function transformList(projection, coordinates) {
+  const output = [];
+  let i;
+  const ii = coordinates.length;
+  let k = 0;
+  output.length = 2 * ii;
+  for (i = 0; i < ii; i += 1) {
+    const [x, y] = projection.transform(coordinates[i]);
+    output[k] = x;
+    output[k + 1] = y;
+    k += 2;
+  }
+  return output;
+}
+function transformPointList(content, projection, coordinates) {
+  const output = [];
+  let i;
+  const ii = coordinates.length;
+  output.length = ii;
+  for (i = 0; i < ii; i += 1) {
+    output[i] = transformList(projection, coordinates[i]);
+  }
+  content.root.attr({
+    points: output
+  });
+}
+function transformAreaLabel(label, projection, coordinates) {
+  const data = projection.transform(coordinates[0]);
+  label.spaceSize = projection.getSquareSize(coordinates[1]);
+  label.text.attr({
+    translateX: data[0],
+    translateY: data[1]
+  });
+  setAreaLabelVisibility(label);
+}
+// http://en.wikipedia.org/wiki/Centroid
+function calculatePolygonCentroid(coordinates) {
+  let i;
+  const {
+    length
+  } = coordinates;
+  let v1;
+  let v2 = coordinates[length - 1];
+  let cross;
+  let cx = 0;
+  let cy = 0;
+  let area = 0;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (i = 0; i < length; i += 1) {
+    v1 = v2;
+    v2 = coordinates[i];
+    cross = v1[0] * v2[1] - v2[0] * v1[1];
+    area += cross;
+    cx += (v1[0] + v2[0]) * cross;
+    cy += (v1[1] + v2[1]) * cross;
+    minX = _min(minX, v2[0]);
+    maxX = _max(maxX, v2[0]);
+    minY = _min(minY, v2[1]);
+    maxY = _max(maxY, v2[1]);
+  }
+  // from centroid coords we need subtract the center of bbox coords to get a good geometrical
+  // center (T312029)
+  return {
+    area: _abs(area) / 2,
+    center: [2 * cx / 3 / area - (minX + maxX) / 2, 2 * cy / 3 / area - (minY + maxY) / 2]
+  };
+}
+// TODO: Optimize!
+// There are redundant iterations in the following cycle - interior holes of a polygon should not be
+// taken into account
+// So there is only centroid to be calculated for each "Polygon"
+function projectAreaLabel(coordinates) {
+  let i;
+  const ii = coordinates.length;
+  let centroid;
+  let resultCentroid;
+  let maxArea = 0;
+  for (i = 0; i < ii; i += 1) {
+    centroid = calculatePolygonCentroid(coordinates[i]);
+    if (centroid.area > maxArea) {
+      maxArea = centroid.area;
+      resultCentroid = centroid;
+    }
+  }
+  // TODO: Move "_sqrt" to the "calculatePolygonCentroid"
+  return resultCentroid ? [resultCentroid.center, [_sqrt(resultCentroid.area), _sqrt(resultCentroid.area)]] : [[], []];
 }
 strategiesByType[TYPE_AREA] = {
   projectLabel: projectAreaLabel,
@@ -317124,6 +318849,80 @@ strategiesByType[TYPE_AREA] = {
   },
   getDefaultColor: _noop
 };
+function transformLineLabel(label, projection, coordinates) {
+  const data = projection.transform(coordinates[0]);
+  label.spaceSize = projection.getSquareSize(coordinates[1]);
+  label.text.attr({
+    translateX: data[0],
+    translateY: data[1]
+  });
+  setLineLabelVisibility(label);
+}
+function findGroupingIndex(value, partition) {
+  let start = 0;
+  let end = partition.length - 1;
+  let index = -1;
+  let middle;
+  if (partition[start] <= value && value <= partition[end]) {
+    if (value === partition[end]) {
+      index = end - 1;
+    } else {
+      while (end - start > 1) {
+        middle = start + end >> 1;
+        if (value < partition[middle]) {
+          end = middle;
+        } else {
+          start = middle;
+        }
+      }
+      index = start;
+    }
+  }
+  return index;
+}
+function calculateLineStringData(coordinates) {
+  let i;
+  const ii = coordinates.length;
+  let v1;
+  let v2 = coordinates[0] || [];
+  let totalLength = 0;
+  const items = [0];
+  let min0 = v2[0];
+  let max0 = v2[0];
+  let min1 = v2[1];
+  let max1 = v2[1];
+  for (i = 1; i < ii; i += 1) {
+    v1 = v2;
+    v2 = coordinates[i];
+    totalLength += _sqrt((v1[0] - v2[0]) * (v1[0] - v2[0]) + (v1[1] - v2[1]) * (v1[1] - v2[1]));
+    items[i] = totalLength;
+    min0 = _min(min0, v2[0]);
+    max0 = _max(max0, v2[0]);
+    min1 = _min(min1, v2[1]);
+    max1 = _max(max1, v2[1]);
+  }
+  i = findGroupingIndex(totalLength / 2, items);
+  v1 = coordinates[i];
+  v2 = coordinates[i + 1];
+  const t = (totalLength / 2 - items[i]) / (items[i + 1] - items[i]);
+  return ii ? [[v1[0] * (1 - t) + v2[0] * t, v1[1] * (1 - t) + v2[1] * t], [max0 - min0, max1 - min1], totalLength] : [];
+}
+function projectLineLabel(coordinates) {
+  let i;
+  const ii = coordinates.length;
+  let maxLength = 0;
+  let data;
+  let resultData;
+  for (i = 0; i < ii; i += 1) {
+    data = calculateLineStringData(coordinates[i]);
+    const length = data[2];
+    if (length > maxLength) {
+      maxLength = length;
+      resultData = data;
+    }
+  }
+  return resultData || [[], []];
+}
 strategiesByType[TYPE_LINE] = {
   projectLabel: projectLineLabel,
   transform: transformPointList,
@@ -317168,6 +318967,16 @@ strategiesByType[TYPE_LINE] = {
   },
   getDefaultColor: _noop
 };
+function projectPoint(projection, coordinates) {
+  return projection.project(coordinates);
+}
+function transformPoint(content, projection, coordinates) {
+  const data = projection.transform(coordinates);
+  content.root.attr({
+    translateX: data[0],
+    translateY: data[1]
+  });
+}
 strategiesByType[TYPE_MARKER] = {
   project: projectPoint,
   transform: transformPoint,
@@ -317205,6 +319014,36 @@ strategiesByType[TYPE_MARKER] = {
     return ctx.params.themeManager.getAccentColor(palette);
   }
 };
+function projectPointList(projection, coordinates) {
+  const output = [];
+  let i;
+  const ii = coordinates.length;
+  output.length = ii;
+  for (i = 0; i < ii; i += 1) {
+    output[i] = projection.project(coordinates[i]);
+  }
+  return output;
+}
+function projectPolygon(projection, coordinates) {
+  const output = [];
+  let i;
+  const ii = coordinates.length;
+  output.length = ii;
+  for (i = 0; i < ii; i += 1) {
+    output[i] = projectPointList(projection, coordinates[i]);
+  }
+  return output;
+}
+function projectMultiPolygon(projection, coordinates) {
+  const output = [];
+  let i;
+  const ii = coordinates.length;
+  output.length = ii;
+  for (i = 0; i < ii; i += 1) {
+    output[i] = projectPolygon(projection, coordinates[i]);
+  }
+  return _concat.apply([], output);
+}
 function projectAreaByGeometry(projection, coordinates) {
   return coordinates[0] && coordinates[0][0] && coordinates[0][0][0] && typeof coordinates[0][0][0][0] === 'number' ? projectMultiPolygon(projection, coordinates) : projectPolygon(projection, coordinates);
 }
@@ -317213,6 +319052,9 @@ strategiesByGeometry[TYPE_AREA] = function () {
     project: projectAreaByGeometry
   };
 };
+function projectLineString(projection, coordinates) {
+  return [projectPointList(projection, coordinates)];
+}
 function projectLineByGeometry(projection, coordinates) {
   return coordinates[0] && coordinates[0][0] && typeof coordinates[0][0][0] === 'number' ? projectPolygon(projection, coordinates) : projectLineString(projection, coordinates);
 }
@@ -317333,7 +319175,8 @@ strategiesByElementType[TYPE_MARKER] = {
     arrange(context, handles) {
       const values = [];
       let i;
-      const ii = values.length = handles.length;
+      const ii = handles.length;
+      values.length = ii;
       const {
         settings
       } = context;
@@ -317504,131 +319347,12 @@ strategiesByElementType[TYPE_MARKER] = {
     }
   }
 };
-function projectPoint(projection, coordinates) {
-  return projection.project(coordinates);
-}
-function projectPointList(projection, coordinates) {
-  const output = [];
-  let i;
-  const ii = output.length = coordinates.length;
-  for (i = 0; i < ii; i += 1) {
-    output[i] = projection.project(coordinates[i]);
-  }
-  return output;
-}
-function projectLineString(projection, coordinates) {
-  return [projectPointList(projection, coordinates)];
-}
-function projectPolygon(projection, coordinates) {
-  const output = [];
-  let i;
-  const ii = output.length = coordinates.length;
-  for (i = 0; i < ii; i += 1) {
-    output[i] = projectPointList(projection, coordinates[i]);
-  }
-  return output;
-}
-function projectMultiPolygon(projection, coordinates) {
-  const output = [];
-  let i;
-  const ii = output.length = coordinates.length;
-  for (i = 0; i < ii; i += 1) {
-    output[i] = projectPolygon(projection, coordinates[i]);
-  }
-  return _concat.apply([], output);
-}
-function transformPoint(content, projection, coordinates) {
-  const data = projection.transform(coordinates);
-  content.root.attr({
-    translateX: data[0],
-    translateY: data[1]
-  });
-}
-function transformList(projection, coordinates) {
-  const output = [];
-  let i;
-  const ii = coordinates.length;
-  let k = 0;
-  output.length = 2 * ii;
-  for (i = 0; i < ii; i += 1) {
-    const [x, y] = projection.transform(coordinates[i]);
-    output[k] = x;
-    output[k + 1] = y;
-    k += 2;
-  }
-  return output;
-}
-function transformPointList(content, projection, coordinates) {
-  const output = [];
-  let i;
-  const ii = output.length = coordinates.length;
-  for (i = 0; i < ii; i += 1) {
-    output[i] = transformList(projection, coordinates[i]);
-  }
-  content.root.attr({
-    points: output
-  });
-}
-function transformAreaLabel(label, projection, coordinates) {
-  const data = projection.transform(coordinates[0]);
-  label.spaceSize = projection.getSquareSize(coordinates[1]);
-  label.text.attr({
-    translateX: data[0],
-    translateY: data[1]
-  });
-  setAreaLabelVisibility(label);
-}
-function transformLineLabel(label, projection, coordinates) {
-  const data = projection.transform(coordinates[0]);
-  label.spaceSize = projection.getSquareSize(coordinates[1]);
-  label.text.attr({
-    translateX: data[0],
-    translateY: data[1]
-  });
-  setLineLabelVisibility(label);
-}
-function getItemSettings(context, proxy, settings) {
-  const result = combineSettings(context.settings, settings);
-  applyGrouping(context.grouping, proxy, result);
-  if (settings.color === undefined && settings.paletteIndex >= 0) {
-    result.color = result._colors[settings.paletteIndex];
-  }
-  return result;
-}
 function applyGrouping(grouping, proxy, settings) {
   _each(grouping, (name, data) => {
     const index = findGroupingIndex(data.callback(proxy, data.field), data.partition);
     if (index >= 0) {
       settings[name] = data.values[index];
     }
-  });
-}
-function findGroupingIndex(value, partition) {
-  let start = 0;
-  let end = partition.length - 1;
-  let index = -1;
-  let middle;
-  if (partition[start] <= value && value <= partition[end]) {
-    if (value === partition[end]) {
-      index = end - 1;
-    } else {
-      while (end - start > 1) {
-        middle = start + end >> 1;
-        if (value < partition[middle]) {
-          end = middle;
-        } else {
-          start = middle;
-        }
-      }
-      index = start;
-    }
-  }
-  return index;
-}
-function raiseChanged(context, handle, state, name) {
-  context.params.eventTrigger(name, {
-    target: handle.proxy,
-    state
   });
 }
 // This is required because `$.extend` cannot be used - because of the `options.data` which is
@@ -317639,6 +319363,20 @@ function combineSettings(common, partial) {
   obj.label = _extend({}, common.label, obj.label);
   obj.label.font = _extend({}, common.label.font, obj.label.font);
   return obj;
+}
+function getItemSettings(context, proxy, settings) {
+  const result = combineSettings(context.settings, settings);
+  applyGrouping(context.grouping, proxy, result);
+  if (settings.color === undefined && settings.paletteIndex >= 0) {
+    result.color = result._colors[settings.paletteIndex];
+  }
+  return result;
+}
+function raiseChanged(context, handle, state, name) {
+  context.params.eventTrigger(name, {
+    target: handle.proxy,
+    state
+  });
 }
 function processCommonSettings(context, options) {
   const {
@@ -317704,11 +319442,11 @@ groupByColor = function (context) {
     return list;
   });
 };
-groupBySize = function (context, valueCallback) {
+groupBySize = function (context, customValueCallback) {
   const {
     settings
   } = context;
-  performGrouping(context, settings.sizeGroups, 'size', valueCallback || settings.sizeGroupingField, count => {
+  performGrouping(context, settings.sizeGroups, 'size', customValueCallback || settings.sizeGroupingField, count => {
     const minSize = settings.minSize > 0 ? _Number(settings.minSize) : 0;
     const maxSize = settings.maxSize >= minSize ? _Number(settings.maxSize) : 0;
     let i = 0;
@@ -317724,12 +319462,13 @@ groupBySize = function (context, valueCallback) {
   });
 };
 function setFlag(flags, flag, state) {
+  let newFlags = flags;
   if (state) {
-    flags |= flag;
+    newFlags |= flag;
   } else {
-    flags &= ~flag;
+    newFlags &= ~flag;
   }
-  return flags;
+  return newFlags;
 }
 function hasFlag(flags, flag) {
   return !!(flags & flag);
@@ -317754,291 +319493,6 @@ function createLayerProxy(layer, name, index) {
   };
   return proxy;
 }
-let MapLayer = class MapLayer {
-  constructor(params, container, name, index) {
-    this._params = params;
-    this._onProjection();
-    this.proxy = createLayerProxy(this, name, index);
-    this._context = {
-      name,
-      layer: this.proxy,
-      renderer: params.renderer,
-      projection: params.projection,
-      params,
-      dataKey: params.dataKey,
-      str: emptyStrategy,
-      hover: false,
-      selection: null,
-      grouping: {},
-      // TODO: Link name should be built upon layer index rather than name
-      root: params.renderer.g().attr({
-        class: 'dxm-layer'
-      }).linkOn(container, name).linkAppend()
-    };
-    this._container = container;
-    this._options = {};
-    // Though the `_handles` field is set in the `_createHandles` it is required here because
-    // projection events are fired before data is set
-    this._handles = [];
-    // The `_data` field may be accessed in the `setOptions` when data is not set
-    this._data = new EmptySource();
-    this._dataSourceLoaded = null;
-  }
-  getDataReadyCallback() {
-    return this._dataSourceLoaded;
-  }
-  _onProjection() {
-    const that = this;
-    that._removeHandlers = that._params.projection.on({
-      engine() {
-        that._project();
-      },
-      screen() {
-        that._transform();
-      },
-      center() {
-        that._transformCore();
-      },
-      zoom() {
-        that._transform();
-      }
-    });
-  }
-  getData() {
-    return this._data;
-  }
-  _dataSourceLoadErrorHandler() {
-    this._dataSourceChangedHandler();
-  }
-  _dataSourceChangedHandler() {
-    this._data = unwrapFromDataSource(this._dataSource && this._dataSource.items());
-    this._update(true);
-  }
-  _dataSourceOptions() {
-    return {
-      paginate: false
-    };
-  }
-  _getSpecificDataSourceOption() {
-    return this._specificDataSourceOption;
-  }
-  _normalizeDataSource(dataSource) {
-    const store = dataSource.store();
-    if (store._loadMode === 'raw') {
-      store._loadMode = undefined;
-    }
-    return dataSource;
-  }
-  _offProjection() {
-    this._removeHandlers();
-    // @ts-expect-error the projection subscription is released
-    this._removeHandlers = null;
-  }
-  dispose() {
-    this._disposeDataSource();
-    this._destroyHandles();
-    dropGrouping(this._context);
-    this._context.root.linkRemove().linkOff();
-    this._context.labelRoot && this._context.labelRoot.linkRemove().linkOff();
-    this._context.str.reset(this._context);
-    this._offProjection();
-    // @ts-expect-error dispose releases the parameters, the container, the context and the proxy
-    this._params = this._container = this._context = this.proxy = null;
-    return this;
-  }
-  setOptions(options) {
-    options = this._options = options || {};
-    this._dataSourceLoaded = (0, _deferred.Deferred)();
-    if ('dataSource' in options && options.dataSource !== this._options_dataSource) {
-      this._options_dataSource = options.dataSource;
-      this._params.notifyDirty();
-      this._specificDataSourceOption = wrapToDataSource(options.dataSource);
-      this._refreshDataSource();
-    } else if (this._data.count() > 0) {
-      this._params.notifyDirty();
-      this._update(options.type !== undefined && options.type !== this._context.str.type || options.elementType !== undefined && options.elementType !== this._context.str.elementType);
-    }
-    this._transformCore();
-  }
-  _update(isContextChanged) {
-    const context = this._context;
-    if (isContextChanged) {
-      context.str.reset(context);
-      context.root.clear();
-      context.labelRoot && context.labelRoot.clear();
-      // T173037; TODO: There is no need to reset the entire tracker - only its memory about items
-      this._params.tracker.reset();
-      this._destroyHandles();
-      context.str = selectStrategy(this._options, this._data);
-      context.str.setup(context);
-      this.proxy.type = context.str.type;
-      this.proxy.elementType = context.str.elementType;
-    }
-    context.settings = processCommonSettings(context, this._options);
-    context.hasSeparateLabel = !!(context.settings.label.enabled && context.str.hasLabelsGroup);
-    context.hover = !!(0, _utils.parseScalar)(context.settings.hoverEnabled, true);
-    // There is intentionally no attempt to preserve previous selection (or part of it)
-    // Otherwise it would require some stack-like structure to keep selected items
-    // Let's not complicate
-    if (context.selection) {
-      _each(context.selection.state, (_, handle) => {
-        handle && handle.resetSelected();
-      });
-    }
-    context.selection = getSelection(context.settings.selectionMode);
-    if (context.hasSeparateLabel) {
-      if (!context.labelRoot) {
-        // TODO: Link name should be built upon layer index rather than name
-        context.labelRoot = context.renderer.g().attr({
-          class: 'dxm-layer-labels'
-        }).linkOn(this._container, {
-          name: `${context.name}-labels`,
-          after: context.name
-        }).linkAppend();
-        this._transformCore();
-      }
-    } else if (context.labelRoot) {
-      context.labelRoot.linkRemove().linkOff();
-      context.labelRoot = null;
-    }
-    if (isContextChanged) {
-      this._createHandles();
-    }
-    dropGrouping(context);
-    context.str.arrange(context, this._handles);
-    context.str.updateGrouping(context);
-    this._updateHandles();
-    this._params.notifyReady();
-    if (this._dataSourceLoaded) {
-      // T890687
-      this._dataSourceLoaded.resolve();
-      this._dataSourceLoaded = null;
-    } else {
-      this._params.dataReady();
-    }
-  }
-  getBounds() {
-    return getMaxBound(this._handles.map(_ref => {
-      let {
-        proxy
-      } = _ref;
-      return proxy.coordinates().map(coords => {
-        if (!_isArray(coords)) {
-          return;
-        }
-        const coordsToBoundsSearch = _isArray(coords[0][0]) ? coords.reduce((ac, val) => ac.concat(val), []) : coords;
-        const initValue = coordsToBoundsSearch[0];
-        return coordsToBoundsSearch.reduce((min, c) => [_min(min[0], c[0]), _min(min[1], c[1]), _max(min[2], c[0]), _max(min[3], c[1])], [initValue[0], initValue[1], initValue[0], initValue[1]]);
-      });
-    }).map(getMaxBound));
-  }
-  _destroyHandles() {
-    this._handles.forEach(h => h.dispose());
-    if (this._context.selection) {
-      this._context.selection.state = {};
-    }
-    this._handles = [];
-  }
-  _createHandles() {
-    const handles = this._handles = [];
-    const data = this._data;
-    let i;
-    const ii = handles.length = data.count();
-    const context = this._context;
-    const {
-      geometry,
-      attributes
-    } = data;
-    let handle;
-    let dataItem;
-    for (i = 0; i < ii; i += 1) {
-      dataItem = data.item(i);
-      handles[i] = new MapLayerElement(context, i, geometry(dataItem), attributes(dataItem));
-    }
-    // Customization must be performed before anything else happens to element (that is the idea of
-    // customization)
-    (0, _type.isFunction)(this._options.customize) && customizeHandles(this.getProxies(), this._options.customize, this._params.widget);
-    for (i = 0; i < ii; i += 1) {
-      handle = handles[i];
-      handle.project();
-      handle.draw();
-      handle.transform();
-    }
-    if (context.selection) {
-      _each(context.selection.state, (_, handle) => {
-        handle && handle.restoreSelected();
-      });
-    }
-  }
-  _updateHandles() {
-    const handles = this._handles;
-    let i;
-    const ii = handles.length;
-    for (i = 0; i < ii; i += 1) {
-      handles[i].refresh();
-    }
-    if (this._context.settings.label.enabled) {
-      for (i = 0; i < ii; i += 1) {
-        handles[i].measureLabel();
-      }
-      for (i = 0; i < ii; i += 1) {
-        handles[i].adjustLabel();
-      }
-    }
-  }
-  _transformCore() {
-    const transform = this._params.projection.getTransform();
-    this._context.root.attr(transform);
-    this._context.labelRoot && this._context.labelRoot.attr(transform);
-  }
-  _project() {
-    const handles = this._handles;
-    let i;
-    const ii = handles.length;
-    for (i = 0; i < ii; i += 1) {
-      handles[i].project();
-    }
-  }
-  _transform() {
-    const handles = this._handles;
-    let i;
-    const ii = handles.length;
-    this._transformCore();
-    for (i = 0; i < ii; i += 1) {
-      handles[i].transform();
-    }
-  }
-  getProxies() {
-    return this._handles.map(p => p.proxy);
-  }
-  getProxy(index) {
-    return this._handles[index].proxy;
-  }
-  raiseClick(i, dxEvent) {
-    this._params.eventTrigger('click', {
-      target: this._handles[i].proxy,
-      event: dxEvent
-    });
-  }
-  hoverItem(i, state) {
-    this._handles[i].setHovered(state);
-  }
-  selectItem(i, state, _noEvent) {
-    this._handles[i].setSelected(state, _noEvent);
-  }
-  clearSelection() {
-    const {
-      selection
-    } = this._context;
-    if (selection) {
-      _each(selection.state, (_, handle) => {
-        handle && handle.setSelected(false);
-      });
-      selection.state = {};
-    }
-  }
-};
-_extend(MapLayer.prototype, _data.DataHelperMixin);
 function createProxy(handle, coords, attrs) {
   const proxy = {
     coordinates() {
@@ -318067,10 +319521,12 @@ function createProxy(handle, coords, attrs) {
 }
 let MapLayerElement = class MapLayerElement {
   constructor(context, index, geometry, attributes) {
-    const proxy = this.proxy = createProxy(this, geometry.coordinates, _extend({}, attributes));
+    const proxy = createProxy(this, geometry.coordinates, _extend({}, attributes));
+    this.proxy = proxy;
     this._ctx = context;
     this._index = index;
-    this._fig = this._label = null;
+    this._fig = null;
+    this._label = null;
     this._state = STATE_DEFAULT;
     this._coordinates = geometry.coordinates;
     this._settings = {
@@ -318088,7 +319544,14 @@ let MapLayerElement = class MapLayerElement {
   }
   dispose() {
     // @ts-expect-error dispose releases the references
-    this._ctx = this.proxy = this._settings = this._fig = this._label = this._data = null;
+    this._ctx = null;
+    // @ts-expect-error dispose releases the references
+    this.proxy = null;
+    this._settings = null;
+    this._fig = null;
+    this._label = null;
+    // @ts-expect-error dispose releases the references
+    this._data = null;
     return this;
   }
   project() {
@@ -318130,13 +319593,14 @@ let MapLayerElement = class MapLayerElement {
     let label = this._label;
     if (context.settings.label.enabled) {
       if (!label) {
-        label = this._label = {
+        label = {
           root: context.labelRoot || this._fig.root,
           text: context.renderer.text().attr({
             class: 'dxm-label'
           }),
           size: [0, 0]
         };
+        this._label = label;
         if (context.hasSeparateLabel) {
           this._projectLabel();
           this._transformLabel();
@@ -318202,7 +319666,11 @@ let MapLayerElement = class MapLayerElement {
     const {
       root
     } = this._fig;
-    this._state ? root.toForeground() : root.toBackground();
+    if (this._state) {
+      root.toForeground();
+    } else {
+      root.toBackground();
+    }
   }
   setHovered(state) {
     const currentState = hasFlag(this._state, STATE_HOVERED);
@@ -318251,104 +319719,312 @@ let MapLayerElement = class MapLayerElement {
     this._fig.root.toForeground();
   }
 };
-// http://en.wikipedia.org/wiki/Centroid
-function calculatePolygonCentroid(coordinates) {
-  let i;
-  const {
-    length
-  } = coordinates;
-  let v1;
-  let v2 = coordinates[length - 1];
-  let cross;
-  let cx = 0;
-  let cy = 0;
-  let area = 0;
-  let minX = Infinity;
-  let maxX = -Infinity;
-  let minY = Infinity;
-  let maxY = -Infinity;
-  for (i = 0; i < length; i += 1) {
-    v1 = v2;
-    v2 = coordinates[i];
-    cross = v1[0] * v2[1] - v2[0] * v1[1];
-    area += cross;
-    cx += (v1[0] + v2[0]) * cross;
-    cy += (v1[1] + v2[1]) * cross;
-    minX = _min(minX, v2[0]);
-    maxX = _max(maxX, v2[0]);
-    minY = _min(minY, v2[1]);
-    maxY = _max(maxY, v2[1]);
+let MapLayer = class MapLayer {
+  constructor(params, container, name, index) {
+    this._params = params;
+    this._onProjection();
+    this.proxy = createLayerProxy(this, name, index);
+    this._context = {
+      name,
+      layer: this.proxy,
+      renderer: params.renderer,
+      projection: params.projection,
+      params,
+      dataKey: params.dataKey,
+      str: emptyStrategy,
+      hover: false,
+      selection: null,
+      grouping: {},
+      // TODO: Link name should be built upon layer index rather than name
+      root: params.renderer.g().attr({
+        class: 'dxm-layer'
+      }).linkOn(container, name).linkAppend()
+    };
+    this._container = container;
+    this._options = {};
+    // Though the `_handles` field is set in the `_createHandles` it is required here because
+    // projection events are fired before data is set
+    this._handles = [];
+    // The `_data` field may be accessed in the `setOptions` when data is not set
+    this._data = new EmptySource();
+    this._dataSourceLoaded = null;
   }
-  // from centroid coords we need subtract the center of bbox coords to get a good geometrical
-  // center (T312029)
-  return {
-    area: _abs(area) / 2,
-    center: [2 * cx / 3 / area - (minX + maxX) / 2, 2 * cy / 3 / area - (minY + maxY) / 2]
-  };
-}
-function calculateLineStringData(coordinates) {
-  let i;
-  const ii = coordinates.length;
-  let v1;
-  let v2 = coordinates[0] || [];
-  let totalLength = 0;
-  const items = [0];
-  let min0 = v2[0];
-  let max0 = v2[0];
-  let min1 = v2[1];
-  let max1 = v2[1];
-  for (i = 1; i < ii; i += 1) {
-    v1 = v2;
-    v2 = coordinates[i];
-    totalLength += _sqrt((v1[0] - v2[0]) * (v1[0] - v2[0]) + (v1[1] - v2[1]) * (v1[1] - v2[1]));
-    items[i] = totalLength;
-    min0 = _min(min0, v2[0]);
-    max0 = _max(max0, v2[0]);
-    min1 = _min(min1, v2[1]);
-    max1 = _max(max1, v2[1]);
+  getDataReadyCallback() {
+    return this._dataSourceLoaded;
   }
-  i = findGroupingIndex(totalLength / 2, items);
-  v1 = coordinates[i];
-  v2 = coordinates[i + 1];
-  const t = (totalLength / 2 - items[i]) / (items[i + 1] - items[i]);
-  return ii ? [[v1[0] * (1 - t) + v2[0] * t, v1[1] * (1 - t) + v2[1] * t], [max0 - min0, max1 - min1], totalLength] : [];
-}
-// TODO: Optimize!
-// There are redundant iterations in the following cycle - interior holes of a polygon should not be
-// taken into account
-// So there is only centroid to be calculated for each "Polygon"
-function projectAreaLabel(coordinates) {
-  let i;
-  const ii = coordinates.length;
-  let centroid;
-  let resultCentroid;
-  let maxArea = 0;
-  for (i = 0; i < ii; i += 1) {
-    centroid = calculatePolygonCentroid(coordinates[i]);
-    if (centroid.area > maxArea) {
-      maxArea = centroid.area;
-      resultCentroid = centroid;
+  _onProjection() {
+    this._removeHandlers = this._params.projection.on({
+      engine: () => {
+        this._project();
+      },
+      screen: () => {
+        this._transform();
+      },
+      center: () => {
+        this._transformCore();
+      },
+      zoom: () => {
+        this._transform();
+      }
+    });
+  }
+  getData() {
+    return this._data;
+  }
+  _dataSourceLoadErrorHandler() {
+    this._dataSourceChangedHandler();
+  }
+  _dataSourceChangedHandler() {
+    this._data = unwrapFromDataSource(this._dataSource && this._dataSource.items());
+    this._update(true);
+  }
+  _dataSourceOptions() {
+    return {
+      paginate: false
+    };
+  }
+  _getSpecificDataSourceOption() {
+    return this._specificDataSourceOption;
+  }
+  _normalizeDataSource(dataSource) {
+    const store = dataSource.store();
+    if (store._loadMode === 'raw') {
+      store._loadMode = undefined;
+    }
+    return dataSource;
+  }
+  _offProjection() {
+    this._removeHandlers();
+    // @ts-expect-error the projection subscription is released
+    this._removeHandlers = null;
+  }
+  dispose() {
+    this._disposeDataSource();
+    this._destroyHandles();
+    dropGrouping(this._context);
+    this._context.root.linkRemove().linkOff();
+    if (this._context.labelRoot) {
+      this._context.labelRoot.linkRemove().linkOff();
+    }
+    this._context.str.reset(this._context);
+    this._offProjection();
+    // @ts-expect-error dispose releases the parameters, the container, the context and the proxy
+    this._params = null;
+    this._container = null;
+    // @ts-expect-error dispose releases the parameters, the container, the context and the proxy
+    this._context = null;
+    // @ts-expect-error dispose releases the parameters, the container, the context and the proxy
+    this.proxy = null;
+    return this;
+  }
+  setOptions(options) {
+    const layerOptions = options || {};
+    this._options = layerOptions;
+    this._dataSourceLoaded = (0, _deferred.Deferred)();
+    if ('dataSource' in layerOptions && layerOptions.dataSource !== this._options_dataSource) {
+      this._options_dataSource = layerOptions.dataSource;
+      this._params.notifyDirty();
+      this._specificDataSourceOption = wrapToDataSource(layerOptions.dataSource);
+      this._refreshDataSource();
+    } else if (this._data.count() > 0) {
+      this._params.notifyDirty();
+      this._update(layerOptions.type !== undefined && layerOptions.type !== this._context.str.type || layerOptions.elementType !== undefined && layerOptions.elementType !== this._context.str.elementType);
+    }
+    this._transformCore();
+  }
+  _update(isContextChanged) {
+    const context = this._context;
+    if (isContextChanged) {
+      context.str.reset(context);
+      context.root.clear();
+      if (context.labelRoot) {
+        context.labelRoot.clear();
+      }
+      // T173037; TODO: There is no need to reset the entire tracker - only its memory about items
+      this._params.tracker.reset();
+      this._destroyHandles();
+      context.str = selectStrategy(this._options, this._data);
+      context.str.setup(context);
+      this.proxy.type = context.str.type;
+      this.proxy.elementType = context.str.elementType;
+    }
+    context.settings = processCommonSettings(context, this._options);
+    context.hasSeparateLabel = !!(context.settings.label.enabled && context.str.hasLabelsGroup);
+    context.hover = !!(0, _utils.parseScalar)(context.settings.hoverEnabled, true);
+    // There is intentionally no attempt to preserve previous selection (or part of it)
+    // Otherwise it would require some stack-like structure to keep selected items
+    // Let's not complicate
+    if (context.selection) {
+      _each(context.selection.state, (_, handle) => {
+        if (handle) {
+          handle.resetSelected();
+        }
+      });
+    }
+    context.selection = getSelection(context.settings.selectionMode);
+    if (context.hasSeparateLabel) {
+      if (!context.labelRoot) {
+        // TODO: Link name should be built upon layer index rather than name
+        context.labelRoot = context.renderer.g().attr({
+          class: 'dxm-layer-labels'
+        }).linkOn(this._container, {
+          name: `${context.name}-labels`,
+          after: context.name
+        }).linkAppend();
+        this._transformCore();
+      }
+    } else if (context.labelRoot) {
+      context.labelRoot.linkRemove().linkOff();
+      context.labelRoot = null;
+    }
+    if (isContextChanged) {
+      this._createHandles();
+    }
+    dropGrouping(context);
+    context.str.arrange(context, this._handles);
+    context.str.updateGrouping(context);
+    this._updateHandles();
+    this._params.notifyReady();
+    if (this._dataSourceLoaded) {
+      // T890687
+      this._dataSourceLoaded.resolve();
+      this._dataSourceLoaded = null;
+    } else {
+      this._params.dataReady();
     }
   }
-  // TODO: Move "_sqrt" to the "calculatePolygonCentroid"
-  return resultCentroid ? [resultCentroid.center, [_sqrt(resultCentroid.area), _sqrt(resultCentroid.area)]] : [[], []];
-}
-function projectLineLabel(coordinates) {
-  let i;
-  const ii = coordinates.length;
-  let maxLength = 0;
-  let data;
-  let resultData;
-  for (i = 0; i < ii; i += 1) {
-    data = calculateLineStringData(coordinates[i]);
-    const length = data[2];
-    if (length > maxLength) {
-      maxLength = length;
-      resultData = data;
+  getBounds() {
+    return getMaxBound(this._handles.map(_ref => {
+      let {
+        proxy
+      } = _ref;
+      return proxy.coordinates().map(coords => {
+        if (!_isArray(coords)) {
+          return undefined;
+        }
+        const coordsToBoundsSearch = _isArray(coords[0][0]) ? coords.reduce((ac, val) => ac.concat(val), []) : coords;
+        const initValue = coordsToBoundsSearch[0];
+        return coordsToBoundsSearch.reduce((min, c) => [_min(min[0], c[0]), _min(min[1], c[1]), _max(min[2], c[0]), _max(min[3], c[1])], [initValue[0], initValue[1], initValue[0], initValue[1]]);
+      });
+    }).map(getMaxBound));
+  }
+  _destroyHandles() {
+    this._handles.forEach(h => h.dispose());
+    if (this._context.selection) {
+      this._context.selection.state = {};
+    }
+    this._handles = [];
+  }
+  _createHandles() {
+    const handles = [];
+    this._handles = handles;
+    const data = this._data;
+    let i;
+    const ii = data.count();
+    handles.length = ii;
+    const context = this._context;
+    const {
+      geometry,
+      attributes
+    } = data;
+    let handle;
+    let dataItem;
+    for (i = 0; i < ii; i += 1) {
+      dataItem = data.item(i);
+      handles[i] = new MapLayerElement(context, i, geometry(dataItem), attributes(dataItem));
+    }
+    // Customization must be performed before anything else happens to element (that is the idea of
+    // customization)
+    if ((0, _type.isFunction)(this._options.customize)) {
+      customizeHandles(this.getProxies(), this._options.customize, this._params.widget);
+    }
+    for (i = 0; i < ii; i += 1) {
+      handle = handles[i];
+      handle.project();
+      handle.draw();
+      handle.transform();
+    }
+    if (context.selection) {
+      _each(context.selection.state, (_, selectedHandle) => {
+        if (selectedHandle) {
+          selectedHandle.restoreSelected();
+        }
+      });
     }
   }
-  return resultData || [[], []];
-}
+  _updateHandles() {
+    const handles = this._handles;
+    let i;
+    const ii = handles.length;
+    for (i = 0; i < ii; i += 1) {
+      handles[i].refresh();
+    }
+    if (this._context.settings.label.enabled) {
+      for (i = 0; i < ii; i += 1) {
+        handles[i].measureLabel();
+      }
+      for (i = 0; i < ii; i += 1) {
+        handles[i].adjustLabel();
+      }
+    }
+  }
+  _transformCore() {
+    const transform = this._params.projection.getTransform();
+    this._context.root.attr(transform);
+    if (this._context.labelRoot) {
+      this._context.labelRoot.attr(transform);
+    }
+  }
+  _project() {
+    const handles = this._handles;
+    let i;
+    const ii = handles.length;
+    for (i = 0; i < ii; i += 1) {
+      handles[i].project();
+    }
+  }
+  _transform() {
+    const handles = this._handles;
+    let i;
+    const ii = handles.length;
+    this._transformCore();
+    for (i = 0; i < ii; i += 1) {
+      handles[i].transform();
+    }
+  }
+  getProxies() {
+    return this._handles.map(p => p.proxy);
+  }
+  getProxy(index) {
+    return this._handles[index].proxy;
+  }
+  raiseClick(i, dxEvent) {
+    this._params.eventTrigger('click', {
+      target: this._handles[i].proxy,
+      event: dxEvent
+    });
+  }
+  hoverItem(i, state) {
+    this._handles[i].setHovered(state);
+  }
+  selectItem(i, state, _noEvent) {
+    this._handles[i].setSelected(state, _noEvent);
+  }
+  clearSelection() {
+    const {
+      selection
+    } = this._context;
+    if (selection) {
+      _each(selection.state, (_, handle) => {
+        if (handle) {
+          handle.setSelected(false);
+        }
+      });
+      selection.state = {};
+    }
+  }
+};
+_extend(MapLayer.prototype, _data.DataHelperMixin);
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let MapLayerCollection = exports.MapLayerCollection = class MapLayerCollection {
   constructor(params) {
@@ -318377,18 +320053,24 @@ let MapLayerCollection = exports.MapLayerCollection = class MapLayerCollection {
     this._clip.dispose();
     this._layers.forEach(l => l.dispose());
     this._offTracker();
-    // @ts-expect-error dispose releases the parameters, the subscription, the layers and the
-    // elements
-    this._params = this._offTracker = this._layers = this._layerByName = null;
-    this._clip = this._background = this._container = null;
+    // @ts-expect-error dispose() drops the reference
+    this._params = null;
+    // @ts-expect-error dispose() drops the reference
+    this._offTracker = null;
+    // @ts-expect-error dispose() drops the reference
+    this._layers = null;
+    // @ts-expect-error dispose() drops the reference
+    this._layerByName = null;
+    this._clip = null;
+    this._background = null;
+    this._container = null;
   }
   _subscribeToTracker(tracker, renderer, eventTrigger) {
-    const that = this;
-    that._offTracker = tracker.on({
-      click(arg) {
+    this._offTracker = tracker.on({
+      click: arg => {
         // TODO: Adjust `x` and `y` inside the Tracker
         const offset = renderer.getRootOffset();
-        const layer = that.byName(arg.data.name);
+        const layer = this.byName(arg.data.name);
         arg.$event.x = arg.x - offset.left;
         arg.$event.y = arg.y - offset.top;
         // TODO: Remove the "raiseClick" method
@@ -318400,14 +320082,14 @@ let MapLayerCollection = exports.MapLayerCollection = class MapLayerCollection {
           });
         }
       },
-      'hover-on': function (arg) {
-        const layer = that.byName(arg.data.name);
+      'hover-on': arg => {
+        const layer = this.byName(arg.data.name);
         if (layer) {
           layer.hoverItem(arg.data.index, true);
         }
       },
-      'hover-off': function (arg) {
-        const layer = that.byName(arg.data.name);
+      'hover-off': arg => {
+        const layer = this.byName(arg.data.name);
         if (layer) {
           layer.hoverItem(arg.data.index, false);
         }
@@ -318415,7 +320097,14 @@ let MapLayerCollection = exports.MapLayerCollection = class MapLayerCollection {
     });
   }
   setOptions(options) {
-    const optionList = options ? _isArray(options) ? options : [options] : [];
+    let optionList;
+    if (!options) {
+      optionList = [];
+    } else if (_isArray(options)) {
+      optionList = options;
+    } else {
+      optionList = [options];
+    }
     let layers = this._layers;
     let readyCallbacks = [];
     const needToCreateLayers = optionList.length !== layers.length || layers.some((l, i) => {
@@ -318425,11 +320114,14 @@ let MapLayerCollection = exports.MapLayerCollection = class MapLayerCollection {
     if (needToCreateLayers) {
       this._params.tracker.reset();
       this._layers.forEach(l => l.dispose());
-      const layerByName = this._layerByName = {};
-      this._layers = layers = [];
+      const layerByName = {};
+      this._layerByName = layerByName;
+      layers = [];
+      this._layers = layers;
       for (let i = 0, ii = optionList.length; i < ii; i += 1) {
         const name = getName(optionList, i) || `map-layer-${i}`;
-        const layer = layers[i] = new MapLayer(this._params, this._container, name, i);
+        const layer = new MapLayer(this._params, this._container, name, i);
+        layers[i] = layer;
         layerByName[name] = layer;
       }
     }
@@ -318437,7 +320129,9 @@ let MapLayerCollection = exports.MapLayerCollection = class MapLayerCollection {
       l.setOptions(optionList[i]);
     });
     readyCallbacks = layers.map(l => l.getDataReadyCallback());
-    readyCallbacks.length && _deferred.when.apply(undefined, readyCallbacks).done(this._dataReady);
+    if (readyCallbacks.length) {
+      _deferred.when.apply(undefined, readyCallbacks).done(this._dataReady);
+    }
   }
   _updateClip() {
     const rect = this._rect;
@@ -318573,14 +320267,9 @@ exports.projection = exports.Projection = void 0;
 var _extend = __webpack_require__(35306);
 var _event_emitter = __webpack_require__(13612);
 /* eslint-disable no-bitwise */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable @typescript-eslint/no-shadow */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable max-classes-per-file */
 
@@ -318613,8 +320302,128 @@ function parseAndClamp(value, minValue, maxValue, defaultValue) {
 function parseAndClampArray(value, minValue, maxValue, defaultValue) {
   return [parseAndClamp(value[0], minValue[0], maxValue[0], defaultValue[0]), parseAndClamp(value[1], minValue[1], maxValue[1], defaultValue[1])];
 }
+function returnArray(value) {
+  return () => value.slice();
+}
+function findMinMax(p1, p2) {
+  return {
+    min: [_min(p1[0], p2[0]), _min(p1[1], p2[1])],
+    max: [_max(p1[0], p2[0]), _max(p1[1], p2[1])]
+  };
+}
+function setMinMax(engine, p1, p2) {
+  const {
+    min,
+    max
+  } = findMinMax(p1, p2);
+  engine.min = returnArray(min);
+  engine.max = returnArray(max);
+}
+function invertVerticalAxis(pair) {
+  return [pair[0], -pair[1]];
+}
+function createProjectMethod(method) {
+  return arg => invertVerticalAxis(method(arg));
+}
+function createUnprojectMethod(method) {
+  return arg => method(invertVerticalAxis(arg));
+}
+function returnValue(value) {
+  return () => value;
+}
+function createProjectUnprojectMethods(project, unproject, p1, p2, delta) {
+  const x0 = (p1[0] + p2[0]) / 2 - delta / 2;
+  const y0 = (p1[1] + p2[1]) / 2 - delta / 2;
+  const k = 2 / delta;
+  return {
+    to(coordinates) {
+      const [projectedX, projectedY] = project(coordinates);
+      return [-1 + (projectedX - x0) * k, -1 + (projectedY - y0) * k];
+    },
+    from(coordinates) {
+      return unproject([x0 + (coordinates[0] + 1) / k, y0 + (coordinates[1] + 1) / k]);
+    }
+  };
+}
+const Engine = class {
+  constructor(parameters) {
+    const project = createProjectMethod(parameters.to);
+    const unproject = parameters.from ? createUnprojectMethod(parameters.from) : returnValue(DEFAULT_CENTER);
+    this.project = project;
+    this.unproject = unproject;
+    this.original = returnValue(this);
+    this.source = function () {
+      return (0, _extend.extend)({}, parameters);
+    };
+    this.isInvertible = returnValue(!!parameters.from);
+    this.ar = returnValue(parameters.aspectRatio > 0 ? _Number(parameters.aspectRatio) : 1);
+    this.center = returnArray(unproject([0, 0]));
+    setMinMax(this, [unproject([-1, 0])[0], unproject([0, +1])[1]], [unproject([+1, 0])[0], unproject([0, -1])[1]]);
+  }
+  aspectRatio(aspectRatio) {
+    const engine = new Engine((0, _extend.extend)(this.source(), {
+      aspectRatio
+    }));
+    engine.original = this.original;
+    engine.min = this.min;
+    engine.max = this.max;
+    return engine;
+  }
+  bounds(bounds) {
+    const projectionBounds = bounds || [];
+    const parameters = this.source();
+    const min = this.min();
+    const max = this.max();
+    const b1 = parseAndClampArray([projectionBounds[0], projectionBounds[1]], min, max, min);
+    const b2 = parseAndClampArray([projectionBounds[2], projectionBounds[3]], min, max, max);
+    const p1 = parameters.to(b1);
+    const p2 = parameters.to(b2);
+    const delta = _min(_abs(p2[0] - p1[0]) > MIN_BOUNDS_RANGE ? _abs(p2[0] - p1[0]) : 2, _abs(p2[1] - p1[1]) > MIN_BOUNDS_RANGE ? _abs(p2[1] - p1[1]) : 2);
+    if (delta < 2) {
+      (0, _extend.extend)(parameters, createProjectUnprojectMethods(parameters.to, parameters.from, p1, p2, delta));
+    }
+    const engine = new Engine(parameters);
+    engine.original = this.original;
+    setMinMax(engine, b1, b2);
+    return engine;
+  }
+};
+const projection = function (parameters) {
+  return parameters && parameters.to ? new Engine(parameters) : null;
+};
+exports.projection = projection;
+const projectionsCache = {};
+projection.get = function (name) {
+  return projectionsCache[name] || null;
+};
+projection.add = function (name, engine) {
+  const projectionEngine = engine instanceof Engine && engine || projection(engine);
+  if (!projectionsCache[name] && projectionEngine) {
+    projectionsCache[name] = projectionEngine;
+  }
+  return projection; // For chaining
+};
 function getEngine(engine) {
   return engine instanceof Engine && engine || projection.get(engine) || projection(engine) || projection.get(DEFAULT_ENGINE_NAME);
+}
+function selectFarthestPoint(point1, point2, basePoint1, basePoint2) {
+  const basePoint = (basePoint1 + basePoint2) / 2;
+  return _abs(point1 - basePoint) > _abs(point2 - basePoint) ? point1 : point2;
+}
+function selectClosestPoint(point1, point2, basePoint1, basePoint2) {
+  const basePoint = (basePoint1 + basePoint2) / 2;
+  return _abs(point1 - basePoint) < _abs(point2 - basePoint) ? point1 : point2;
+}
+function getZoomAndCenterFromViewport(project, unproject, viewport) {
+  const lt = project([viewport[0], viewport[3]]);
+  const lb = project([viewport[0], viewport[1]]);
+  const rt = project([viewport[2], viewport[3]]);
+  const rb = project([viewport[2], viewport[1]]);
+  const l = selectClosestPoint(lt[0], lb[0], rt[0], rb[0]);
+  const r = selectClosestPoint(rt[0], rb[0], lt[0], lb[0]);
+  const t = selectClosestPoint(lt[1], rt[1], lb[1], rb[1]);
+  const b = selectClosestPoint(lb[1], rb[1], lt[1], rt[1]);
+  return [2 / _max(_abs(l - r), _abs(t - b)), unproject([(l + r) / 2, (t + b) / 2])];
 }
 // eslint-disable-next-line import/no-mutable-exports -- description seam for tests
 let Projection = exports.Projection = class Projection {
@@ -318721,7 +320530,8 @@ let Projection = exports.Projection = class Projection {
   }
   _changeZoom(value) {
     const oldZoom = this._zoom;
-    const newZoom = this._zoom = parseAndClamp(value, this._minZoom, this._maxZoom, this._minZoom);
+    const newZoom = parseAndClamp(value, this._minZoom, this._maxZoom, this._minZoom);
+    this._zoom = newZoom;
     const isChanged = !floatsEqual(oldZoom, newZoom);
     if (isChanged) {
       this._adjustCenter();
@@ -318775,7 +320585,8 @@ let Projection = exports.Projection = class Projection {
   _changeCenter(value) {
     const engine = this._engine;
     const oldCenter = this._center;
-    const newCenter = this._center = parseAndClampArray(value, engine.min(), engine.max(), engine.center());
+    const newCenter = parseAndClampArray(value, engine.min(), engine.max(), engine.center());
+    this._center = newCenter;
     const isChanged = !arraysEqual(oldCenter, newCenter);
     if (isChanged) {
       this._adjustCenter();
@@ -318864,127 +320675,6 @@ Object.assign(Projection.prototype, {
   _eventNames: ['engine', 'screen', 'center', 'zoom', 'max-zoom']
 });
 (0, _event_emitter.makeEventEmitter)(Projection);
-function selectFarthestPoint(point1, point2, basePoint1, basePoint2) {
-  const basePoint = (basePoint1 + basePoint2) / 2;
-  return _abs(point1 - basePoint) > _abs(point2 - basePoint) ? point1 : point2;
-}
-function selectClosestPoint(point1, point2, basePoint1, basePoint2) {
-  const basePoint = (basePoint1 + basePoint2) / 2;
-  return _abs(point1 - basePoint) < _abs(point2 - basePoint) ? point1 : point2;
-}
-function getZoomAndCenterFromViewport(project, unproject, viewport) {
-  const lt = project([viewport[0], viewport[3]]);
-  const lb = project([viewport[0], viewport[1]]);
-  const rt = project([viewport[2], viewport[3]]);
-  const rb = project([viewport[2], viewport[1]]);
-  const l = selectClosestPoint(lt[0], lb[0], rt[0], rb[0]);
-  const r = selectClosestPoint(rt[0], rb[0], lt[0], lb[0]);
-  const t = selectClosestPoint(lt[1], rt[1], lb[1], rb[1]);
-  const b = selectClosestPoint(lb[1], rb[1], lt[1], rt[1]);
-  return [2 / _max(_abs(l - r), _abs(t - b)), unproject([(l + r) / 2, (t + b) / 2])];
-}
-function setMinMax(engine, p1, p2) {
-  const {
-    min,
-    max
-  } = findMinMax(p1, p2);
-  engine.min = returnArray(min);
-  engine.max = returnArray(max);
-}
-const Engine = class {
-  constructor(parameters) {
-    const that = this;
-    const project = createProjectMethod(parameters.to);
-    const unproject = parameters.from ? createUnprojectMethod(parameters.from) : returnValue(DEFAULT_CENTER);
-    that.project = project;
-    that.unproject = unproject;
-    that.original = returnValue(that);
-    that.source = function () {
-      return (0, _extend.extend)({}, parameters);
-    };
-    that.isInvertible = returnValue(!!parameters.from);
-    that.ar = returnValue(parameters.aspectRatio > 0 ? _Number(parameters.aspectRatio) : 1);
-    that.center = returnArray(unproject([0, 0]));
-    setMinMax(that, [unproject([-1, 0])[0], unproject([0, +1])[1]], [unproject([+1, 0])[0], unproject([0, -1])[1]]);
-  }
-  aspectRatio(aspectRatio) {
-    const engine = new Engine((0, _extend.extend)(this.source(), {
-      aspectRatio
-    }));
-    engine.original = this.original;
-    engine.min = this.min;
-    engine.max = this.max;
-    return engine;
-  }
-  bounds(bounds) {
-    bounds = bounds || [];
-    const parameters = this.source();
-    const min = this.min();
-    const max = this.max();
-    const b1 = parseAndClampArray([bounds[0], bounds[1]], min, max, min);
-    const b2 = parseAndClampArray([bounds[2], bounds[3]], min, max, max);
-    const p1 = parameters.to(b1);
-    const p2 = parameters.to(b2);
-    const delta = _min(_abs(p2[0] - p1[0]) > MIN_BOUNDS_RANGE ? _abs(p2[0] - p1[0]) : 2, _abs(p2[1] - p1[1]) > MIN_BOUNDS_RANGE ? _abs(p2[1] - p1[1]) : 2);
-    if (delta < 2) {
-      (0, _extend.extend)(parameters, createProjectUnprojectMethods(parameters.to, parameters.from, p1, p2, delta));
-    }
-    const engine = new Engine(parameters);
-    engine.original = this.original;
-    setMinMax(engine, b1, b2);
-    return engine;
-  }
-};
-function invertVerticalAxis(pair) {
-  return [pair[0], -pair[1]];
-}
-function createProjectMethod(method) {
-  return arg => invertVerticalAxis(method(arg));
-}
-function createUnprojectMethod(method) {
-  return arg => method(invertVerticalAxis(arg));
-}
-function returnValue(value) {
-  return () => value;
-}
-function returnArray(value) {
-  return () => value.slice();
-}
-function findMinMax(p1, p2) {
-  return {
-    min: [_min(p1[0], p2[0]), _min(p1[1], p2[1])],
-    max: [_max(p1[0], p2[0]), _max(p1[1], p2[1])]
-  };
-}
-const projection = function (parameters) {
-  return parameters && parameters.to ? new Engine(parameters) : null;
-};
-exports.projection = projection;
-const projectionsCache = {};
-projection.get = function (name) {
-  return projectionsCache[name] || null;
-};
-projection.add = function (name, engine) {
-  engine = engine instanceof Engine && engine || projection(engine);
-  if (!projectionsCache[name] && engine) {
-    projectionsCache[name] = engine;
-  }
-  return projection; // For chaining
-};
-function createProjectUnprojectMethods(project, unproject, p1, p2, delta) {
-  const x0 = (p1[0] + p2[0]) / 2 - delta / 2;
-  const y0 = (p1[1] + p2[1]) / 2 - delta / 2;
-  const k = 2 / delta;
-  return {
-    to(coordinates) {
-      const [p0, p1] = project(coordinates);
-      return [-1 + (p0 - x0) * k, -1 + (p1 - y0) * k];
-    },
-    from(coordinates) {
-      return unproject([x0 + (coordinates[0] + 1) / k, y0 + (coordinates[1] + 1) / k]);
-    }
-  };
-}
 
 /***/ },
 
@@ -318999,7 +320689,6 @@ Object.defineProperty(exports, "__esModule", ({
 exports.TooltipViewer = void 0;
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 const TOOLTIP_OFFSET = 12;
 // TODO: Somehow it should be merged with the core.Tooltip
@@ -319022,15 +320711,19 @@ let TooltipViewer = exports.TooltipViewer = class TooltipViewer {
           layer = layerCollection.byName(arg.data.name);
           proxy = layer && layer.getProxy(arg.data.index);
           const callback = result => {
-            result && arg.done(result);
+            if (result) {
+              arg.done(result);
+            }
           };
-          proxy && callback(tooltip.show(proxy, {
-            x: arg.x,
-            y: arg.y,
-            offset: TOOLTIP_OFFSET
-          }, {
-            target: proxy
-          }, undefined, callback));
+          if (proxy) {
+            callback(tooltip.show(proxy, {
+              x: arg.x,
+              y: arg.y,
+              offset: TOOLTIP_OFFSET
+            }, {
+              target: proxy
+            }, undefined, callback));
+          }
         }
       },
       // There are no checks for `tooltip.isEnabled()` in the following two handlers because they
@@ -319065,15 +320758,10 @@ var _utils = __webpack_require__(98013);
 var _event_emitter = __webpack_require__(13612);
 function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
 /* eslint-disable import/no-import-module-exports */
-/* eslint-disable @typescript-eslint/no-this-alias */
 /* eslint-disable @typescript-eslint/init-declarations */
 /* eslint-disable func-names */
 /* eslint-disable import/no-mutable-exports */
 /* eslint-disable @typescript-eslint/naming-convention */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-multi-assign */
-/* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable @typescript-eslint/no-unused-expressions */
 /* eslint-disable @typescript-eslint/prefer-optional-chain */
 /* eslint-disable max-classes-per-file */
 
@@ -319101,7 +320789,173 @@ const DRAG_COORD_THRESHOLD_TOUCH = 10;
 const WHEEL_COOLDOWN = 50;
 const WHEEL_DIRECTION_COOLDOWN = 300;
 let EVENTS;
+function getDistance(x1, y1, x2, y2) {
+  return _sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+}
+function selectItem(flags, items) {
+  let i = 0;
+  const ii = flags.length;
+  let item;
+  for (; i < ii; i += 1) {
+    if (flags[i]) {
+      item = items[i];
+      break;
+    }
+  }
+  return _addNamespace(item || items[i], _NAME);
+}
+function setupEvents(mode) {
+  let flags = [(0, _window.hasProperty)('ontouchstart')];
+  EVENTS = {
+    start: selectItem(flags, ['touchstart mousedown', 'mousedown']),
+    move: selectItem(flags, ['touchmove mousemove', 'mousemove']),
+    end: selectItem(flags, ['touchend mouseup', 'mouseup']),
+    wheel: _addNamespace(_wheel.name, _NAME)
+  };
+}
 setupEvents();
+function isTouchEvent(event) {
+  const {
+    type,
+    pointerType
+  } = event.originalEvent;
+  return type.startsWith('touch') || type.startsWith('pointer') && pointerType !== 'mouse';
+}
+function getEventCoords(event) {
+  const {
+    originalEvent
+  } = event;
+  const touch = originalEvent.touches && originalEvent.touches[0] || {};
+  return {
+    x: touch.pageX || originalEvent.pageX || event.pageX,
+    y: touch.pageY || originalEvent.pageY || event.pageY
+  };
+}
+function getPointerId(event) {
+  return event.originalEvent.pointerId;
+}
+function getMultitouchEventCoords(event, pointerId) {
+  let {
+    originalEvent
+  } = event;
+  if (originalEvent.pointerId !== undefined) {
+    originalEvent = originalEvent.pointerId === pointerId ? originalEvent : null;
+  } else {
+    originalEvent = originalEvent.touches[pointerId];
+  }
+  return originalEvent ? {
+    x: originalEvent.pageX || event.pageX,
+    y: originalEvent.pageY || event.pageY
+  } : null;
+}
+function adjustWheelDelta(delta, lock) {
+  if (delta === 0) {
+    return 0;
+  }
+  let _delta = _abs(delta);
+  const sign = _round(delta / _delta);
+  if (lock.dir && sign !== lock.dir) {
+    return 0;
+  }
+  lock.dir = sign;
+  if (_delta < 0.1) {
+    _delta = 0;
+  } else if (_delta < 1) {
+    _delta = 1;
+  } else if (_delta > 4) {
+    _delta = 4;
+  } else {
+    _delta = _round(_delta);
+  }
+  return sign * _delta;
+}
+let Focus = class Focus {
+  constructor(fire) {
+    let fireCallback = fire;
+    // eslint-disable-next-line @typescript-eslint/no-this-alias -- dispose() clears it
+    let that = this;
+    let _activeData = null;
+    let _data = null;
+    let _disabled = false;
+    let _x;
+    let _y;
+    that.dispose = function () {
+      // @ts-expect-error dispose releases the methods, the callback and the state
+      that.turnOn = null;
+      // @ts-expect-error dispose releases the methods, the callback and the state
+      that.turnOff = null;
+      // @ts-expect-error dispose releases the methods, the callback and the state
+      that.cancel = null;
+      // @ts-expect-error dispose releases the methods, the callback and the state
+      that.dispose = null;
+      // @ts-expect-error dispose releases the methods, the callback and the state
+      that = null;
+      // @ts-expect-error dispose releases the methods, the callback and the state
+      fireCallback = null;
+      _activeData = null;
+      _data = null;
+    };
+    that.turnOn = function (data, coords) {
+      if (data === _data && _disabled) {
+        return;
+      }
+      _disabled = false;
+      _data = data;
+      function onCheck(result) {
+        _disabled = !result;
+        if (result) {
+          _activeData = _data;
+        }
+      }
+      if (_activeData) {
+        _x = coords.x;
+        _y = coords.y;
+        if (_data === _activeData) {
+          fireCallback(EVENT_FOCUS_MOVE, {
+            data: _data,
+            x: _x,
+            y: _y
+          });
+          onCheck(true);
+        } else {
+          fireCallback(EVENT_FOCUS_ON, {
+            data: _data,
+            x: _x,
+            y: _y,
+            done: onCheck
+          });
+        }
+      } else {
+        _x = coords.x;
+        _y = coords.y;
+        fireCallback(EVENT_FOCUS_ON, {
+          data: _data,
+          x: _x,
+          y: _y,
+          done: onCheck
+        });
+      }
+    };
+    that.turnOff = function () {
+      _data = null;
+      if (_activeData && !_disabled) {
+        fireCallback(EVENT_FOCUS_OFF, {
+          data: _activeData
+        });
+        _activeData = null;
+      }
+    };
+    that.cancel = function () {
+      if (_activeData) {
+        fireCallback(EVENT_FOCUS_OFF, {
+          data: _activeData
+        });
+      }
+      _activeData = null;
+      _data = null;
+    };
+  }
+};
 let Tracker = exports.Tracker = class Tracker {
   constructor(parameters) {
     this._root = parameters.root;
@@ -319117,8 +320971,13 @@ let Tracker = exports.Tracker = class Tracker {
     this._detachHandlers();
     this._disposeEvents();
     this._focus.dispose();
+    this._root = null;
     // @ts-expect-error dispose releases the root, the focus and the handlers
-    this._root = this._focus = this._docHandlers = this._rootHandlers = null;
+    this._focus = null;
+    // @ts-expect-error dispose releases the root, the focus and the handlers
+    this._docHandlers = null;
+    // @ts-expect-error dispose releases the root, the focus and the handlers
+    this._rootHandlers = null;
   }
   _startClick(event, data) {
     if (!data) {
@@ -319158,11 +321017,12 @@ let Tracker = exports.Tracker = class Tracker {
       return;
     }
     const coords = getEventCoords(event);
-    const state = this._dragState = {
+    const state = {
       x: coords.x,
       y: coords.y,
       data
     };
+    this._dragState = state;
     this._fire(EVENT_START, {
       x: state.x,
       y: state.y,
@@ -319224,13 +321084,15 @@ let Tracker = exports.Tracker = class Tracker {
       x: coords.x,
       y: coords.y
     });
-    lock.time = lock.dirTime = time;
+    lock.time = time;
+    lock.dirTime = time;
   }
   _startZoom(event, data) {
     if (!isTouchEvent(event) || !data) {
       return;
     }
-    const state = this._zoomState = this._zoomState || {};
+    const state = this._zoomState || {};
+    this._zoomState = state;
     let coords;
     let pointer2;
     if (state.pointer1 && state.pointer2) {
@@ -319239,16 +321101,20 @@ let Tracker = exports.Tracker = class Tracker {
     if (state.pointer1 === undefined) {
       state.pointer1 = getPointerId(event) || 0;
       coords = getMultitouchEventCoords(event, state.pointer1);
-      state.x1 = state.x1_0 = coords.x;
-      state.y1 = state.y1_0 = coords.y;
+      state.x1_0 = coords.x;
+      state.x1 = state.x1_0;
+      state.y1_0 = coords.y;
+      state.y1 = state.y1_0;
     }
     if (state.pointer2 === undefined) {
       pointer2 = getPointerId(event) || 1;
       if (pointer2 !== state.pointer1) {
         coords = getMultitouchEventCoords(event, pointer2);
         if (coords) {
-          state.x2 = state.x2_0 = coords.x;
-          state.y2 = state.y2_0 = coords.y;
+          state.x2_0 = coords.x;
+          state.x2 = state.x2_0;
+          state.y2_0 = coords.y;
+          state.y2 = state.y2_0;
           state.pointer2 = pointer2;
           state.ready = true;
           this._endDrag();
@@ -319322,7 +321188,8 @@ let Tracker = exports.Tracker = class Tracker {
   }
   _cancelHover() {
     const state = this._hoverState;
-    this._hoverState = this._hoverTarget = null;
+    this._hoverState = null;
+    this._hoverTarget = null;
     if (state) {
       this._fire(EVENT_HOVER_OFF, {
         data: state.data
@@ -319344,66 +321211,16 @@ let Tracker = exports.Tracker = class Tracker {
       return;
     }
     this._focus.turnOff();
-    data && this._focus.turnOn(data, getEventCoords(event));
+    if (data) {
+      this._focus.turnOn(data, getEventCoords(event));
+    }
   }
   _cancelFocus() {
     this._focus.cancel();
   }
   _createEventHandlers(DATA_KEY) {
-    const that = this;
-    that._docHandlers = {};
-    that._rootHandlers = {};
-    that._docHandlers[EVENTS.start] = function (event) {
-      const isTouch = isTouchEvent(event);
-      const data = getData(event);
-      if (isTouch && !that._isTouchEnabled) {
-        return;
-      }
-      if (data) {
-        event.preventDefault();
-      }
-      that._startClick(event, data);
-      that._startDrag(event, data);
-      that._startZoom(event, data);
-      that._startHover(event, data);
-      that._startFocus(event, data);
-    };
-    that._docHandlers[EVENTS.move] = function (event) {
-      const isTouch = isTouchEvent(event);
-      const data = getData(event);
-      if (isTouch && !that._isTouchEnabled) {
-        return;
-      }
-      that._moveDrag(event, data);
-      that._moveZoom(event);
-      that._moveHover(event, data);
-      that._moveFocus(event, data);
-    };
-    that._docHandlers[EVENTS.end] = function (event) {
-      const isTouch = isTouchEvent(event);
-      const data = getData(event);
-      if (isTouch && !that._isTouchEnabled) {
-        return;
-      }
-      that._endClick(event, data);
-      that._endDrag();
-      that._endZoom(event);
-    };
-    that._rootHandlers[EVENTS.wheel] = function (event) {
-      that._cancelFocus();
-      if (!that._isWheelEnabled) {
-        return;
-      }
-      const data = getData(event);
-      if (data) {
-        event.preventDefault();
-        event.stopPropagation(); // T249548
-        that._wheelZoom(event, data);
-      }
-    };
-    that._wheelLock = {
-      dir: 0
-    };
+    this._docHandlers = {};
+    this._rootHandlers = {};
     // Actually it is responsibility of the text element wrapper to handle "data" to its span
     // elements (if there are any).
     // Now to avoid not so necessary complication of renderer text-span issue is handled on the side
@@ -319414,17 +321231,67 @@ let Tracker = exports.Tracker = class Tracker {
       } = event;
       return (target.tagName === 'tspan' ? target.parentNode : target)[DATA_KEY];
     }
+    this._docHandlers[EVENTS.start] = event => {
+      const isTouch = isTouchEvent(event);
+      const data = getData(event);
+      if (isTouch && !this._isTouchEnabled) {
+        return;
+      }
+      if (data) {
+        event.preventDefault();
+      }
+      this._startClick(event, data);
+      this._startDrag(event, data);
+      this._startZoom(event, data);
+      this._startHover(event, data);
+      this._startFocus(event, data);
+    };
+    this._docHandlers[EVENTS.move] = event => {
+      const isTouch = isTouchEvent(event);
+      const data = getData(event);
+      if (isTouch && !this._isTouchEnabled) {
+        return;
+      }
+      this._moveDrag(event, data);
+      this._moveZoom(event);
+      this._moveHover(event, data);
+      this._moveFocus(event, data);
+    };
+    this._docHandlers[EVENTS.end] = event => {
+      const isTouch = isTouchEvent(event);
+      const data = getData(event);
+      if (isTouch && !this._isTouchEnabled) {
+        return;
+      }
+      this._endClick(event, data);
+      this._endDrag();
+      this._endZoom(event);
+    };
+    this._rootHandlers[EVENTS.wheel] = event => {
+      this._cancelFocus();
+      if (!this._isWheelEnabled) {
+        return;
+      }
+      const data = getData(event);
+      if (data) {
+        event.preventDefault();
+        event.stopPropagation(); // T249548
+        this._wheelZoom(event, data);
+      }
+    };
+    this._wheelLock = {
+      dir: 0
+    };
   }
   _createProjectionHandlers(projection) {
-    const that = this;
+    const handler = () => {
+      // `_cancelHover` probably should also be called here but for now let it not be so
+      this._cancelFocus();
+    };
     projection.on({
       center: handler,
       zoom: handler
     }); // T247841
-    function handler() {
-      // `_cancelHover` probably should also be called here but for now let it not be so
-      that._cancelFocus();
-    }
   }
   reset() {
     this._clickState = null;
@@ -319455,7 +321322,9 @@ let Tracker = exports.Tracker = class Tracker {
         'touch-action': 'none',
         '-webkit-user-select': 'none'
       }).on(_addNamespace('contextmenu', _NAME), event => {
-        isTouchEvent(event) && event.preventDefault();
+        if (isTouchEvent(event)) {
+          event.preventDefault();
+        }
       });
     }
     _events_engine.default.on(_dom_adapter.domAdapter.getDocument(), this._docHandlers);
@@ -319465,160 +321334,7 @@ let Tracker = exports.Tracker = class Tracker {
 Object.assign(Tracker.prototype, {
   _eventNames: [EVENT_START, EVENT_MOVE, EVENT_END, EVENT_ZOOM, EVENT_CLICK, EVENT_HOVER_ON, EVENT_HOVER_OFF, EVENT_FOCUS_ON, EVENT_FOCUS_OFF, EVENT_FOCUS_MOVE]
 });
-let Focus = class Focus {
-  constructor(fire) {
-    let that = this;
-    let _activeData = null;
-    let _data = null;
-    let _disabled = false;
-    let _x;
-    let _y;
-    that.dispose = function () {
-      // @ts-expect-error dispose releases the methods, the callback and the state
-      that.turnOn = that.turnOff = that.cancel = that.dispose = null;
-      // @ts-expect-error dispose releases the methods, the callback and the state
-      that = fire = _activeData = _data = null;
-    };
-    that.turnOn = function (data, coords) {
-      if (data === _data && _disabled) {
-        return;
-      }
-      _disabled = false;
-      _data = data;
-      if (_activeData) {
-        _x = coords.x;
-        _y = coords.y;
-        if (_data === _activeData) {
-          fire(EVENT_FOCUS_MOVE, {
-            data: _data,
-            x: _x,
-            y: _y
-          });
-          onCheck(true);
-        } else {
-          fire(EVENT_FOCUS_ON, {
-            data: _data,
-            x: _x,
-            y: _y,
-            done: onCheck
-          });
-        }
-      } else {
-        _x = coords.x;
-        _y = coords.y;
-        fire(EVENT_FOCUS_ON, {
-          data: _data,
-          x: _x,
-          y: _y,
-          done: onCheck
-        });
-      }
-      function onCheck(result) {
-        _disabled = !result;
-        if (result) {
-          _activeData = _data;
-        }
-      }
-    };
-    that.turnOff = function () {
-      _data = null;
-      if (_activeData && !_disabled) {
-        fire(EVENT_FOCUS_OFF, {
-          data: _activeData
-        });
-        _activeData = null;
-      }
-    };
-    that.cancel = function () {
-      if (_activeData) {
-        fire(EVENT_FOCUS_OFF, {
-          data: _activeData
-        });
-      }
-      _activeData = _data = null;
-    };
-  }
-};
 (0, _event_emitter.makeEventEmitter)(Tracker);
-function getDistance(x1, y1, x2, y2) {
-  return _sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
-}
-function isTouchEvent(event) {
-  const {
-    type,
-    pointerType
-  } = event.originalEvent;
-  return type.startsWith('touch') || type.startsWith('pointer') && pointerType !== 'mouse';
-}
-function selectItem(flags, items) {
-  let i = 0;
-  const ii = flags.length;
-  let item;
-  for (; i < ii; i += 1) {
-    if (flags[i]) {
-      item = items[i];
-      break;
-    }
-  }
-  return _addNamespace(item || items[i], _NAME);
-}
-function setupEvents(mode) {
-  let flags = [(0, _window.hasProperty)('ontouchstart')];
-  EVENTS = {
-    start: selectItem(flags, ['touchstart mousedown', 'mousedown']),
-    move: selectItem(flags, ['touchmove mousemove', 'mousemove']),
-    end: selectItem(flags, ['touchend mouseup', 'mouseup']),
-    wheel: _addNamespace(_wheel.name, _NAME)
-  };
-}
-function getEventCoords(event) {
-  const {
-    originalEvent
-  } = event;
-  const touch = originalEvent.touches && originalEvent.touches[0] || {};
-  return {
-    x: touch.pageX || originalEvent.pageX || event.pageX,
-    y: touch.pageY || originalEvent.pageY || event.pageY
-  };
-}
-function getPointerId(event) {
-  return event.originalEvent.pointerId;
-}
-function getMultitouchEventCoords(event, pointerId) {
-  let {
-    originalEvent
-  } = event;
-  if (originalEvent.pointerId !== undefined) {
-    originalEvent = originalEvent.pointerId === pointerId ? originalEvent : null;
-  } else {
-    originalEvent = originalEvent.touches[pointerId];
-  }
-  return originalEvent ? {
-    x: originalEvent.pageX || event.pageX,
-    y: originalEvent.pageY || event.pageY
-  } : null;
-}
-function adjustWheelDelta(delta, lock) {
-  if (delta === 0) {
-    return 0;
-  }
-  let _delta = _abs(delta);
-  const sign = _round(delta / _delta);
-  if (lock.dir && sign !== lock.dir) {
-    return 0;
-  }
-  lock.dir = sign;
-  if (_delta < 0.1) {
-    _delta = 0;
-  } else if (_delta < 1) {
-    _delta = 1;
-  } else if (_delta > 4) {
-    _delta = 4;
-  } else {
-    _delta = _round(_delta);
-  }
-  return sign * _delta;
-}
 
 /***/ },
 
@@ -322110,7 +323826,7 @@ Object.defineProperty(exports, "CustomStore", ({
 Object.defineProperty(exports, "DataHelperMixin", ({
   enumerable: true,
   get: function () {
-    return _m_data_helper.default;
+    return _data_helper.default;
   }
 }));
 Object.defineProperty(exports, "DataSource", ({
@@ -322224,7 +323940,7 @@ var _errors = __webpack_require__(82812);
 var _local_store = _interopRequireDefault(__webpack_require__(71790));
 var _query = _interopRequireDefault(__webpack_require__(30771));
 var _utils = __webpack_require__(89358);
-var _m_data_helper = _interopRequireDefault(__webpack_require__(16780));
+var _data_helper = _interopRequireDefault(__webpack_require__(5576));
 var _context = _interopRequireDefault(__webpack_require__(34170));
 var _store = _interopRequireDefault(__webpack_require__(29284));
 var _utils2 = __webpack_require__(8056);
@@ -325267,8 +326983,8 @@ Object.keys(_utils).forEach(function (key) {
 
 
 exports["default"] = void 0;
-var _m_data_helper = __webpack_require__(16780);
-var _default = exports["default"] = _m_data_helper.DataHelperMixin;
+var _data_helper = __webpack_require__(5576);
+var _default = exports["default"] = _data_helper.DataHelperMixin;
 module.exports = exports.default;
 module.exports["default"] = exports.default;
 
