@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; font: 14px system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-bottom: 1px solid #ddd; }
+#message { flex: 1; color: #a33; }
+button { font: inherit; padding: 4px 10px; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer; }
+button:hover { background: #f3f3f3; }
+main { flex: 1; display: flex; min-height: 0; }
+#editor { flex: 0 0 var(--editor-size, 50%); min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+#tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-bottom: 1px solid #ddd; }
+#tabs button.active { background: #e5effb; border-color: #7aa7d9; }
+#code { flex: 1; min-height: 0; }
+#splitter { flex: 0 0 7px; border: solid #ddd; border-width: 0 1px; background: #f3f3f3; cursor: col-resize; touch-action: none; }
+#splitter:hover, #splitter:focus-visible { background: #7aa7d9; outline: 0; }
+.CodeMirror { height: 100%; font-size: 13px; }
+#preview { flex: 1; min-width: 0; border: 0; }
+body.full header, body.full #editor, body.full #splitter { display: none; }
+@media (max-width: 700px) {
+  main { flex-direction: column; }
+  #splitter { border-width: 1px 0; cursor: row-resize; }
+}
