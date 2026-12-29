@@ -1,8 +1,8 @@
 const MAX_EDITABLE_SIZE = 200000;
 
 const $id = (id) => document.getElementById(id);
-const demo = new URLSearchParams(location.search).get('demo') || '';
-const demoUrl = new URL(`demos/${demo}/`, location.href);
+const demo = location.pathname.slice(new URL(document.baseURI).pathname.length).replace(/\/$/, '');
+const demoUrl = new URL(`demos/${demo}/`, document.baseURI);
 const originals = new Map();
 const files = new Map();
 let editor;
@@ -98,12 +98,12 @@ function applyView() {
 
 function openFullPage() {
   run();
-  history.pushState(null, '', `?demo=${demo}&view=full`);
+  history.pushState(null, '', `${location.pathname}?view=full`);
   applyView();
 }
 
 async function init() {
-  if (!/^[\w-]+(\/[\w-]+)*$/.test(demo)) throw new Error('Unknown demo.');
+  if (!/^[\w-]+$/.test(demo)) throw new Error('Unknown demo.');
   applyView();
   $id('name').textContent = demo;
   document.title = `${demo} - dxdev`;

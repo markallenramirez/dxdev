@@ -4,6 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>dxdev</title>
+    <script>
+      const base = document.createElement('base');
+      base.href = location.hostname.endsWith('.github.io') ? `/${location.pathname.split('/')[1]}/` : '/';
+      document.head.append(base);
+    </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css" />
     <link rel="stylesheet" href="viewer/theme.css" />
