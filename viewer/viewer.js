@@ -60,6 +60,10 @@ function reset() {
   run();
 }
 
+function applyEditorTheme() {
+  editor.setOption('theme', document.documentElement.dataset.theme === 'dark' ? 'material-darker' : 'default');
+}
+
 function initSplitter() {
   const splitter = $id('splitter');
   const isStacked = () => getComputedStyle($id('splitter').parentElement).flexDirection === 'column';
@@ -116,6 +120,8 @@ async function init() {
     tabSize: 2,
     extraKeys: { 'Ctrl-Enter': run, 'Cmd-Enter': run },
   });
+  applyEditorTheme();
+  document.addEventListener('themechange', applyEditorTheme);
   initSplitter();
   files.forEach((_, name) => {
     const tab = document.createElement('button');

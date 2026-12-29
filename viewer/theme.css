@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --text: #222;
+  --muted: #666;
+  --border: #ddd;
+  --hover: #f3f3f3;
+  --active: #e5effb;
+  --accent: #7aa7d9;
+  --link: #0b57d0;
+  --error: #a33;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #212121;
+  --text: #e4e4e4;
+  --muted: #a5a5a5;
+  --border: #3d3d3d;
+  --hover: #2d2d2d;
+  --active: #2b3d52;
+  --accent: #5b8cc4;
+  --link: #8ab4f8;
+  --error: #f28b82;
+}
+body { background: var(--bg); color: var(--text); }
+a { color: var(--link); }
+button { font: inherit; padding: 4px 10px; color: inherit; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); cursor: pointer; }
+button:hover { background: var(--hover); }
+#theme { display: inline-flex; align-items: center; justify-content: center; align-self: stretch; min-width: 30px; min-height: 30px; padding: 0; }
